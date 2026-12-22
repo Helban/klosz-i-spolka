@@ -31,10 +31,10 @@ final class Lamp_Data {
 		return array_values(
 			array_filter(
 				array(
-					/* translators: %d: power in watts. */
-					$power ? sprintf( __( '%d W', 'klosz-katalog' ), $power ) : '',
-					/* translators: %d: diameter in centimetres. */
-					$diameter ? sprintf( __( '%d cm across', 'klosz-katalog' ), $diameter ) : '',
+					/* translators: %s: power in watts. */
+					$power ? sprintf( __( '%s W', 'klosz-katalog' ), $power ) : '',
+					/* translators: %s: diameter in centimetres. */
+					$diameter ? sprintf( __( '%s cm across', 'klosz-katalog' ), $diameter ) : '',
 				)
 			)
 		);
@@ -52,13 +52,13 @@ final class Lamp_Data {
 
 		return array_filter(
 			array(
-				/* translators: %d: power in watts. */
-				__( 'Power', 'klosz-katalog' )    => $power ? sprintf( __( '%d W', 'klosz-katalog' ), $power ) : '',
+				/* translators: %s: power in watts. */
+				__( 'Power', 'klosz-katalog' )    => $power ? sprintf( __( '%s W', 'klosz-katalog' ), $power ) : '',
 				__( 'Colour of light', 'klosz-katalog' ) => $this->colours(),
-				/* translators: %d: length in centimetres. */
-				__( 'Diameter', 'klosz-katalog' ) => $diameter ? sprintf( __( '%d cm', 'klosz-katalog' ), $diameter ) : '',
-				/* translators: %d: length in centimetres. */
-				__( 'Height', 'klosz-katalog' )   => $height ? sprintf( __( '%d cm', 'klosz-katalog' ), $height ) : '',
+				/* translators: %s: length in centimetres. */
+				__( 'Diameter', 'klosz-katalog' ) => $diameter ? sprintf( __( '%s cm', 'klosz-katalog' ), $diameter ) : '',
+				/* translators: %s: length in centimetres. */
+				__( 'Height', 'klosz-katalog' )   => $height ? sprintf( __( '%s cm', 'klosz-katalog' ), $height ) : '',
 				__( 'Material', 'klosz-katalog' ) => (string) get_post_meta( $this->lamp_id, Lamps::MATERIAL, true ),
 			)
 		);
@@ -71,14 +71,14 @@ final class Lamp_Data {
 		$price = $this->number( Lamps::PRICE );
 
 		/* translators: %s: price in zlotys. */
-		return $price ? sprintf( __( 'from PLN %s', 'klosz-katalog' ), number_format_i18n( $price ) ) : '';
+		return $price ? sprintf( __( 'from PLN %s', 'klosz-katalog' ), $price ) : '';
 	}
 
 	/**
 	 * Colour temperatures the lamp is made in, lowest first.
 	 */
 	private function colours(): string {
-		$kelvins = array_map( 'absint', get_post_meta( $this->lamp_id, Lamps::COLOUR, false ) );
+		$kelvins = Fields::repeated( $this->lamp_id, Lamps::COLOUR );
 		sort( $kelvins );
 
 		/* translators: %s: colour temperatures in kelvins, separated by commas. */
@@ -86,11 +86,23 @@ final class Lamp_Data {
 	}
 
 	/**
-	 * A numeric field.
+	 * A numeric field ready to print, or '' when it was left empty.
+	 *
+	 * Thousands are split with a no-break space rather than by number_format_i18n(): the Polish
+	 * language pack leaves its thousands separator as a comma, and "1,290" reads as 1.29 there.
 	 *
 	 * @param string $field Meta key.
 	 */
-	private function number( string $field ): int {
-		return absint( get_post_meta( $this->lamp_id, $field, true ) );
+	private function number( string $field ): string {
+		$number = (float) get_post_meta( $this->lamp_id, $field, true );
+
+		if ( $number <= 0 ) {
+			return '';
+		}
+
+		$decimals     = floor( $number ) === $number ? 0 : 1;
+		$decimal_mark = $GLOBALS['wp_locale']->number_format['decimal_point'];
+
+		return number_format( $number, $decimals, $decimal_mark, "\u{00A0}" );
 	}
 }

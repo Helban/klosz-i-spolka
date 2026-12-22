@@ -17,7 +17,7 @@ class Test_Catalogue_Filters extends Catalogue_Test_Case {
 		parent::set_up();
 		$this->create_lamp( 'Dome', array( Lamps::POWER => 20, Lamps::DIAMETER => 60 ), array( 2700, 3000 ), 'wiszace' ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- One lamp per line reads as a table.
 		$this->create_lamp( 'Globe', array( Lamps::POWER => 10, Lamps::DIAMETER => 20 ), array( 2700 ), 'wiszace' ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- As above.
-		$this->create_lamp( 'Sconce', array( Lamps::POWER => 11, Lamps::DIAMETER => 21 ), array( 4000 ), 'kinkiety' ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- As above.
+		$this->create_lamp( 'Sconce', array( Lamps::POWER => 10.1, Lamps::DIAMETER => 20.5 ), array( 4000 ), 'kinkiety' ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- As above.
 		$this->create_lamp( 'Unmeasured' );
 	}
 
@@ -34,13 +34,13 @@ class Test_Catalogue_Filters extends Catalogue_Test_Case {
 		return array(
 			'kind'                                    => array( 'rodzaj=wiszace', array( 'Dome', 'Globe' ) ),
 			'ten watts belongs to the lowest range'   => array( 'moc=do-10', array( 'Globe' ) ),
-			'eleven watts starts the middle range'    => array( 'moc=11-20', array( 'Dome', 'Sconce' ) ),
-			'no lamp is that strong'                  => array( 'moc=od-21', array() ),
+			'above ten watts starts the middle range' => array( 'moc=10-20', array( 'Dome', 'Sconce' ) ),
+			'no lamp is that strong'                  => array( 'moc=ponad-20', array() ),
 			'a lamp made in two colours matches each' => array( 'barwa=3000', array( 'Dome' ) ),
 			'colour shared by two lamps'              => array( 'barwa=2700', array( 'Dome', 'Globe' ) ),
 			'twenty centimetres is still small'       => array( 'srednica=do-20', array( 'Globe' ) ),
-			'twenty-one centimetres is medium'        => array( 'srednica=21-40', array( 'Sconce' ) ),
-			'filters add up'                          => array( 'rodzaj=wiszace&barwa=2700&srednica=od-41', array( 'Dome' ) ),
+			'twenty-one centimetres is medium'        => array( 'srednica=20-40', array( 'Sconce' ) ),
+			'filters add up'                          => array( 'rodzaj=wiszace&barwa=2700&srednica=ponad-40', array( 'Dome' ) ),
 			'filters that exclude each other'         => array( 'rodzaj=kinkiety&barwa=2700', array() ),
 		);
 	}
@@ -82,6 +82,14 @@ class Test_Catalogue_Filters extends Catalogue_Test_Case {
 	public function test_value_the_form_does_not_offer_is_ignored( string $query ): void {
 		$this->assertCount( 4, $this->lamps_at( $query ) );
 		$this->assertFalse( Catalogue::current_filters()->are_active() );
+	}
+
+	public function test_page_of_a_kind_lists_its_lamps_and_may_be_indexed(): void {
+		$this->go_to( get_term_link( 'wiszace', Lamps::KIND ) );
+
+		$this->assertSame( array( 'Dome', 'Globe' ), wp_list_pluck( $GLOBALS['wp_query']->posts, 'post_title' ) );
+		$this->assertSame( 'wiszace', Catalogue::current_filters()->kind );
+		$this->assertArrayNotHasKey( 'noindex', apply_filters( 'wp_robots', array() ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
 	}
 
 	public function test_owner_orders_lamps_by_hand(): void {

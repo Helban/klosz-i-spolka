@@ -4,6 +4,7 @@ import {
 	Flex,
 	TextControl,
 } from '@wordpress/components';
+import { useEntityProp } from '@wordpress/core-data';
 import { __ } from '@wordpress/i18n';
 
 import { FieldsPanel } from './fields-panel';
@@ -51,12 +52,28 @@ const ColourField = ( { colours, onChange } ) => {
 	);
 };
 
+const PositionField = () => {
+	const [ order, setOrder ] = useEntityProp( 'postType', LAMP, 'menu_order' );
+
+	return (
+		<NumberField
+			label={ __( 'Position in the catalogue', 'klosz-katalog' ) }
+			help={ __(
+				'Lower numbers come first. A new lamp starts at the top.',
+				'klosz-katalog'
+			) }
+			number={ order }
+			onChange={ setOrder }
+		/>
+	);
+};
+
 const LampFields = () => {
 	const [ fields, setField ] = useFields( LAMP );
-	const numberField = ( name, label, help ) => (
+	const measureField = ( name, label ) => (
 		<NumberField
 			label={ label }
-			help={ help }
+			step={ 0.1 }
 			number={ fields[ name ] }
 			onChange={ ( number ) => setField( name, number ) }
 		/>
@@ -67,15 +84,15 @@ const LampFields = () => {
 			name="lamp"
 			title={ __( 'Lamp details', 'klosz-katalog' ) }
 		>
-			{ numberField(
+			{ measureField(
 				'klosz_power',
 				__( 'Power (W)', 'klosz-katalog' )
 			) }
-			{ numberField(
+			{ measureField(
 				'klosz_diameter',
 				__( 'Diameter (cm)', 'klosz-katalog' )
 			) }
-			{ numberField(
+			{ measureField(
 				'klosz_height',
 				__( 'Height (cm)', 'klosz-katalog' )
 			) }
@@ -87,15 +104,22 @@ const LampFields = () => {
 				}
 				__next40pxDefaultSize
 			/>
-			{ numberField(
-				'klosz_price_from',
-				__( 'Price from (PLN)', 'klosz-katalog' ),
-				__( 'Leave empty to hide the price.', 'klosz-katalog' )
-			) }
+			<NumberField
+				label={ __( 'Price from (PLN)', 'klosz-katalog' ) }
+				help={ __(
+					'Leave empty to hide the price.',
+					'klosz-katalog'
+				) }
+				number={ fields.klosz_price_from }
+				onChange={ ( price ) =>
+					setField( 'klosz_price_from', price )
+				}
+			/>
 			<ColourField
 				colours={ fields[ COLOUR ] ?? [] }
 				onChange={ ( colours ) => setField( COLOUR, colours ) }
 			/>
+			<PositionField />
 		</FieldsPanel>
 	);
 };

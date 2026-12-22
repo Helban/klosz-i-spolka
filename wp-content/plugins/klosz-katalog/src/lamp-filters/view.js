@@ -1,4 +1,4 @@
-import { store, withSyncEvent } from '@wordpress/interactivity';
+import { getElement, store, withSyncEvent } from '@wordpress/interactivity';
 
 const addressOf = ( form ) => {
 	const address = new URL( form.action );
@@ -10,19 +10,44 @@ const addressOf = ( form ) => {
 	return address.href;
 };
 
-function* showLamps( form ) {
+function* open( address ) {
 	const { actions } = yield import( '@wordpress/interactivity-router' );
-	yield actions.navigate( addressOf( form ) );
+	yield actions.navigate( address );
 }
 
-store( 'klosz/lamp-filters', {
+// Whether the visitor changed anything since the server printed the form.
+const wasTouched = ( form ) =>
+	[ ...form.querySelectorAll( 'input' ) ].some(
+		( choice ) => choice.checked !== choice.defaultChecked
+	) ||
+	[ ...form.querySelectorAll( 'option' ) ].some(
+		( choice ) =>
+			choice.selected !== choice.defaultSelected && choice.value !== ''
+	);
+
+const { state } = store( 'klosz/lamp-filters', {
+	state: { answersAtOnce: false },
 	actions: {
 		*apply( event ) {
-			yield* showLamps( event.target.form );
+			yield* open( addressOf( event.target.form ) );
 		},
 		submit: withSyncEvent( function* ( event ) {
 			event.preventDefault();
-			yield* showLamps( event.target );
+			yield* open( addressOf( event.target ) );
 		} ),
+		clear: withSyncEvent( function* ( event ) {
+			event.preventDefault();
+			yield* open( event.target.href );
+		} ),
+	},
+	callbacks: {
+		// On a slow connection a visitor can choose before this script arrives.
+		*catchUp() {
+			state.answersAtOnce = true;
+			const form = getElement().ref.querySelector( 'form' );
+			if ( wasTouched( form ) ) {
+				yield* open( addressOf( form ) );
+			}
+		},
 	},
 } );

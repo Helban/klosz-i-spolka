@@ -42,8 +42,13 @@ Needs Docker, Node 22.22.2+ or 24.15+, and Composer.
 - The catalogue address carries the filters (`/lampy/?rodzaj=wiszace&moc=do-10`). Only values the
   form offers count; anything else is ignored. Filtered addresses are `noindex`.
 - Filters are a plain GET form. `view.js` only replaces the list without a page load.
-- Lamps are ordered by the "Order" field, then by name.
+- Lamps are ordered by "Position in the catalogue" (WordPress's `menu_order`), then by name. A new lamp
+  has 0, so it starts at the top; the seed numbers its lamps 10, 20, 30.
+- Each kind has an indexable page (`/rodzaj-lamp/wiszace/`) with the same catalogue.
+- Power and sizes keep one decimal; ranges in the filters meet without a gap (10 W is "up to 10").
+- Numbers are printed by `Lamp_Data`, not `number_format_i18n()`: the Polish pack would print 1,290.
 - Interface strings are English in the code, Polish in `languages/`. After changing one:
-  `npm run build`, `npm run i18n:extract`, edit the `.po`, `npm run i18n:compile`. A test compares both ways.
+  `npm run build`, `npm run i18n:extract`, edit the `.po`, `npm run i18n:compile`. A test extracts the
+  strings from the code again and compares them with the `.po` both ways.
 
 ## Deploy

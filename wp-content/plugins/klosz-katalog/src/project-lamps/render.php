@@ -12,7 +12,7 @@ namespace Klosz;
 defined( 'ABSPATH' ) || exit;
 
 $klosz_project_id = (int) ( $block->context['postId'] ?? get_the_ID() );
-$klosz_lamp_ids   = array_map( 'absint', get_post_meta( $klosz_project_id, Projects::LAMP, false ) );
+$klosz_lamp_ids   = Fields::repeated( $klosz_project_id, Projects::LAMP );
 
 if ( ! $klosz_lamp_ids ) {
 	return;
@@ -31,7 +31,9 @@ if ( ! $klosz_used_lamps ) {
 	return;
 }
 ?>
-<ul <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by WordPress. ?>>
+<section <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by WordPress. ?>>
+	<h2><?php esc_html_e( 'Lamps used here', 'klosz-katalog' ); ?></h2>
+	<ul>
 	<?php foreach ( $klosz_used_lamps as $klosz_used_lamp ) : ?>
 		<li>
 			<a href="<?php echo esc_url( get_permalink( $klosz_used_lamp ) ); ?>">
@@ -40,4 +42,5 @@ if ( ! $klosz_used_lamps ) {
 			</a>
 		</li>
 	<?php endforeach; ?>
-</ul>
+	</ul>
+</section>

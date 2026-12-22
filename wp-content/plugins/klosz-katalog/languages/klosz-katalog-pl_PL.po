@@ -15,8 +15,8 @@ msgstr "Klosz i Spółka: katalog"
 
 #. Description of the plugin
 #: klosz-katalog.php
-msgid "Lamps and finished projects the owner adds in the dashboard, with a filtered catalogue. Works with any theme."
-msgstr "Lampy i realizacje, które właściciel dodaje w kokpicie, oraz katalog z filtrami. Działa z każdym motywem."
+msgid "Lamps and finished projects the owner adds in the dashboard, with a filtered catalogue. The theme shows them through this plugin's blocks."
+msgstr "Lampy i realizacje, które właściciel dodaje w kokpicie, oraz katalog z filtrami. Motyw pokazuje je blokami tej wtyczki."
 
 #. Author of the plugin
 #: klosz-katalog.php
@@ -30,50 +30,54 @@ msgstr "https://helban.dev"
 
 #. translators: %s: colour temperature in kelvins.
 #. translators: %s: colour temperatures in kelvins, separated by commas.
-#: build/lamp-filters/render.php:20
+#: build/lamp-filters/render.php:22
 #: includes/class-lamp-data.php:85
 #, php-format
 msgid "%s K"
 msgstr "%s K"
 
-#. translators: %d: power in watts.
-#: build/lamp-filters/render.php:24
+#. translators: %s: power in watts.
+#: build/lamp-filters/render.php:26
 #: includes/class-lamp-data.php:56
 msgid "Power"
 msgstr "Moc"
 
-#: build/lamp-filters/render.php:25
+#: build/lamp-filters/render.php:27
 #: includes/class-lamp-data.php:57
 #: build/editor/index.js:1
 msgid "Colour of light"
 msgstr "Barwa światła"
 
-#. translators: %d: length in centimetres.
-#: build/lamp-filters/render.php:26
+#. translators: %s: length in centimetres.
+#: build/lamp-filters/render.php:28
 #: includes/class-lamp-data.php:59
 msgid "Diameter"
 msgstr "Średnica"
 
-#: build/lamp-filters/render.php:39
+#: build/lamp-filters/render.php:42
 msgid "Kind"
 msgstr "Rodzaj"
 
-#: build/lamp-filters/render.php:40
+#: build/lamp-filters/render.php:43
 msgid "All"
 msgstr "Wszystkie"
 
-#: build/lamp-filters/render.php:56
+#: build/lamp-filters/render.php:59
 msgid "any"
 msgstr "dowolna"
 
-#: build/lamp-filters/render.php:65
+#: build/lamp-filters/render.php:69
+msgid "Clear filters"
+msgstr "Wyczyść filtry"
+
+#: build/lamp-filters/render.php:71
 #: build/lamp-details/index.js:1
 msgid "Show"
 msgstr "Pokaż"
 
-#: build/lamp-filters/render.php:67
-msgid "Clear filters"
-msgstr "Wyczyść filtry"
+#: build/project-lamps/render.php:35
+msgid "Lamps used here"
+msgstr "Lampy z tej realizacji"
 
 #: includes/class-lamp-columns.php:38
 msgid "Photo"
@@ -84,27 +88,27 @@ msgstr "Zdjęcie"
 msgid "Power and size"
 msgstr "Moc i wymiar"
 
-#. translators: %d: power in watts.
+#. translators: %s: power in watts.
 #: includes/class-lamp-data.php:35
 #: includes/class-lamp-data.php:56
 #, php-format
-msgid "%d W"
-msgstr "%d W"
+msgid "%s W"
+msgstr "%s W"
 
-#. translators: %d: diameter in centimetres.
+#. translators: %s: diameter in centimetres.
 #: includes/class-lamp-data.php:37
 #, php-format
-msgid "%d cm across"
-msgstr "średnica %d cm"
+msgid "%s cm across"
+msgstr "średnica %s cm"
 
-#. translators: %d: length in centimetres.
+#. translators: %s: length in centimetres.
 #: includes/class-lamp-data.php:59
 #: includes/class-lamp-data.php:61
 #, php-format
-msgid "%d cm"
-msgstr "%d cm"
+msgid "%s cm"
+msgstr "%s cm"
 
-#. translators: %d: length in centimetres.
+#. translators: %s: length in centimetres.
 #: includes/class-lamp-data.php:61
 msgid "Height"
 msgstr "Wysokość"
@@ -125,8 +129,8 @@ msgid "up to 10 W"
 msgstr "do 10 W"
 
 #: includes/class-lamp-filters.php:129
-msgid "11 to 20 W"
-msgstr "11–20 W"
+msgid "10 to 20 W"
+msgstr "10–20 W"
 
 #: includes/class-lamp-filters.php:130
 msgid "over 20 W"
@@ -137,8 +141,8 @@ msgid "up to 20 cm"
 msgstr "do 20 cm"
 
 #: includes/class-lamp-filters.php:142
-msgid "21 to 40 cm"
-msgstr "21–40 cm"
+msgid "20 to 40 cm"
+msgstr "20–40 cm"
 
 #: includes/class-lamp-filters.php:143
 msgid "over 40 cm"
@@ -190,41 +194,54 @@ msgid "All lamps"
 msgstr "Wszystkie lampy"
 
 #: includes/class-lamps.php:73
-msgid "Photo of the lamp"
-msgstr "Zdjęcie lampy"
+msgid "The lamp is in the catalogue."
+msgstr "Lampa jest już w katalogu."
 
 #: includes/class-lamps.php:74
 #: includes/class-projects.php:44
+msgid "Changes saved."
+msgstr "Zmiany zapisane."
+
+#: includes/class-lamps.php:75
+msgid "Photo of the lamp"
+msgstr "Zdjęcie lampy"
+
+#: includes/class-lamps.php:76
+#: includes/class-projects.php:46
 msgid "Choose a photo"
 msgstr "Wybierz zdjęcie"
 
-#: includes/class-lamps.php:75
+#: includes/class-lamps.php:77
 msgid "Remove the photo"
 msgstr "Usuń zdjęcie"
 
-#: includes/class-lamps.php:89
+#: includes/class-lamps.php:91
 msgid "What the lamp is made of and where it works best."
 msgstr "Z czego jest lampa i gdzie sprawdza się najlepiej."
 
-#: includes/class-lamps.php:105
+#: includes/class-lamps.php:107
 msgid "Kinds of lamps"
 msgstr "Rodzaje lamp"
 
-#: includes/class-lamps.php:106
+#: includes/class-lamps.php:108
 msgid "Kind of lamp"
 msgstr "Rodzaj lampy"
 
-#: includes/class-lamps.php:107
+#: includes/class-lamps.php:109
 msgid "Add a kind"
 msgstr "Dodaj rodzaj"
 
-#: includes/class-lamps.php:108
+#: includes/class-lamps.php:110
 msgid "Edit the kind"
 msgstr "Edytuj rodzaj"
 
-#: includes/class-lamps.php:109
+#: includes/class-lamps.php:111
 msgid "Search kinds"
 msgstr "Szukaj rodzajów"
+
+#: includes/class-plugin.php:78
+msgid "The lamp catalogue is incomplete on this server: its build directory is missing."
+msgstr "Katalog lamp jest na tym serwerze niekompletny: brakuje jego katalogu build."
 
 #: includes/class-projects.php:33
 msgid "Projects"
@@ -264,10 +281,14 @@ msgid "All projects"
 msgstr "Wszystkie realizacje"
 
 #: includes/class-projects.php:43
+msgid "The project is on the site."
+msgstr "Realizacja jest już na stronie."
+
+#: includes/class-projects.php:45
 msgid "Main photo"
 msgstr "Główne zdjęcie"
 
-#: includes/class-projects.php:58
+#: includes/class-projects.php:60
 msgid "What the customer needed and what you made."
 msgstr "Czego potrzebował klient i co powstało."
 
@@ -286,6 +307,14 @@ msgstr "3000 K, jak halogen"
 #: build/editor/index.js:1
 msgid "4000 K, for work"
 msgstr "4000 K, do pracy"
+
+#: build/editor/index.js:1
+msgid "Position in the catalogue"
+msgstr "Kolejność w katalogu"
+
+#: build/editor/index.js:1
+msgid "Lower numbers come first. A new lamp starts at the top."
+msgstr "Mniejsza liczba jest wyżej. Nowa lampa trafia na początek."
 
 #: build/editor/index.js:1
 msgid "Lamp details"
@@ -364,3 +393,13 @@ msgstr "Lampy użyte w realizacji"
 msgctxt "block description"
 msgid "Links to the lamps chosen in the project's panel."
 msgstr "Odnośniki do lamp wybranych w panelu realizacji."
+
+#: build/project-place/block.json
+msgctxt "block title"
+msgid "Place and year of a project"
+msgstr "Miejsce i rok realizacji"
+
+#: build/project-place/block.json
+msgctxt "block description"
+msgid "Shows the place and the year typed into the project's panel."
+msgstr "Pokazuje miejsce i rok wpisane w panelu realizacji."

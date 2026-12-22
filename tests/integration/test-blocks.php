@@ -70,6 +70,56 @@ class Test_Blocks extends Catalogue_Test_Case {
 		$this->assertStringNotContainsString( 'Prototype', $links );
 	}
 
+	public function test_project_shows_its_place_and_year(): void {
+		$project_id = self::factory()->post->create(
+			array(
+				'post_type'  => Projects::POST_TYPE,
+				'meta_input' => array(
+					Projects::PLACE => 'Łódź',
+					Projects::YEAR  => 2026,
+				),
+			)
+		);
+
+		$this->assertStringContainsString( 'Łódź, 2026', $this->render_on( '<!-- wp:klosz/project-place /-->', $project_id ) );
+	}
+
+	public function test_deleted_lamp_leaves_its_projects(): void {
+		$lamp_id    = $this->create_lamp( 'Dome' );
+		$project_id = self::factory()->post->create( array( 'post_type' => Projects::POST_TYPE ) );
+		add_post_meta( $project_id, Projects::LAMP, $lamp_id );
+		wp_delete_post( $lamp_id, true );
+
+		$this->assertSame( array(), get_post_meta( $project_id, Projects::LAMP, false ) );
+	}
+
+	/**
+	 * Blocks that describe a post.
+	 *
+	 * @return array<string, array{0: string}>
+	 */
+	public static function post_blocks(): array {
+		return array(
+			'details' => array( 'lamp-details' ),
+			'lamps'   => array( 'project-lamps' ),
+			'place'   => array( 'project-place' ),
+		);
+	}
+
+	/**
+	 * A 404 page or a template preview has no post.
+	 *
+	 * @dataProvider post_blocks
+	 *
+	 * @param string $name Block name without the namespace.
+	 */
+	public function test_block_without_a_post_prints_nothing( string $name ): void {
+		$this->go_to( home_url( '/nie-ma-takiej-strony/' ) );
+		$GLOBALS['post'] = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- The state of a 404 page.
+
+		$this->assertSame( '', trim( do_blocks( "<!-- wp:klosz/{$name} /-->" ) ) );
+	}
+
 	public function test_project_without_lamps_prints_nothing(): void {
 		$project_id = self::factory()->post->create( array( 'post_type' => Projects::POST_TYPE ) );
 

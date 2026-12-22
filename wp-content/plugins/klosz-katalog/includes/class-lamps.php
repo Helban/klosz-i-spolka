@@ -70,6 +70,8 @@ final class Lamps {
 					'search_items'          => __( 'Search lamps', 'klosz-katalog' ),
 					'not_found'             => __( 'No lamps yet.', 'klosz-katalog' ),
 					'all_items'             => __( 'All lamps', 'klosz-katalog' ),
+					'item_published'        => __( 'The lamp is in the catalogue.', 'klosz-katalog' ),
+					'item_updated'          => __( 'Changes saved.', 'klosz-katalog' ),
 					'featured_image'        => __( 'Photo of the lamp', 'klosz-katalog' ),
 					'set_featured_image'    => __( 'Choose a photo', 'klosz-katalog' ),
 					'remove_featured_image' => __( 'Remove the photo', 'klosz-katalog' ),
@@ -123,20 +125,12 @@ final class Lamps {
 	 * Exposes the fields to the editor through the REST API.
 	 */
 	private function register_fields(): void {
-		foreach ( array( self::POWER, self::DIAMETER, self::HEIGHT, self::PRICE ) as $number_field ) {
-			register_post_meta( self::POST_TYPE, $number_field, Fields::whole_number() );
+		foreach ( array( self::POWER, self::DIAMETER, self::HEIGHT ) as $measure ) {
+			register_post_meta( self::POST_TYPE, $measure, Fields::measure() );
 		}
 
+		register_post_meta( self::POST_TYPE, self::PRICE, Fields::whole_number() );
 		register_post_meta( self::POST_TYPE, self::MATERIAL, Fields::short_text() );
-		register_post_meta(
-			self::POST_TYPE,
-			self::COLOUR,
-			array(
-				'type'              => 'integer',
-				'single'            => false,
-				'sanitize_callback' => 'absint',
-				'show_in_rest'      => array( 'schema' => array( 'enum' => self::COLOURS ) ),
-			)
-		);
+		register_post_meta( self::POST_TYPE, self::COLOUR, Fields::repeated_number( array( 'enum' => self::COLOURS ) ) );
 	}
 }

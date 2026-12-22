@@ -26,11 +26,17 @@ const UsedLamps = ( { lampIds, onChange } ) => {
 	if ( ! records ) {
 		return null;
 	}
+	const titles = records.map( ( { title } ) =>
+		decodeEntities( title.rendered )
+	);
+	// Two lamps can share a name; the number tells them apart.
 	const names = new Map(
-		records.map( ( { id, title } ) => [
-			id,
-			decodeEntities( title.rendered ),
-		] )
+		records.map( ( { id }, index ) => {
+			const title = titles[ index ];
+			const isUnique =
+				titles.indexOf( title ) === titles.lastIndexOf( title );
+			return [ id, isUnique ? title : `${ title } (${ id })` ];
+		} )
 	);
 	const idsByName = new Map(
 		[ ...names ].map( ( [ id, name ] ) => [ name, id ] )

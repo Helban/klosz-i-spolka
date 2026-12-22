@@ -9,6 +9,8 @@ namespace Klosz;
 
 defined( 'ABSPATH' ) || exit;
 
+wp_interactivity_state( 'klosz/lamp-filters', array( 'answersAtOnce' => false ) );
+
 $klosz_filters = Catalogue::current_filters();
 $klosz_address = get_post_type_archive_link( Lamps::POST_TYPE );
 $klosz_kinds   = get_terms( array( 'taxonomy' => Lamps::KIND ) );
@@ -29,6 +31,7 @@ $klosz_selects = array(
 <div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by WordPress. ?>
 	data-wp-interactive="klosz/lamp-filters"
 	data-wp-router-region="klosz/lamp-filters"
+	data-wp-init="callbacks.catchUp"
 >
 	<form
 		action="<?php echo esc_url( $klosz_address ); ?>"
@@ -62,9 +65,9 @@ $klosz_selects = array(
 				</select>
 			</label>
 		<?php endforeach; ?>
-		<noscript><button type="submit"><?php esc_html_e( 'Show', 'klosz-katalog' ); ?></button></noscript>
 		<?php if ( $klosz_filters->are_active() ) : ?>
-			<a class="lamp-filters__clear" href="<?php echo esc_url( $klosz_address ); ?>"><?php esc_html_e( 'Clear filters', 'klosz-katalog' ); ?></a>
+			<a class="lamp-filters__clear" data-wp-on--click="actions.clear" href="<?php echo esc_url( $klosz_address ); ?>"><?php esc_html_e( 'Clear filters', 'klosz-katalog' ); ?></a>
 		<?php endif; ?>
+		<button type="submit" data-wp-bind--hidden="state.answersAtOnce"><?php esc_html_e( 'Show', 'klosz-katalog' ); ?></button>
 	</form>
 </div>

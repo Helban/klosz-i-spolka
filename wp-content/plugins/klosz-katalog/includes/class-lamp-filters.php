@@ -18,21 +18,21 @@ final class Lamp_Filters {
 	public const DIAMETER = 'srednica';
 
 	/**
-	 * Watts, both ends included.
+	 * Watts, both ends included. Fields keep one decimal, so ranges meet without a gap.
 	 */
 	private const POWER_RANGES = array(
-		'do-10' => array( 1, 10 ),
-		'11-20' => array( 11, 20 ),
-		'od-21' => array( 21, PHP_INT_MAX ),
+		'do-10'    => array( 0.1, 10 ),
+		'10-20'    => array( 10.1, 20 ),
+		'ponad-20' => array( 20.1, Fields::LARGEST_NUMBER ),
 	);
 
 	/**
 	 * Centimetres, both ends included.
 	 */
 	private const DIAMETER_RANGES = array(
-		'do-20' => array( 1, 20 ),
-		'21-40' => array( 21, 40 ),
-		'od-41' => array( 41, PHP_INT_MAX ),
+		'do-20'    => array( 0.1, 20 ),
+		'20-40'    => array( 20.1, 40 ),
+		'ponad-40' => array( 40.1, Fields::LARGEST_NUMBER ),
 	);
 
 	/**
@@ -125,9 +125,9 @@ final class Lamp_Filters {
 	 */
 	public static function power_labels(): array {
 		return array(
-			'do-10' => __( 'up to 10 W', 'klosz-katalog' ),
-			'11-20' => __( '11 to 20 W', 'klosz-katalog' ),
-			'od-21' => __( 'over 20 W', 'klosz-katalog' ),
+			'do-10'    => __( 'up to 10 W', 'klosz-katalog' ),
+			'10-20'    => __( '10 to 20 W', 'klosz-katalog' ),
+			'ponad-20' => __( 'over 20 W', 'klosz-katalog' ),
 		);
 	}
 
@@ -138,17 +138,17 @@ final class Lamp_Filters {
 	 */
 	public static function diameter_labels(): array {
 		return array(
-			'do-20' => __( 'up to 20 cm', 'klosz-katalog' ),
-			'21-40' => __( '21 to 40 cm', 'klosz-katalog' ),
-			'od-41' => __( 'over 40 cm', 'klosz-katalog' ),
+			'do-20'    => __( 'up to 20 cm', 'klosz-katalog' ),
+			'20-40'    => __( '20 to 40 cm', 'klosz-katalog' ),
+			'ponad-40' => __( 'over 40 cm', 'klosz-katalog' ),
 		);
 	}
 
 	/**
 	 * A numeric range condition.
 	 *
-	 * @param string             $field Meta key.
-	 * @param array{0:int,1:int} $range Lowest and highest accepted number.
+	 * @param string                    $field Meta key.
+	 * @param array{0: float, 1: float} $range Lowest and highest accepted number.
 	 * @return array<string, mixed>
 	 */
 	private static function between( string $field, array $range ): array {
@@ -156,7 +156,7 @@ final class Lamp_Filters {
 			'key'     => $field,
 			'value'   => $range,
 			'compare' => 'BETWEEN',
-			'type'    => 'UNSIGNED',
+			'type'    => 'DECIMAL(10,1)',
 		);
 	}
 

@@ -40,6 +40,8 @@ final class Projects {
 					'search_items'       => __( 'Search projects', 'klosz-katalog' ),
 					'not_found'          => __( 'No projects yet.', 'klosz-katalog' ),
 					'all_items'          => __( 'All projects', 'klosz-katalog' ),
+					'item_published'     => __( 'The project is on the site.', 'klosz-katalog' ),
+					'item_updated'       => __( 'Changes saved.', 'klosz-katalog' ),
 					'featured_image'     => __( 'Main photo', 'klosz-katalog' ),
 					'set_featured_image' => __( 'Choose a photo', 'klosz-katalog' ),
 				),
@@ -64,15 +66,20 @@ final class Projects {
 
 		register_post_meta( self::POST_TYPE, self::PLACE, Fields::short_text() );
 		register_post_meta( self::POST_TYPE, self::YEAR, Fields::whole_number() );
-		register_post_meta(
-			self::POST_TYPE,
-			self::LAMP,
-			array(
-				'type'              => 'integer',
-				'single'            => false,
-				'sanitize_callback' => 'absint',
-				'show_in_rest'      => true,
-			)
-		);
+		register_post_meta( self::POST_TYPE, self::LAMP, Fields::repeated_number() );
+
+		add_action( 'deleted_post', $this->forget_lamp( ... ), 10, 2 );
+	}
+
+	/**
+	 * Removes a deleted lamp from every project; its ID would stay there with no way to untick it.
+	 *
+	 * @param int      $post_id Deleted post.
+	 * @param \WP_Post $post    The post as it was.
+	 */
+	private function forget_lamp( int $post_id, \WP_Post $post ): void {
+		if ( Lamps::POST_TYPE === $post->post_type ) {
+			delete_metadata( 'post', 0, self::LAMP, $post_id, true );
+		}
 	}
 }

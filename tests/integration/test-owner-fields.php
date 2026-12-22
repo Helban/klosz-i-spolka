@@ -33,7 +33,7 @@ class Test_Owner_Fields extends Catalogue_Test_Case {
 		$response = $this->save_fields(
 			$lamp_id,
 			array(
-				Lamps::POWER    => 18,
+				Lamps::POWER    => 7.5,
 				Lamps::DIAMETER => 60,
 				Lamps::HEIGHT   => 29,
 				Lamps::PRICE    => 1290,
@@ -44,9 +44,9 @@ class Test_Owner_Fields extends Catalogue_Test_Case {
 		$lamp     = new Lamp_Data( $lamp_id );
 
 		$this->assertSame( 200, $response->get_status() );
-		$this->assertSame( array( '18 W', '60 cm across' ), $lamp->summary() );
-		$this->assertSame( array( '18 W', '2700, 3000 K', '60 cm', '29 cm', 'Steel, brass' ), array_values( $lamp->details() ) );
-		$this->assertSame( 'from PLN 1,290', $lamp->price() );
+		$this->assertSame( array( '7.5 W', '60 cm across' ), $lamp->summary() );
+		$this->assertSame( array( '7.5 W', '2700, 3000 K', '60 cm', '29 cm', 'Steel, brass' ), array_values( $lamp->details() ) );
+		$this->assertSame( "from PLN 1\u{00A0}290", $lamp->price() );
 	}
 
 	public function test_empty_fields_are_left_out(): void {

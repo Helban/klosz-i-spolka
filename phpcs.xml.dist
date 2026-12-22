@@ -27,6 +27,8 @@
 		<!-- Templates hold markup; breaking an escaped attribute over lines hides more than it helps. -->
 		<exclude-pattern>*/render.php</exclude-pattern>
 		<exclude-pattern>/tests/*</exclude-pattern>
+		<!-- The Description header must stay on one line. -->
+		<exclude-pattern>*/klosz-katalog.php</exclude-pattern>
 	</rule>
 
 	<rule ref="WordPress.WP.I18n">

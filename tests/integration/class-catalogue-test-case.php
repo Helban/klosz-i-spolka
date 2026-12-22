@@ -8,7 +8,7 @@
 use Klosz\Lamps;
 
 /**
- * Creates lamps the way the dashboard saves them.
+ * Creates lamps and reads the catalogue as a visitor.
  */
 abstract class Catalogue_Test_Case extends WP_UnitTestCase {
 
@@ -22,10 +22,10 @@ abstract class Catalogue_Test_Case extends WP_UnitTestCase {
 	/**
 	 * Creates a published lamp.
 	 *
-	 * @param string             $name    Name of the lamp.
-	 * @param array<string, int> $numbers Numeric fields by meta key.
-	 * @param array<int>         $colours Colour temperatures.
-	 * @param string             $kind    Slug of its kind, or ''.
+	 * @param string               $name    Name of the lamp.
+	 * @param array<string, float> $numbers Numeric fields by meta key.
+	 * @param array<int>           $colours Colour temperatures.
+	 * @param string               $kind    Slug of its kind, or ''.
 	 */
 	protected function create_lamp( string $name, array $numbers = array(), array $colours = array(), string $kind = '' ): int {
 		$lamp_id = self::factory()->post->create(

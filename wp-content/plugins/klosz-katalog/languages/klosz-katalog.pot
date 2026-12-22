@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T09:20:04+00:00\n"
+"POT-Creation-Date: 2026-12-22T09:41:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: klosz-katalog\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #. Description of the plugin
 #: klosz-katalog.php
-msgid "Lamps and finished projects the owner adds in the dashboard, with a filtered catalogue. Works with any theme."
+msgid "Lamps and finished projects the owner adds in the dashboard, with a filtered catalogue. The theme shows them through this plugin's blocks."
 msgstr ""
 
 #. Author of the plugin
@@ -36,49 +36,53 @@ msgstr ""
 
 #. translators: %s: colour temperature in kelvins.
 #. translators: %s: colour temperatures in kelvins, separated by commas.
-#: build/lamp-filters/render.php:20
+#: build/lamp-filters/render.php:22
 #: includes/class-lamp-data.php:85
 #, php-format
 msgid "%s K"
 msgstr ""
 
-#. translators: %d: power in watts.
-#: build/lamp-filters/render.php:24
+#. translators: %s: power in watts.
+#: build/lamp-filters/render.php:26
 #: includes/class-lamp-data.php:56
 msgid "Power"
 msgstr ""
 
-#: build/lamp-filters/render.php:25
+#: build/lamp-filters/render.php:27
 #: includes/class-lamp-data.php:57
 #: build/editor/index.js:1
 msgid "Colour of light"
 msgstr ""
 
-#. translators: %d: length in centimetres.
-#: build/lamp-filters/render.php:26
+#. translators: %s: length in centimetres.
+#: build/lamp-filters/render.php:28
 #: includes/class-lamp-data.php:59
 msgid "Diameter"
 msgstr ""
 
-#: build/lamp-filters/render.php:39
+#: build/lamp-filters/render.php:42
 msgid "Kind"
 msgstr ""
 
-#: build/lamp-filters/render.php:40
+#: build/lamp-filters/render.php:43
 msgid "All"
 msgstr ""
 
-#: build/lamp-filters/render.php:56
+#: build/lamp-filters/render.php:59
 msgid "any"
 msgstr ""
 
-#: build/lamp-filters/render.php:65
+#: build/lamp-filters/render.php:69
+msgid "Clear filters"
+msgstr ""
+
+#: build/lamp-filters/render.php:71
 #: build/lamp-details/index.js:1
 msgid "Show"
 msgstr ""
 
-#: build/lamp-filters/render.php:67
-msgid "Clear filters"
+#: build/project-lamps/render.php:35
+msgid "Lamps used here"
 msgstr ""
 
 #: includes/class-lamp-columns.php:38
@@ -90,27 +94,27 @@ msgstr ""
 msgid "Power and size"
 msgstr ""
 
-#. translators: %d: power in watts.
+#. translators: %s: power in watts.
 #: includes/class-lamp-data.php:35
 #: includes/class-lamp-data.php:56
 #, php-format
-msgid "%d W"
+msgid "%s W"
 msgstr ""
 
-#. translators: %d: diameter in centimetres.
+#. translators: %s: diameter in centimetres.
 #: includes/class-lamp-data.php:37
 #, php-format
-msgid "%d cm across"
+msgid "%s cm across"
 msgstr ""
 
-#. translators: %d: length in centimetres.
+#. translators: %s: length in centimetres.
 #: includes/class-lamp-data.php:59
 #: includes/class-lamp-data.php:61
 #, php-format
-msgid "%d cm"
+msgid "%s cm"
 msgstr ""
 
-#. translators: %d: length in centimetres.
+#. translators: %s: length in centimetres.
 #: includes/class-lamp-data.php:61
 msgid "Height"
 msgstr ""
@@ -131,7 +135,7 @@ msgid "up to 10 W"
 msgstr ""
 
 #: includes/class-lamp-filters.php:129
-msgid "11 to 20 W"
+msgid "10 to 20 W"
 msgstr ""
 
 #: includes/class-lamp-filters.php:130
@@ -143,7 +147,7 @@ msgid "up to 20 cm"
 msgstr ""
 
 #: includes/class-lamp-filters.php:142
-msgid "21 to 40 cm"
+msgid "20 to 40 cm"
 msgstr ""
 
 #: includes/class-lamp-filters.php:143
@@ -196,40 +200,53 @@ msgid "All lamps"
 msgstr ""
 
 #: includes/class-lamps.php:73
-msgid "Photo of the lamp"
+msgid "The lamp is in the catalogue."
 msgstr ""
 
 #: includes/class-lamps.php:74
 #: includes/class-projects.php:44
-msgid "Choose a photo"
+msgid "Changes saved."
 msgstr ""
 
 #: includes/class-lamps.php:75
+msgid "Photo of the lamp"
+msgstr ""
+
+#: includes/class-lamps.php:76
+#: includes/class-projects.php:46
+msgid "Choose a photo"
+msgstr ""
+
+#: includes/class-lamps.php:77
 msgid "Remove the photo"
 msgstr ""
 
-#: includes/class-lamps.php:89
+#: includes/class-lamps.php:91
 msgid "What the lamp is made of and where it works best."
 msgstr ""
 
-#: includes/class-lamps.php:105
+#: includes/class-lamps.php:107
 msgid "Kinds of lamps"
 msgstr ""
 
-#: includes/class-lamps.php:106
+#: includes/class-lamps.php:108
 msgid "Kind of lamp"
 msgstr ""
 
-#: includes/class-lamps.php:107
+#: includes/class-lamps.php:109
 msgid "Add a kind"
 msgstr ""
 
-#: includes/class-lamps.php:108
+#: includes/class-lamps.php:110
 msgid "Edit the kind"
 msgstr ""
 
-#: includes/class-lamps.php:109
+#: includes/class-lamps.php:111
 msgid "Search kinds"
+msgstr ""
+
+#: includes/class-plugin.php:78
+msgid "The lamp catalogue is incomplete on this server: its build directory is missing."
 msgstr ""
 
 #: includes/class-projects.php:33
@@ -270,10 +287,14 @@ msgid "All projects"
 msgstr ""
 
 #: includes/class-projects.php:43
+msgid "The project is on the site."
+msgstr ""
+
+#: includes/class-projects.php:45
 msgid "Main photo"
 msgstr ""
 
-#: includes/class-projects.php:58
+#: includes/class-projects.php:60
 msgid "What the customer needed and what you made."
 msgstr ""
 
@@ -291,6 +312,14 @@ msgstr ""
 
 #: build/editor/index.js:1
 msgid "4000 K, for work"
+msgstr ""
+
+#: build/editor/index.js:1
+msgid "Position in the catalogue"
+msgstr ""
+
+#: build/editor/index.js:1
+msgid "Lower numbers come first. A new lamp starts at the top."
 msgstr ""
 
 #: build/editor/index.js:1
@@ -369,4 +398,14 @@ msgstr ""
 #: build/project-lamps/block.json
 msgctxt "block description"
 msgid "Links to the lamps chosen in the project's panel."
+msgstr ""
+
+#: build/project-place/block.json
+msgctxt "block title"
+msgid "Place and year of a project"
+msgstr ""
+
+#: build/project-place/block.json
+msgctxt "block description"
+msgid "Shows the place and the year typed into the project's panel."
 msgstr ""

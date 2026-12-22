@@ -10,7 +10,7 @@ namespace Klosz;
 use WP_Query;
 
 /**
- * Narrows and orders /lampy/.
+ * Narrows and orders /lampy/ and the page of each kind, such as /rodzaj-lamp/wiszace/.
  */
 final class Catalogue {
 
@@ -29,7 +29,13 @@ final class Catalogue {
 	 */
 	public static function current_filters(): Lamp_Filters {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- A read-only, shareable catalogue address.
-		return Lamp_Filters::from_parameters( wp_unslash( $_GET ) );
+		$parameters = wp_unslash( $_GET );
+
+		if ( is_tax( Lamps::KIND ) ) {
+			$parameters[ Lamp_Filters::KIND ] = get_queried_object()->slug;
+		}
+
+		return Lamp_Filters::from_parameters( $parameters );
 	}
 
 	/**
@@ -38,7 +44,13 @@ final class Catalogue {
 	 * @param WP_Query $query Query about to run.
 	 */
 	private function narrow_archive( WP_Query $query ): void {
-		if ( is_admin() || ! $query->is_main_query() || ! $query->is_post_type_archive( Lamps::POST_TYPE ) ) {
+		if ( is_admin() || ! $query->is_main_query() ) {
+			return;
+		}
+
+		$is_archive = $query->is_post_type_archive( Lamps::POST_TYPE );
+
+		if ( ! $is_archive && ! $query->is_tax( Lamps::KIND ) ) {
 			return;
 		}
 
@@ -52,7 +64,12 @@ final class Catalogue {
 				'title'      => 'ASC',
 			)
 		);
-		$query->set( 'tax_query', $filters->tax_query() );
+
+		// The page of a kind is already limited to it.
+		if ( $is_archive ) {
+			$query->set( 'tax_query', $filters->tax_query() );
+		}
+
 		$query->set( 'meta_query', $filters->meta_query() );
 	}
 

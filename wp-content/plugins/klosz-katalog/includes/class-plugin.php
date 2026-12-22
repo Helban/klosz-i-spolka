@@ -30,6 +30,7 @@ final class Plugin {
 		add_action( 'init', $lamps->register( ... ) );
 		add_action( 'init', $projects->register( ... ) );
 		add_action( 'init', $this->register_blocks( ... ) );
+		add_action( 'admin_notices', $this->warn_about_missing_build( ... ) );
 		add_action( 'enqueue_block_editor_assets', $this->enqueue_editor_panels( ... ) );
 
 		( new Catalogue() )->register();
@@ -63,6 +64,20 @@ final class Plugin {
 		if ( is_readable( $manifest ) ) {
 			wp_register_block_types_from_metadata_collection( $build, $manifest );
 		}
+	}
+
+	/**
+	 * Without the compiled files the blocks and the fields silently disappear; say so.
+	 */
+	private function warn_about_missing_build(): void {
+		if ( ! current_user_can( 'activate_plugins' ) || is_readable( dirname( $this->plugin_file ) . '/build/blocks-manifest.php' ) ) {
+			return;
+		}
+
+		wp_admin_notice(
+			esc_html__( 'The lamp catalogue is incomplete on this server: its build directory is missing.', 'klosz-katalog' ),
+			array( 'type' => 'error' )
+		);
 	}
 
 	/**

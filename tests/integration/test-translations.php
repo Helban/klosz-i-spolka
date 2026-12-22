@@ -26,10 +26,24 @@ class Test_Translations extends WP_UnitTestCase {
 		return array_map( static fn ( Translation_Entry $entry ): string => $entry->translations[0] ?? '', $catalogue->entries );
 	}
 
+	/**
+	 * Reads the strings from the code itself: the committed .pot may be older than the code.
+	 */
 	public function test_translation_and_code_hold_the_same_strings(): void {
+		$fresh_template = get_temp_dir() . 'klosz-katalog.pot';
+		$command        = sprintf(
+			'wp i18n make-pot %s %s --exclude=src --domain=klosz-katalog 2>&1',
+			escapeshellarg( WP_PLUGIN_DIR . '/klosz-katalog' ),
+			escapeshellarg( $fresh_template )
+		);
+		exec( $command, $output, $exit_code ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_exec -- Fixed command, test only.
+		$this->assertSame( 0, $exit_code, implode( "\n", $output ) );
+
+		$in_code    = $this->strings_in( $fresh_template );
 		$translated = $this->strings_in( self::LANGUAGES . '-pl_PL.po' );
 
-		$this->assertEqualsCanonicalizing( array_keys( $this->strings_in( self::LANGUAGES . '.pot' ) ), array_keys( $translated ) );
+		$this->assertGreaterThan( 50, count( $in_code ) );
+		$this->assertEqualsCanonicalizing( array_keys( $in_code ), array_keys( $translated ) );
 		$this->assertNotContains( '', $translated );
 	}
 }
