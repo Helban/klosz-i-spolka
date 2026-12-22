@@ -1,0 +1,21 @@
+{
+	"name": "klosz-i-spolka",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Block theme and site plugin for klosz.helban.dev.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build --source-path=wp-content/plugins/klosz-katalog/src --output-path=wp-content/plugins/klosz-katalog/build --blocks-manifest=wp-content/plugins/klosz-katalog/build/blocks-manifest.php",
+		"start": "wp-scripts start --source-path=wp-content/plugins/klosz-katalog/src --output-path=wp-content/plugins/klosz-katalog/build --blocks-manifest=wp-content/plugins/klosz-katalog/build/blocks-manifest.php",
+		"env:start": "wp-env start",
+		"env:stop": "wp-env stop",
+		"env:test": "wp-env start --config=.wp-env.test.json",
+		"lint": "npm run lint:js && npm run lint:css",
+		"lint:js": "wp-scripts lint-js wp-content --no-error-on-unmatched-pattern",
+		"lint:css": "wp-scripts lint-style \"wp-content/**/*.css\" --allow-empty-input"
+	},
+	"devDependencies": {
+		"@wordpress/env": "12.4.1",
+		"@wordpress/scripts": "38.0.1"
+	}
+}

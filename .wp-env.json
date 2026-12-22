@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
+	"core": "https://downloads.wordpress.org/release/wordpress-7.2.zip",
+	"phpVersion": "8.3",
+	"port": 8894,
+	"testsEnvironment": false,
+	"plugins": [ "./wp-content/plugins/klosz-katalog" ],
+	"themes": [ "./wp-content/themes/klosz" ],
+	"mappings": {
+		"wp-content/site-content": "./content"
+	},
+	"lifecycleScripts": {
+		"afterStart": "wp-env run cli wp theme activate klosz"
+	}
+}
