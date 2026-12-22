@@ -24,10 +24,12 @@ const useOpenAtFirst = ( panel ) => {
 		if ( select( preferencesStore ).get( SCOPE, panel ) ) {
 			return;
 		}
-		dispatch( preferencesStore ).set( SCOPE, panel, true );
+		// Opened first, marked as seen second: each is saved by its own request, and if the first
+		// one lands last, the panel is still open.
 		if ( ! select( editorStore ).isEditorPanelOpened( panel ) ) {
 			dispatch( editorStore ).toggleEditorPanelOpened( panel );
 		}
+		dispatch( preferencesStore ).set( SCOPE, panel, true );
 	}, [ dispatch, panel, select ] );
 };
 

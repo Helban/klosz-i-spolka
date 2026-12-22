@@ -3,7 +3,7 @@
 Website of a fictional lamp maker: a block theme and a plugin with a catalogue the owner runs from
 the dashboard. A portfolio piece by [helban.dev](https://helban.dev); the company does not exist.
 
-Status: the plugin works, the theme holds bare templates.
+Status: runs locally; the enquiry form and the public deployment are still to come.
 
 ## Run it locally
 
@@ -21,7 +21,8 @@ Needs Docker, Node 22.22.2+ or 24.15+, and Composer.
 
 | Path | What lives there |
 |---|---|
-| `wp-content/themes/klosz` | presentation: tokens, templates, patterns, block CSS |
+| `wp-content/themes/klosz` | presentation: `theme.json`, templates, patterns, one CSS file per block |
+| `wp-content/themes/klosz/src/lit-room` | the room on the front page: WebGL that adds up light layers |
 | `wp-content/plugins/klosz-katalog/includes` | lamps, projects, their fields, the catalogue query |
 | `wp-content/plugins/klosz-katalog/src` | blocks and the editor panels; `build/` is generated |
 | `content` | seed content: texts in `content.json`, photos, import script |

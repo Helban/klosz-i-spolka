@@ -7,11 +7,22 @@
 	"icon": "lightbulb",
 	"description": "Links to the lamps chosen in the project's panel.",
 	"textdomain": "klosz-katalog",
-	"usesContext": [ "postId", "postType" ],
+	"usesContext": [
+		"postId",
+		"postType"
+	],
 	"supports": {
 		"html": false,
-		"interactivity": { "clientNavigation": true },
-		"spacing": { "margin": true }
+		"align": [
+			"wide",
+			"full"
+		],
+		"interactivity": {
+			"clientNavigation": true
+		},
+		"spacing": {
+			"margin": true
+		}
 	},
 	"editorScript": "file:./index.js",
 	"render": "file:./render.php"

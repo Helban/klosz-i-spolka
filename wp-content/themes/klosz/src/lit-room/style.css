@@ -1,0 +1,259 @@
+.wp-block-klosz-lit-room {
+	position: relative;
+	height: 100svh;
+	min-height: 38rem;
+	max-height: 68rem;
+	overflow: hidden;
+}
+
+.lit-room__picture,
+.lit-room__picture img,
+.lit-room__picture canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.lit-room__picture img {
+	object-fit: cover;
+	object-position: 60% 62%;
+}
+
+.lit-room__picture canvas {
+	opacity: 0;
+}
+
+.is-live .lit-room__picture canvas {
+	opacity: 1;
+}
+
+.lit-room__picture::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background:
+		linear-gradient(100deg, rgb(6 11 16 / 0.62), rgb(6 11 16 / 0) 48%),
+		linear-gradient(0deg, rgb(6 11 16 / 0.6), rgb(6 11 16 / 0) 26%),
+		linear-gradient(180deg, rgb(6 11 16 / 0.6), rgb(6 11 16 / 0) 20%);
+}
+
+.lit-room__words {
+	position: relative;
+	z-index: 1;
+	padding: calc(6rem + clamp(0rem, 3vh, 2.5rem)) var(--page-edge) 0;
+	pointer-events: none;
+}
+
+.lit-room__words > * {
+	margin-block: 0;
+	pointer-events: auto;
+}
+
+.lit-room__words > * + * {
+	margin-top: 1.25rem;
+	max-width: 27rem;
+}
+
+.lit-room__words h1 {
+	width: fit-content;
+}
+
+.lit-room__lamp {
+	position: absolute;
+	z-index: 1;
+	width: 5.5rem;
+	height: 5.5rem;
+	margin: -2.75rem 0 0 -2.75rem;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.lit-room__lamp span {
+	position: absolute;
+	left: 50%;
+	top: 100%;
+	translate: -50% -0.75rem;
+	white-space: nowrap;
+	padding: 0.35rem 0.75rem;
+	border-radius: 4px;
+	background: rgb(6 11 16 / 0.82);
+	font-size: var(--wp--preset--font-size--small);
+	opacity: 0;
+	transition: opacity 0.15s;
+	pointer-events: none;
+}
+
+.lit-room__lamp:hover span,
+.lit-room__lamp:focus-visible span {
+	opacity: 1;
+}
+
+.lit-room__lamp[data-lamp="stozki"] span {
+	left: auto;
+	right: 0;
+	translate: 0 -0.75rem;
+}
+
+.lit-room__dials {
+	position: absolute;
+	z-index: 2;
+	inset: auto var(--page-edge) clamp(1.25rem, 4vh, 2.5rem);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: 1rem 2.5rem;
+}
+
+.lit-room__warmth {
+	width: min(24rem, 100%);
+}
+
+.lit-room__warmth p {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	margin: 0;
+}
+
+.lit-room__warmth output {
+	font-variant-numeric: tabular-nums;
+}
+
+.lit-room__warmth input {
+	appearance: none;
+	display: block;
+	width: 100%;
+	height: 2.75rem;
+	margin: 0;
+	background:
+		linear-gradient(90deg, #ff9d3c, #ffd19a 45%, #fff 85%, #eaf1ff)
+		center / 100% 4px no-repeat;
+	cursor: grab;
+}
+
+.lit-room__warmth input::-webkit-slider-thumb {
+	appearance: none;
+	width: 1.5rem;
+	height: 1.5rem;
+	border: 0;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 0 0 5px rgb(255 217 160 / 0.28);
+}
+
+.lit-room__warmth input::-moz-range-thumb {
+	width: 1.5rem;
+	height: 1.5rem;
+	border: 0;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 0 0 5px rgb(255 217 160 / 0.28);
+}
+
+.lit-room__all {
+	min-width: 10.5rem;
+	padding: 0.7rem 1.1rem;
+	border: 1px solid rgb(255 255 255 / 0.6);
+	border-radius: 4px;
+	background: rgb(6 11 16 / 0.35);
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.lit-room__all:hover {
+	background: rgb(6 11 16 / 0.7);
+}
+
+.lit-room__go {
+	margin-left: auto;
+}
+
+/* Until the canvas runs there is nothing to control; keep the space. */
+.wp-block-klosz-lit-room:not(.is-live) .lit-room__warmth,
+.wp-block-klosz-lit-room:not(.is-live) .lit-room__all {
+	visibility: hidden;
+}
+
+.wp-block-klosz-lit-room.is-in-editor {
+	height: 34rem;
+	min-height: 0;
+	background: url(../../assets/room/wide/poster.avif) 60% 62% / cover;
+}
+
+@media (max-width: 47.99rem) {
+
+	.wp-block-klosz-lit-room {
+		min-height: 41rem;
+		max-height: 60rem;
+	}
+
+	.lit-room__picture {
+		inset: 0 0 auto;
+		height: 74%;
+	}
+
+	.lit-room__picture img {
+		object-position: 50% 55%;
+	}
+
+	.lit-room__picture::after {
+		background:
+			linear-gradient(0deg, var(--wp--preset--color--night), rgb(11 18 24 / 0) 34%),
+			linear-gradient(180deg, rgb(6 11 16 / 0.55), rgb(6 11 16 / 0) 22%);
+	}
+
+	.lit-room__words {
+		position: absolute;
+		inset: auto 0 11.25rem;
+		padding-top: 0;
+	}
+
+	.lit-room__words > * + * {
+		margin-top: 0.75rem;
+	}
+
+	.lit-room__dials {
+		gap: 0.75rem 1rem;
+	}
+
+	.lit-room__warmth {
+		width: 100%;
+	}
+
+	.lit-room__all,
+	.lit-room__go {
+		flex: 1;
+		min-width: 0;
+		margin: 0;
+		padding-inline: 0.75rem !important;
+		text-align: center;
+	}
+
+	.lit-room__lamp {
+		width: 4.5rem;
+		height: 4.5rem;
+		margin: -2.25rem 0 0 -2.25rem;
+	}
+}
+
+@media (min-width: 48rem) and (max-height: 46rem) {
+
+	.lit-room__words > * + * {
+		max-width: 19.5rem;
+		margin-top: 0.875rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.lit-room__lamp span {
+		transition: none;
+	}
+}

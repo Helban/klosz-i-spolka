@@ -1,6 +1,7 @@
 node_modules/
 vendor/
 wp-content/plugins/*/build/
+wp-content/themes/*/build/
 artifacts/
 .wp-env.override.json
 .wp-env.test.override.json

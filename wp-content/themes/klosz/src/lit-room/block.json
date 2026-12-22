@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "klosz/lit-room",
+	"title": "Pokój z lampami",
+	"category": "theme",
+	"icon": "lightbulb",
+	"description": "Pokój o zmierzchu, w którym odwiedzający zapala lampy i zmienia barwę światła. Tekst na nim edytujesz jak każdy inny.",
+	"textdomain": "klosz",
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"align": [ "full" ]
+	},
+	"attributes": {
+		"align": { "type": "string", "default": "full" }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

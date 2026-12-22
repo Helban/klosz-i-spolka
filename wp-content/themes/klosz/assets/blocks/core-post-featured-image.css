@@ -1,0 +1,4 @@
+.wp-block-post-featured-image img {
+	width: 100%;
+	background: var(--wp--preset--color--dusk);
+}

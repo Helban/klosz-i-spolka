@@ -1,0 +1,97 @@
+/* Lamps hang on the page without frames; pointing at one dims the others. */
+.lamps {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+	gap: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 2vw, 1.75rem);
+}
+
+.lamps > li {
+	position: relative;
+	margin: 0;
+	transition: filter 0.35s;
+}
+
+@media (hover: hover) {
+
+	.lamps:has(> li:hover) > li:not(:hover) {
+		filter: brightness(0.5);
+	}
+}
+
+.lamps > li > * {
+	margin-block: 0;
+}
+
+.lamps .wp-block-post-title {
+	margin-top: 1rem;
+	font-size: var(--wp--preset--font-size--large);
+}
+
+.lamps .wp-block-post-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.lamps .wp-block-post-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.projects > li {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+	gap: clamp(1.5rem, 5vw, 5rem);
+	align-items: end;
+	margin-bottom: var(--wp--preset--spacing--60);
+}
+
+.projects > li:last-child {
+	margin-bottom: 0;
+}
+
+.projects > li:nth-child(even) {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+}
+
+.projects > li:nth-child(even) > .wp-block-post-featured-image {
+	order: 1;
+}
+
+.projects > li > * {
+	margin: 0;
+}
+
+.projects .wp-block-post-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.projects .wp-block-post-title a:hover {
+	color: var(--wp--preset--color--glow);
+}
+
+@media (max-width: 47.99rem) {
+
+	.lamps {
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+		gap: 2rem 1rem;
+	}
+
+	.projects > li,
+	.projects > li:nth-child(even) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.projects > li:nth-child(even) > .wp-block-post-featured-image {
+		order: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.lamps > li {
+		transition: none;
+	}
+}

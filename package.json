@@ -5,8 +5,11 @@
 	"description": "Block theme and site plugin for klosz.helban.dev.",
 	"license": "GPL-2.0-or-later",
 	"scripts": {
-		"build": "wp-scripts build --experimental-modules --source-path=wp-content/plugins/klosz-katalog/src --output-path=wp-content/plugins/klosz-katalog/build --blocks-manifest=wp-content/plugins/klosz-katalog/build/blocks-manifest.php",
-		"start": "wp-scripts start --experimental-modules --source-path=wp-content/plugins/klosz-katalog/src --output-path=wp-content/plugins/klosz-katalog/build --blocks-manifest=wp-content/plugins/klosz-katalog/build/blocks-manifest.php",
+		"build": "npm run build:plugin && npm run build:theme",
+		"build:plugin": "wp-scripts build --experimental-modules --source-path=wp-content/plugins/klosz-katalog/src --output-path=wp-content/plugins/klosz-katalog/build --blocks-manifest=wp-content/plugins/klosz-katalog/build/blocks-manifest.php",
+		"build:theme": "wp-scripts build --experimental-modules --source-path=wp-content/themes/klosz/src --output-path=wp-content/themes/klosz/build --blocks-manifest=wp-content/themes/klosz/build/blocks-manifest.php",
+		"start:plugin": "wp-scripts start --experimental-modules --source-path=wp-content/plugins/klosz-katalog/src --output-path=wp-content/plugins/klosz-katalog/build --blocks-manifest=wp-content/plugins/klosz-katalog/build/blocks-manifest.php",
+		"start:theme": "wp-scripts start --experimental-modules --source-path=wp-content/themes/klosz/src --output-path=wp-content/themes/klosz/build --blocks-manifest=wp-content/themes/klosz/build/blocks-manifest.php",
 		"env:start": "wp-env start",
 		"env:stop": "wp-env stop",
 		"env:test": "wp-env start --config=.wp-env.test.json",

@@ -1,0 +1,23 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName": "main", "style": {"spacing": {"padding": {"bottom": "var:preset|spacing|60"}}}, "layout": {"type": "constrained", "contentSize": "80rem"}} -->
+<main class="wp-block-group" style="padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"className": "page-top", "layout": {"type": "default"}} -->
+<div class="wp-block-group page-top"><!-- wp:query-title {"type":"archive","showPrefix":false} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":2,"query":{"inherit":true}} -->
+<div class="wp-block-query"><!-- wp:post-template {"className":"projects"} -->
+<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2"} /-->
+
+<!-- wp:group {"layout": {"type": "default"}} -->
+<div class="wp-block-group"><!-- wp:klosz/project-place /-->
+
+<!-- wp:post-title {"isLink":true} /-->
+
+<!-- wp:post-excerpt /--></div>
+<!-- /wp:group -->
+<!-- /wp:post-template --></div>
+<!-- /wp:query --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

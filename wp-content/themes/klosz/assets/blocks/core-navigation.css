@@ -1,0 +1,29 @@
+.site-header .wp-block-navigation {
+	--navigation-gap: 2rem;
+	gap: var(--navigation-gap);
+}
+
+.site-header .wp-block-navigation a {
+	color: var(--wp--preset--color--white);
+	padding-block: 0.75rem;
+	text-decoration: none;
+}
+
+.site-header .wp-block-navigation a:is(:hover, [aria-current="page"]) {
+	text-decoration: underline 1px;
+	text-underline-offset: 0.35em;
+}
+
+/* Core paints the open menu black on white with a stronger selector. */
+.wp-block-navigation__responsive-container.is-menu-open {
+	background: var(--wp--preset--color--night) !important;
+	color: var(--wp--preset--color--white) !important;
+	padding: 1.5rem;
+}
+
+.site-header .wp-block-navigation__responsive-container.is-menu-open a {
+	color: var(--wp--preset--color--white);
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 1.625rem;
+	font-weight: 300;
+}

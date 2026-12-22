@@ -1,7 +1,7 @@
 /**
  * Theme Name:        Klosz i Spółka
- * Description:       Block theme for klosz.helban.dev.
- * Version:           0.1.0
+ * Description:       Block theme of a lamp maker, dark until you light it.
+ * Version:           0.2.0
  * Author:            Adam Kramarczyk
  * Author URI:        https://helban.dev
  * Text Domain:       klosz
@@ -11,3 +11,232 @@
  * License:           GNU General Public License v2.0 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  */
+
+/* From the window's edge to the text column, for sections that bleed. */
+:root {
+	--gutter: var(--wp--style--root--padding-left, 1.25rem);
+	--column-edge: calc((100vw - 80rem) / 2);
+	--page-edge: max(var(--gutter), var(--column-edge));
+}
+
+.wp-site-blocks {
+	overflow-x: clip;
+}
+
+:focus-visible {
+	outline: 2px solid var(--wp--preset--color--glow);
+	outline-offset: 4px;
+}
+
+h1,
+h2,
+h3 {
+	text-wrap: balance;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+.wp-site-blocks > * + * {
+	margin-block-start: 0;
+}
+
+.site-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 2rem;
+	padding-block: 1.25rem;
+}
+
+.site-header > * {
+	margin-block: 0;
+}
+
+.site-header .wp-block-site-title a {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 1.25rem;
+	font-weight: 400;
+	color: var(--wp--preset--color--white);
+	text-decoration: none;
+}
+
+/* On the front page the header lies on the picture of the room. */
+.home .wp-site-blocks > header {
+	position: absolute;
+	z-index: 3;
+	inset: 0 0 auto;
+}
+
+.admin-bar.home .wp-site-blocks > header {
+	top: var(--wp-admin--admin-bar--height, 32px);
+}
+
+.page-top {
+	padding-block: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.lead {
+	color: var(--wp--preset--color--mist);
+}
+
+.section-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.75rem 2rem;
+}
+
+/* Three photos of one lamp, edge to edge, so only the light differs. */
+.colours {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0;
+}
+
+.colours > * {
+	margin: 0;
+}
+
+.colours img {
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+}
+
+.colours .words {
+	padding: 1.25rem clamp(1rem, 2.5vw, 2.5rem) 0 0;
+}
+
+.colours > :first-child .words {
+	padding-left: var(--page-edge);
+}
+
+.colours > * + * .words {
+	padding-left: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+.colours h3 {
+	margin: 0;
+}
+
+.colours p {
+	margin-top: 0.5rem;
+	color: var(--wp--preset--color--mist);
+}
+
+.workshop {
+	display: grid;
+	grid-template-columns: 7fr 5fr;
+	gap: clamp(1.5rem, 4vw, 4rem);
+	align-items: end;
+}
+
+.workshop > * {
+	margin: 0;
+}
+
+.workshop .wide-photo {
+	grid-column: 1 / -1;
+	margin-inline: calc(-1 * var(--page-edge)) 0;
+}
+
+.workshop img {
+	width: 100%;
+	object-fit: cover;
+}
+
+/* The page ends with the light on. */
+.lights-on {
+	background: var(--wp--preset--color--glow);
+	color: var(--wp--preset--color--night);
+}
+
+.lights-on .wp-element-button {
+	background: var(--wp--preset--color--night);
+	color: var(--wp--preset--color--white);
+}
+
+.lights-on .wp-element-button:hover {
+	background: var(--wp--preset--color--dusk);
+}
+
+.site-footer {
+	display: grid;
+	grid-template-columns: 2fr 1fr 1fr;
+	gap: 2rem;
+	padding-block: 3.5rem 2.5rem;
+	color: var(--wp--preset--color--mist);
+}
+
+.site-footer > * {
+	margin: 0;
+}
+
+.site-footer p {
+	margin: 0;
+}
+
+.site-footer a {
+	color: var(--wp--preset--color--white);
+}
+
+.site-footer .credit {
+	grid-column: 1 / -1;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.lamp-page {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+	gap: clamp(2rem, 6vw, 6rem);
+	align-items: start;
+	padding-block: clamp(1rem, 3vw, 2rem) var(--wp--preset--spacing--60);
+}
+
+.lamp-page > * {
+	margin: 0;
+}
+
+.lamp-page .photo {
+	position: sticky;
+	top: 1.5rem;
+}
+
+.lamp-page h1 {
+	margin-block: 0.75rem 0.5rem;
+}
+
+@media (max-width: 60rem) {
+
+	.lamp-page {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.lamp-page .photo {
+		position: static;
+	}
+}
+
+@media (max-width: 47.99rem) {
+
+	.colours,
+	.workshop,
+	.site-footer {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.colours {
+		gap: 2.5rem;
+	}
+
+	.colours img {
+		aspect-ratio: 5 / 4;
+	}
+
+	.colours > * .words {
+		padding-inline: var(--wp--style--root--padding-left);
+	}
+}

@@ -13,6 +13,7 @@ namespace Klosz\Seed;
 use RuntimeException;
 use Klosz\Lamps;
 use Klosz\Projects;
+use WP_Block_Patterns_Registry;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -162,6 +163,37 @@ foreach ( $klosz_content['projects'] as $klosz_project ) {
 	);
 	save_rows( $klosz_id, Projects::LAMP, array_map( static fn ( string $slug ): int => $klosz_lamp_ids[ $slug ], $klosz_project['lamps'] ) );
 	set_post_thumbnail( $klosz_id, save_photo( $klosz_project['slug'] . '.webp', $klosz_project['photo'] ) );
+}
+
+// Pages and the post every fresh WordPress starts with.
+foreach ( array( 'page' => array( 'sample-page', 'przykladowa-strona' ), 'post' => array( 'hello-world', 'witaj-swiecie' ) ) as $klosz_type => $klosz_slugs ) {
+	foreach ( $klosz_slugs as $klosz_slug ) {
+		$klosz_default = get_page_by_path( $klosz_slug, OBJECT, $klosz_type );
+
+		if ( $klosz_default ) {
+			wp_trash_post( $klosz_default->ID );
+		}
+	}
+}
+
+foreach ( $klosz_content['pages'] as $klosz_page ) {
+	$klosz_sections = array_map(
+		static fn ( string $slug ): string => WP_Block_Patterns_Registry::get_instance()->get_registered( 'klosz/' . $slug )['content'],
+		$klosz_page['patterns']
+	);
+	$klosz_id       = save_entry(
+		array(
+			'post_type'    => 'page',
+			'post_name'    => $klosz_page['slug'],
+			'post_title'   => $klosz_page['name'],
+			'post_content' => implode( "\n\n", array( ...$klosz_sections, paragraphs( $klosz_page['text'] ?? array() ) ) ),
+		)
+	);
+
+	if ( $klosz_page['front'] ?? false ) {
+		update_option( 'show_on_front', 'page' );
+		update_option( 'page_on_front', $klosz_id );
+	}
 }
 
 printf( "%d lamps, %d projects\n", count( $klosz_content['lamps'] ), count( $klosz_content['projects'] ) );
