@@ -3,11 +3,12 @@
 Website of a fictional lamp maker: a block theme and a plugin with a catalogue the owner runs from
 the dashboard. A portfolio piece by [helban.dev](https://helban.dev); the company does not exist.
 
-Status: runs locally; the public deployment is still to come.
+Live: [klosz.helban.dev](https://klosz.helban.dev) (in Polish). Send an enquiry there and you will see how
+the owner gets it.
 
 ## Run it locally
 
-Needs Docker, Node 22.22.2+ or 24.15+, and Composer.
+Needs Docker, Node 22.22.2+ or 24.15+, and Composer. On a server: PHP 8.1+ with mbstring, WordPress 7.0+.
 
     npm ci
     composer install
@@ -28,10 +29,9 @@ Needs Docker, Node 22.22.2+ or 24.15+, and Composer.
 | `wp-content/plugins/klosz-katalog/includes/enquiries` | the enquiry form: receiving, keeping, mailing, deleting |
 | `wp-content/plugins/klosz-katalog/src` | blocks and the editor panels; `build/` is generated |
 | `content` | seed content: texts in `content.json`, photos, import script |
-| `design` | the rendered pictures and the scripts that make them |
+| `wp-content/mu-plugins` | only for the public demo: keeps mail to the made-up company from leaving |
 | `tests/integration` | PHPUnit tests inside WordPress |
-| `tests/browser` | Playwright tests: a visitor's and the owner's way through the site |
-| `checks` | opens every page in fourteen window sizes and reports broken layout |
+| `tests/browser` | Playwright tests: a visitor's and the owner's way through the site, and every page in fourteen window sizes |
 
 ## Check it
 
@@ -39,7 +39,7 @@ Needs Docker, Node 22.22.2+ or 24.15+, and Composer.
     npm run env:test && composer test
     npm run test:js
     npm run test:browser       # on the env:test site; first time: npx playwright install chromium-headless-shell
-    python3 checks/layout_sweep.py http://localhost:8894 /tmp/sweep      # needs playwright
+    npm run test:layout        # looks for squeezed, cut and overlapping texts
 
 ## Business rules and traps
 
@@ -56,15 +56,16 @@ Needs Docker, Node 22.22.2+ or 24.15+, and Composer.
   description is that page's heading ("Lampy wiszące"); its name is the short label in the filters.
 - Filters that would find nothing are disabled, so a visitor cannot click into an empty list. The form
   decides that in PHP (`Lamp_Filters::accept()`), the list in SQL; a test compares the two.
-- Account names are kept out of the sitemap, author pages and the public REST API (`Account_Names`).
+- Account names are kept out of the sitemap, author pages, feeds, link previews and the public REST API
+  (`Account_Names`). Fields of a lamp behind a password are kept out of that API too (`Protected_Entries`).
 - The room on the front page shows six particular lamps. `inc/room-lamps.php` ties them to the
   catalogue by slug; a lamp the owner deletes keeps a plain description there and loses its link.
 - An enquiry is saved first and mailed second, so a broken mail server loses nothing; the list in the
   dashboard says which e-mails failed. The visitor gets no copy: a form that mails any address typed
   into it is a tool for spammers.
 - The form works without scripts and redirects after sending. A robot that fills the hidden field is
-  thanked and ignored. One connection can send ten enquiries an hour; it is recognised by
-  `REMOTE_ADDR`, so behind a proxy the server has to restore the visitor's address there.
+  thanked and ignored. One connection can send ten enquiries an hour, everybody together a hundred. A
+  connection is recognised by `REMOTE_ADDR`, so behind a proxy the server has to restore the visitor's address there.
 - The form has no nonce: visitors without an account all get the same one, so it proves nothing and
   fails on cached pages.
 - An enquiry stays exactly as typed ("ceiling <3 m") and is escaped wherever it is printed. Do not
@@ -86,7 +87,7 @@ Needs Docker, Node 22.22.2+ or 24.15+, and Composer.
 
 ## The room on the front page
 
-`design/render/interior.py` renders the room seven times, each time with one light on. The block adds
+The room was rendered in Blender seven times, each time with one light on. The block adds
 the layers up in linear light on a WebGL canvas, so a switch is a weight and a colour of light is a
 tint. Without a graphics card the visitor gets a picture of the lit room and painting starts with the
 first click; without WebGL or scripts the picture stays.
@@ -96,9 +97,25 @@ turned pink in steps. Each holds the cube root of light divided by its peak (`ro
 
 ## Deploy
 
-    npm ci && npm run build && npm run i18n:compile
+    npm ci && npm run build
+    npm run env:start && npm run i18n:compile
 
-Upload `wp-content/themes/klosz` and `wp-content/plugins/klosz-katalog` without their `src`
-directories, activate both, then save Settings > Permalinks once. The server has to send `.avif` as
-`image/avif` (Apache: `AddType image/avif .avif`). A theme uploaded without `build/` says so in the
-dashboard.
+1. Install WordPress under its final `https` address: the seed writes full addresses of photos.
+2. `wp language core install pl_PL --activate` and `wp rewrite structure '/%postname%/'`. On Apache add
+   WordPress's standard `.htaccess`.
+3. Upload `wp-content/themes/klosz` and `wp-content/plugins/klosz-katalog` without their `src`
+   directories, then activate both. A theme or plugin uploaded without `build/` says so in the dashboard.
+4. For a demo upload `wp-content/mu-plugins` too, and fill the site: copy `content` outside the public
+   directory and run `wp eval-file <path>/seed.php --user=<administrator>`. It overwrites its own pages,
+   lamps and projects every time.
+5. Enquiries are deleted by WordPress's daily job, which waits for a visitor. Run it from the server's cron:
+   `wp cron event run --due-now`.
+6. The server has to send `.avif` as `image/avif` (Apache: `AddType image/avif .avif`).
+
+Raise `Version` in the theme's `style.css` with every change of styles or room pictures: browsers keep the
+old files until it changes.
+
+## Licence
+
+GPL-2.0-or-later, see `LICENSE`. Fonts, the tone curve and the furniture in the pictures come from others:
+`wp-content/themes/klosz/THIRD-PARTY.md`.

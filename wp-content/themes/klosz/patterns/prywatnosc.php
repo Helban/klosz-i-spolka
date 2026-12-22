@@ -26,7 +26,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Imię, adres e-mail, telefon i treść zapytania zapisują się w panelu tej strony. Służą tylko do pokazania, jak działa formularz: nikomu ich nie przekazuję i nikt na nie nie odpisuje. Po 7 dniach kasują się same.</p>
+<p>Imię, adres e-mail, telefon i treść zapytania zapisują się w panelu tej strony. Służą tylko do pokazania, jak działa formularz: nikomu ich nie przekazuję i nikt na nie nie odpisuje. Po 7 dniach kasują się same, a z kopii zapasowych serwera znikają najpóźniej dwa tygodnie później.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -34,7 +34,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Przez godzinę po wysłaniu strona pamięta zaszyfrowany skrót adresu IP. Dzięki temu jedna osoba nie zasypie panelu setkami zapytań.</p>
+<p>Po wysłaniu zapytania strona pamięta najwyżej dwa dni zaszyfrowany skrót adresu IP. Dzięki temu jedna osoba nie zasypie panelu setkami zapytań.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
