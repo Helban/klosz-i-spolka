@@ -3,8 +3,10 @@
 Website of a fictional lamp maker: a block theme and a plugin with a catalogue the owner runs from
 the dashboard. A portfolio piece by [helban.dev](https://helban.dev); the company does not exist.
 
-Live: [klosz.helban.dev](https://klosz.helban.dev) (in Polish). Send an enquiry there and you will see how
-the owner gets it.
+Live, in Polish: [klosz.helban.dev](https://klosz.helban.dev). Send an enquiry there to see how the owner
+gets it; enquiries disappear after seven days.
+
+![Front page: a room at dusk in which the visitor switches lamps on and off](wp-content/themes/klosz/screenshot.png)
 
 ## Run it locally
 
@@ -93,7 +95,7 @@ tint. Without a graphics card the visitor gets a picture of the lit room and pai
 first click; without WebGL or scripts the picture stays.
 
 The layers are AVIF files stored as RGB, not YUV: browsers round YUV differently and dark walls
-turned pink in steps. Each holds the cube root of light divided by its peak (`room.json`).
+turn pink in steps. Each holds the cube root of light divided by its peak (`room.json`).
 
 ## Deploy
 
