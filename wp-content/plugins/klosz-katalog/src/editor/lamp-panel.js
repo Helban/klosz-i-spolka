@@ -68,14 +68,50 @@ const PositionField = () => {
 	);
 };
 
+const describeMeasures = () => [
+	{
+		name: 'klosz_diameter',
+		label: __( 'Diameter (cm)', 'klosz-katalog' ),
+	},
+	{
+		name: 'klosz_height',
+		label: __( 'Height (cm)', 'klosz-katalog' ),
+	},
+	{
+		name: 'klosz_cord',
+		label: __( 'Cord (cm)', 'klosz-katalog' ),
+	},
+];
+
+const describeTexts = () => [
+	{
+		name: 'klosz_light_source',
+		label: __( 'Light source', 'klosz-katalog' ),
+		help: __(
+			'For example: replaceable LED bulb, E27.',
+			'klosz-katalog'
+		),
+	},
+	{
+		name: 'klosz_material',
+		label: __( 'Material', 'klosz-katalog' ),
+	},
+	{
+		name: 'klosz_lead_time',
+		label: __( 'Lead time', 'klosz-katalog' ),
+		help: __( 'For example: 3 weeks.', 'klosz-katalog' ),
+	},
+];
+
 const LampFields = () => {
 	const [ fields, setField ] = useFields( LAMP );
-	const measureField = ( name, label ) => (
+	const numberField = ( { name, ...description } ) => (
 		<NumberField
-			label={ label }
+			key={ name }
 			step={ 0.1 }
 			number={ fields[ name ] }
 			onChange={ ( number ) => setField( name, number ) }
+			{ ...description }
 		/>
 	);
 
@@ -84,41 +120,33 @@ const LampFields = () => {
 			name="lamp"
 			title={ __( 'Lamp details', 'klosz-katalog' ) }
 		>
-			{ measureField(
-				'klosz_power',
-				__( 'Power (W)', 'klosz-katalog' )
-			) }
-			{ measureField(
-				'klosz_diameter',
-				__( 'Diameter (cm)', 'klosz-katalog' )
-			) }
-			{ measureField(
-				'klosz_height',
-				__( 'Height (cm)', 'klosz-katalog' )
-			) }
-			<TextControl
-				label={ __( 'Material', 'klosz-katalog' ) }
-				value={ fields.klosz_material ?? '' }
-				onChange={ ( text ) =>
-					setField( 'klosz_material', text )
-				}
-				__next40pxDefaultSize
-			/>
-			<NumberField
-				label={ __( 'Price from (PLN)', 'klosz-katalog' ) }
-				help={ __(
+			{ numberField( {
+				name: 'klosz_price_from',
+				label: __( 'Price from (PLN)', 'klosz-katalog' ),
+				help: __(
 					'Leave empty to hide the price.',
 					'klosz-katalog'
-				) }
-				number={ fields.klosz_price_from }
-				onChange={ ( price ) =>
-					setField( 'klosz_price_from', price )
-				}
-			/>
+				),
+				step: 1,
+			} ) }
+			{ numberField( {
+				name: 'klosz_power',
+				label: __( 'Power (W)', 'klosz-katalog' ),
+			} ) }
 			<ColourField
 				colours={ fields[ COLOUR ] ?? [] }
 				onChange={ ( colours ) => setField( COLOUR, colours ) }
 			/>
+			{ describeMeasures().map( numberField ) }
+			{ describeTexts().map( ( { name, ...description } ) => (
+				<TextControl
+					key={ name }
+					value={ fields[ name ] ?? '' }
+					onChange={ ( text ) => setField( name, text ) }
+					__next40pxDefaultSize
+					{ ...description }
+				/>
+			) ) }
 			<PositionField />
 		</FieldsPanel>
 	);

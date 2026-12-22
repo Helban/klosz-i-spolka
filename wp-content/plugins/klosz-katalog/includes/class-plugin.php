@@ -34,6 +34,9 @@ final class Plugin {
 		add_action( 'enqueue_block_editor_assets', $this->enqueue_editor_panels( ... ) );
 
 		( new Catalogue() )->register();
+		( new Catalogue_Headings() )->register();
+		( new Page_Meta() )->register();
+		( new Photos() )->register();
 		( new Lamp_Columns() )->register();
 
 		register_activation_hook(

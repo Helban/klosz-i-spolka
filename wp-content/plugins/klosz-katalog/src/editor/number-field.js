@@ -1,7 +1,13 @@
 import { TextControl } from '@wordpress/components';
+import { useState } from '@wordpress/element';
+
+import { readNumber } from './read-number';
 
 /**
  * A number from 0 up; an empty box is stored as 0, "not given".
+ *
+ * The box keeps the text as typed until the owner leaves it. Writing the rounded number back after
+ * every key turned "780,50" into 7810.
  *
  * @param {Object}                   props
  * @param {string}                   props.label    Label with the unit.
@@ -10,20 +16,23 @@ import { TextControl } from '@wordpress/components';
  * @param {number}                   props.number   Current number.
  * @param {(number: number) => void} props.onChange Receives the new number.
  */
-export const NumberField = ( { label, help, step = 1, number, onChange } ) => (
-	<TextControl
-		label={ label }
-		help={ help }
-		type="number"
-		min={ 0 }
-		step={ step }
-		value={ number || '' }
-		onChange={ ( typed ) =>
-			onChange(
-				Math.round( Math.max( 0, parseFloat( typed ) || 0 ) / step ) /
-					Math.round( 1 / step )
-			)
-		}
-		__next40pxDefaultSize
-	/>
-);
+export const NumberField = ( { label, help, step = 1, number, onChange } ) => {
+	const [ typed, setTyped ] = useState( null );
+	const stored = number ? String( number ).replace( '.', ',' ) : '';
+
+	return (
+		<TextControl
+			label={ label }
+			help={ help }
+			inputMode="decimal"
+			autoComplete="off"
+			value={ typed ?? stored }
+			onChange={ ( text ) => {
+				setTyped( text );
+				onChange( readNumber( text, step ) );
+			} }
+			onBlur={ () => setTyped( null ) }
+			__next40pxDefaultSize
+		/>
+	);
+};

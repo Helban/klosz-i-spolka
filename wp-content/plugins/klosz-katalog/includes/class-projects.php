@@ -42,6 +42,7 @@ final class Projects {
 					'all_items'          => __( 'All projects', 'klosz-katalog' ),
 					'item_published'     => __( 'The project is on the site.', 'klosz-katalog' ),
 					'item_updated'       => __( 'Changes saved.', 'klosz-katalog' ),
+					'item_trashed'       => __( 'The project is in the trash.', 'klosz-katalog' ),
 					'featured_image'     => __( 'Main photo', 'klosz-katalog' ),
 					'set_featured_image' => __( 'Choose a photo', 'klosz-katalog' ),
 				),

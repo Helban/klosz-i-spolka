@@ -33,11 +33,11 @@ if ( ! $klosz_used_lamps ) {
 ?>
 <section <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by WordPress. ?>>
 	<h2><?php esc_html_e( 'Lamps used here', 'klosz-katalog' ); ?></h2>
-	<ul>
+	<ul class="linked-photos">
 	<?php foreach ( $klosz_used_lamps as $klosz_used_lamp ) : ?>
 		<li>
 			<a href="<?php echo esc_url( get_permalink( $klosz_used_lamp ) ); ?>">
-				<?php echo get_the_post_thumbnail( $klosz_used_lamp, 'medium', array( 'alt' => '' ) ); ?>
+				<?php echo get_the_post_thumbnail( $klosz_used_lamp, Lamps::PHOTO_SIZE, array( 'alt' => '' ) ); ?>
 				<span><?php echo esc_html( get_the_title( $klosz_used_lamp ) ); ?></span>
 			</a>
 		</li>

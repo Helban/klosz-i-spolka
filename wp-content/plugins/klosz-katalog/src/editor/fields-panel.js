@@ -9,6 +9,8 @@ import { usePluginContext } from '@wordpress/plugins';
 import { store as preferencesStore } from '@wordpress/preferences';
 
 const SCOPE = 'klosz-katalog';
+// WordPress exposes this store only by name.
+const INTERFACE_STORE = 'core/interface';
 
 /**
  * Opens a panel the first time a user meets it; afterwards their own choice stands.
@@ -34,6 +36,25 @@ const useOpenAtFirst = ( panel ) => {
 };
 
 /**
+ * Shows the sidebar when an editing screen opens: browsing patterns elsewhere closes it, and
+ * WordPress remembers that, so the owner would see a lamp without a single field.
+ */
+const useOpenSidebar = () => {
+	const { select, dispatch } = useRegistry();
+
+	useEffect( () => {
+		if (
+			! select( INTERFACE_STORE ).getActiveComplementaryArea( 'core' )
+		) {
+			dispatch( INTERFACE_STORE ).enableComplementaryArea(
+				'core',
+				'edit-post/document'
+			);
+		}
+	}, [ dispatch, select ] );
+};
+
+/**
  * A sidebar panel with evenly spaced fields.
  *
  * @param {Object} props
@@ -42,6 +63,7 @@ const useOpenAtFirst = ( panel ) => {
  * @param {Object} props.children Fields.
  */
 export const FieldsPanel = ( { name, title, children } ) => {
+	useOpenSidebar();
 	useOpenAtFirst( `${ usePluginContext().name }/${ name }` );
 
 	return (

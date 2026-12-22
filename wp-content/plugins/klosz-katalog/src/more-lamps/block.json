@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "klosz/more-lamps",
+	"title": "Where the lamp hangs and other lamps",
+	"category": "theme",
+	"icon": "lightbulb",
+	"description": "On a lamp's page: projects that use it and a few other lamps, so the page leads somewhere.",
+	"textdomain": "klosz-katalog",
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"interactivity": {
+			"clientNavigation": true
+		},
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

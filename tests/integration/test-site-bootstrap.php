@@ -23,7 +23,7 @@ class Test_Site_Bootstrap extends WP_UnitTestCase {
 
 		$this->assertStringContainsString( '<h1 class="wp-block-heading">Tekst</h1>', $room );
 		$this->assertStringContainsString( 'href="' . home_url( '/lampy/' ) . '"', $room );
-		$this->assertStringContainsString( 'wide/poster.avif', $room );
+		$this->assertStringContainsString( 'wide/dusk.avif', $room );
 	}
 
 	public function test_every_layer_the_room_loads_exists(): void {

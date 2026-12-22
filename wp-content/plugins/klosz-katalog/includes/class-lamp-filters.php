@@ -67,6 +67,43 @@ final class Lamp_Filters {
 	}
 
 	/**
+	 * The same choice with one filter changed.
+	 *
+	 * @param string $name   Parameter name.
+	 * @param string $choice New value, or '' for "any".
+	 */
+	public function with( string $name, string $choice ): self {
+		return self::from_parameters(
+			array(
+				self::KIND     => $this->kind,
+				self::POWER    => $this->power,
+				self::COLOUR   => $this->colour,
+				self::DIAMETER => $this->diameter,
+				$name          => $choice,
+			)
+		);
+	}
+
+	/**
+	 * Whether any published lamp meets the choice.
+	 */
+	public function find_anything(): bool {
+		// phpcs:disable WordPress.DB.SlowDBQuery -- A catalogue of tens of lamps, and WordPress caches the answer.
+		$found = get_posts(
+			array(
+				'post_type'      => Lamps::POST_TYPE,
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'tax_query'      => $this->tax_query(),
+				'meta_query'     => $this->meta_query(),
+			)
+		);
+		// phpcs:enable
+
+		return array() !== $found;
+	}
+
+	/**
 	 * Whether the visitor narrowed the catalogue at all.
 	 */
 	public function are_active(): bool {

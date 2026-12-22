@@ -12,7 +12,8 @@ const addressOf = ( form ) => {
 
 function* open( address ) {
 	const { actions } = yield import( '@wordpress/interactivity-router' );
-	yield actions.navigate( address );
+	// The number of lamps announces itself; "page loaded" would only talk over it.
+	yield actions.navigate( address, { screenReaderAnnouncement: false } );
 }
 
 // Whether the visitor changed anything since the server printed the form.
@@ -37,7 +38,10 @@ const { state } = store( 'klosz/lamp-filters', {
 		} ),
 		clear: withSyncEvent( function* ( event ) {
 			event.preventDefault();
+			const form = event.target.closest( 'form' );
 			yield* open( event.target.href );
+			// The link is gone now, and the keyboard focus would go with it.
+			form.querySelector( 'input:checked' ).focus();
 		} ),
 	},
 	callbacks: {

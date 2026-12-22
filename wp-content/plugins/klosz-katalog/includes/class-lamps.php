@@ -20,6 +20,14 @@ final class Lamps {
 	public const HEIGHT   = 'klosz_height';
 	public const PRICE    = 'klosz_price_from';
 	public const MATERIAL = 'klosz_material';
+	public const SOURCE   = 'klosz_light_source';
+	public const CORD     = 'klosz_cord';
+	public const LEAD     = 'klosz_lead_time';
+
+	/**
+	 * Upright photo for lists, cut from whatever shape the owner uploads.
+	 */
+	public const PHOTO_SIZE = 'klosz-lamp';
 
 	/**
 	 * One row per colour temperature the lamp is made in, so the catalogue can query them.
@@ -38,6 +46,7 @@ final class Lamps {
 		$this->register_post_type();
 		$this->register_kinds();
 		$this->register_fields();
+		add_image_size( self::PHOTO_SIZE, 800, 1000, true );
 		add_filter( 'enter_title_here', $this->name_placeholder( ... ), 10, 2 );
 	}
 
@@ -72,6 +81,7 @@ final class Lamps {
 					'all_items'             => __( 'All lamps', 'klosz-katalog' ),
 					'item_published'        => __( 'The lamp is in the catalogue.', 'klosz-katalog' ),
 					'item_updated'          => __( 'Changes saved.', 'klosz-katalog' ),
+					'item_trashed'          => __( 'The lamp is in the trash.', 'klosz-katalog' ),
 					'featured_image'        => __( 'Photo of the lamp', 'klosz-katalog' ),
 					'set_featured_image'    => __( 'Choose a photo', 'klosz-katalog' ),
 					'remove_featured_image' => __( 'Remove the photo', 'klosz-katalog' ),
@@ -104,11 +114,20 @@ final class Lamps {
 			self::POST_TYPE,
 			array(
 				'labels'            => array(
-					'name'          => __( 'Kinds of lamps', 'klosz-katalog' ),
-					'singular_name' => __( 'Kind of lamp', 'klosz-katalog' ),
-					'add_new_item'  => __( 'Add a kind', 'klosz-katalog' ),
-					'edit_item'     => __( 'Edit the kind', 'klosz-katalog' ),
-					'search_items'  => __( 'Search kinds', 'klosz-katalog' ),
+					'name'                     => __( 'Kinds of lamps', 'klosz-katalog' ),
+					'singular_name'            => __( 'Kind of lamp', 'klosz-katalog' ),
+					'add_new_item'             => __( 'Add a kind', 'klosz-katalog' ),
+					'edit_item'                => __( 'Edit the kind', 'klosz-katalog' ),
+					'search_items'             => __( 'Search kinds', 'klosz-katalog' ),
+					'new_item_name'            => __( 'Name of the kind', 'klosz-katalog' ),
+					'update_item'              => __( 'Save the kind', 'klosz-katalog' ),
+					'parent_item'              => __( 'Part of', 'klosz-katalog' ),
+					'parent_field_description' => __( 'Leave empty unless this kind belongs to another one.', 'klosz-katalog' ),
+					'name_field_description'   => __( 'Shown in the catalogue filters, for example "Pendant".', 'klosz-katalog' ),
+					'desc_field_description'   => __( 'Heading of the page, for example "Pendant lamps".', 'klosz-katalog' ),
+					'not_found'                => __( 'No kinds yet.', 'klosz-katalog' ),
+					'no_terms'                 => __( 'No kind', 'klosz-katalog' ),
+					'back_to_items'            => __( 'Back to the kinds', 'klosz-katalog' ),
 				),
 				'hierarchical'      => true,
 				'show_in_rest'      => true,
@@ -125,12 +144,16 @@ final class Lamps {
 	 * Exposes the fields to the editor through the REST API.
 	 */
 	private function register_fields(): void {
-		foreach ( array( self::POWER, self::DIAMETER, self::HEIGHT ) as $measure ) {
+		foreach ( array( self::POWER, self::DIAMETER, self::HEIGHT, self::CORD ) as $measure ) {
 			register_post_meta( self::POST_TYPE, $measure, Fields::measure() );
 		}
 
 		register_post_meta( self::POST_TYPE, self::PRICE, Fields::whole_number() );
-		register_post_meta( self::POST_TYPE, self::MATERIAL, Fields::short_text() );
+
+		foreach ( array( self::MATERIAL, self::SOURCE, self::LEAD ) as $text ) {
+			register_post_meta( self::POST_TYPE, $text, Fields::short_text() );
+		}
+
 		register_post_meta( self::POST_TYPE, self::COLOUR, Fields::repeated_number( array( 'enum' => self::COLOURS ) ) );
 	}
 }

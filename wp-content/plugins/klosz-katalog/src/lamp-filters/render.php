@@ -47,6 +47,7 @@ $klosz_selects = array(
 						name="<?php echo esc_attr( Lamp_Filters::KIND ); ?>"
 						value="<?php echo esc_attr( $klosz_slug ); ?>"
 						<?php checked( $klosz_filters->kind, $klosz_slug ); ?>
+						<?php disabled( '' !== $klosz_slug && $klosz_slug !== $klosz_filters->kind && ! $klosz_filters->with( Lamp_Filters::KIND, $klosz_slug )->find_anything() ); ?>
 					>
 					<span><?php echo esc_html( $klosz_name ); ?></span>
 				</label>
@@ -58,7 +59,11 @@ $klosz_selects = array(
 				<select name="<?php echo esc_attr( $klosz_name ); ?>">
 					<option value=""><?php esc_html_e( 'any', 'klosz-katalog' ); ?></option>
 					<?php foreach ( $klosz_choices as $klosz_key => $klosz_text ) : ?>
-						<option value="<?php echo esc_attr( $klosz_key ); ?>" <?php selected( $klosz_chosen, (string) $klosz_key ); ?>>
+						<option
+							value="<?php echo esc_attr( $klosz_key ); ?>"
+							<?php selected( $klosz_chosen, (string) $klosz_key ); ?>
+							<?php disabled( (string) $klosz_key !== $klosz_chosen && ! $klosz_filters->with( $klosz_name, (string) $klosz_key )->find_anything() ); ?>
+						>
 							<?php echo esc_html( $klosz_text ); ?>
 						</option>
 					<?php endforeach; ?>
