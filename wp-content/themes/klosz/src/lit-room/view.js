@@ -1,27 +1,17 @@
-import {
-	createPainter,
-	LAMPS,
-	layerWeights,
-	LAYERS,
-	uploadLayers,
-} from './light';
+import { LAMPS } from './light';
+import { Stage } from './stage';
 
-const SWITCH_MS = 700;
-const FIRST_LAMP_MS = 700;
+const FIRST_LAMP_MS = 500;
 const NEXT_LAMP_MS = 520;
-const WIDEST_CANVAS = 2200;
-// Part of the picture kept in view when the frame is cropped, as object-position does it.
-const FOCUS = { wide: [ 0.6, 0.62 ], phone: [ 0.5, 0.55 ] };
-const LIKENESS = [
-	[ 2400, 'jak świeca' ],
-	[ 2900, 'jak żarówka' ],
-	[ 3500, 'jak halogen' ],
-	[ Infinity, 'jak w pracowni' ],
-];
+const CANVAS_SETTINGS = {
+	alpha: false,
+	antialias: false,
+	powerPreference: 'low-power',
+};
 
 const room = document.querySelector( '[data-lit-room]' );
 const canvas = room.querySelector( 'canvas' );
-const scenes = JSON.parse(
+const { scenes, texts, catalogue } = JSON.parse(
 	room.querySelector( 'script[type="application/json"]' ).textContent
 );
 const buttons = new Map(
@@ -33,174 +23,175 @@ const buttons = new Map(
 const warmth = room.querySelector( '[data-warmth]' );
 const warmthOutput = room.querySelector( '[data-warmth-output]' );
 const allButton = room.querySelector( '[data-all]' );
-const phoneFrame = window.matchMedia( '(max-width: 47.99rem)' );
-const calm = window.matchMedia( '(prefers-reduced-motion: reduce)' );
+const hint = room.querySelector( '[data-hint]' );
 
-const lamps = new Map(
-	LAMPS.map( ( name ) => [ name, { on: false, level: 0 } ] )
-);
-let painter = null;
-let scene = null;
-let previousFrame = 0;
-let frameRequest = 0;
-
-const isAnyOn = () => [ ...lamps.values() ].some( ( { on } ) => on );
-
-const loadPicture = async ( address ) => {
-	const picture = new window.Image();
-	picture.src = address;
-	await picture.decode();
-	return picture;
-};
-
-// The same crop as `object-fit: cover`, as the visible part of the picture in 0..1.
-const visibleCrop = () => {
-	const frame = canvas.clientWidth / canvas.clientHeight;
-	const picture = scene.width / scene.height;
-	const span =
-		frame > picture ? [ 1, picture / frame ] : [ frame / picture, 1 ];
-	return {
-		span,
-		offset: [
-			( 1 - span[ 0 ] ) * scene.focus[ 0 ],
-			( 1 - span[ 1 ] ) * scene.focus[ 1 ],
-		],
-	};
-};
-
-const paint = () => {
-	const { gl } = painter;
-	gl.uniform3fv(
-		painter.weights,
-		layerWeights( lamps, Number( warmth.value ), scene.peaks )
-	);
-	gl.drawArrays( gl.TRIANGLE_STRIP, 0, 4 );
-};
-
-const step = ( now ) => {
-	const elapsed = Math.min( now - previousFrame, 50 );
-	previousFrame = now;
-	let moving = false;
-	for ( const lamp of lamps.values() ) {
-		const target = lamp.on ? 1 : 0;
-		if ( lamp.level !== target ) {
-			const change = calm.matches ? 1 : elapsed / SWITCH_MS;
-			lamp.level = lamp.on
-				? Math.min( 1, lamp.level + change )
-				: Math.max( 0, lamp.level - change * 1.6 );
-			moving = true;
+const placeButtons = ( boxOf ) => {
+	for ( const [ name, button ] of buttons ) {
+		const box = boxOf( name );
+		button.hidden = ! box;
+		for ( const [ side, length ] of Object.entries( box ?? {} ) ) {
+			button.style[ side ] = `${ length }px`;
 		}
 	}
-	paint();
-	frameRequest = moving ? window.requestAnimationFrame( step ) : 0;
 };
 
-const requestPaint = () => {
-	if ( painter && scene && ! frameRequest ) {
-		previousFrame = performance.now();
-		frameRequest = window.requestAnimationFrame( step );
-	}
-};
-
-const fitCanvas = () => {
-	if ( ! painter || ! scene ) {
-		return;
-	}
-	const density = Math.min( window.devicePixelRatio, 2 );
-	canvas.width = Math.min(
-		Math.round( canvas.clientWidth * density ),
-		WIDEST_CANVAS
-	);
-	canvas.height = Math.round(
-		( canvas.width * canvas.clientHeight ) / canvas.clientWidth
-	);
-	painter.gl.viewport( 0, 0, canvas.width, canvas.height );
-	const crop = visibleCrop();
-	painter.gl.uniform2fv( painter.span, crop.span );
-	painter.gl.uniform2fv( painter.offset, crop.offset );
-	for ( const [ name, button ] of buttons ) {
-		const [ x, y ] = scene.spots[ name ].map(
-			( spot, axis ) => ( spot - crop.offset[ axis ] ) / crop.span[ axis ]
-		);
-		button.hidden = x < 0.04 || x > 0.96;
-		button.style.left = `${ x * 100 }%`;
-		button.style.top = `${ y * 100 }%`;
-	}
-	requestPaint();
-};
+const stage = new Stage( canvas, room.dataset.litRoom, scenes, placeButtons );
+let welcome = [];
 
 const switchLamp = ( name, on ) => {
-	lamps.get( name ).on = on;
+	stage.lamps.get( name ).on = on;
 	buttons.get( name ).setAttribute( 'aria-pressed', String( on ) );
-	allButton.textContent = isAnyOn() ? 'Zgaś wszystkie' : 'Zapal wszystkie';
-	requestPaint();
+	allButton.textContent = stage.isAnyOn ? texts.allOff : texts.allOn;
+	stage.refresh();
 };
 
-const describeWarmth = () => {
-	const kelvin = Number( warmth.value );
-	const [ , likeness ] = LIKENESS.find( ( [ limit ] ) => kelvin <= limit );
-	warmthOutput.textContent = `${ kelvin } K, ${ likeness }`;
-	warmth.setAttribute( 'aria-valuetext', warmthOutput.textContent );
-	requestPaint();
-};
+const switchAll = ( on ) => LAMPS.forEach( ( name ) => switchLamp( name, on ) );
 
-const showScene = async () => {
-	const name = phoneFrame.matches ? 'phone' : 'wide';
-	const pictures = await Promise.all(
-		LAYERS.map( ( layer ) =>
-			loadPicture( `${ room.dataset.litRoom }/${ name }/${ layer }.avif` )
-		)
+const changeWarmth = () => {
+	stage.kelvin = Number( warmth.value );
+	const { text } = texts.likeness.find(
+		( { upTo } ) => stage.kelvin <= upTo
 	);
-	uploadLayers( painter, pictures );
-	scene = { ...scenes[ name ], focus: FOCUS[ name ] };
-	fitCanvas();
+	warmthOutput.textContent = `${ stage.kelvin } K, ${ text }`;
+	warmth.setAttribute( 'aria-valuetext', warmthOutput.textContent );
+	stage.refresh();
 };
 
-const listen = () => {
-	new window.ResizeObserver( fitCanvas ).observe( canvas );
-	phoneFrame.addEventListener( 'change', showScene );
-	for ( const [ name, button ] of buttons ) {
-		button.addEventListener( 'click', () =>
-			switchLamp( name, ! lamps.get( name ).on )
-		);
+// Tells which lamp was touched and leads to its page.
+const introduce = ( name ) => {
+	const lamp = catalogue[ name ];
+	if ( ! lamp.url ) {
+		return;
 	}
-	allButton.addEventListener( 'click', () => {
-		const wanted = ! isAnyOn();
-		LAMPS.forEach( ( name ) => switchLamp( name, wanted ) );
-	} );
-	warmth.addEventListener( 'input', describeWarmth );
+	const link = document.createElement( 'a' );
+	link.href = lamp.url;
+	link.textContent = lamp.name;
+	hint.replaceChildren( link, lamp.price ? `, ${ lamp.price }` : '' );
 };
 
 const lightUp = () => {
-	LAMPS.forEach( ( name, index ) => {
+	welcome = LAMPS.map( ( name, index ) =>
 		setTimeout(
 			() => switchLamp( name, true ),
-			calm.matches ? 0 : FIRST_LAMP_MS + index * NEXT_LAMP_MS
-		);
+			stage.isCalm ? 0 : FIRST_LAMP_MS + index * NEXT_LAMP_MS
+		)
+	);
+};
+
+const endWelcome = () => {
+	welcome.forEach( clearTimeout );
+	welcome = [];
+};
+
+const paintWith = async ( gl ) => {
+	await stage.paintWith( gl );
+	room.classList.add( 'is-painted' );
+};
+
+const showStillPicture = () => {
+	room.classList.remove( 'is-painted' );
+	room.classList.add( 'is-still' );
+};
+
+// A finger that lands on the slider to scroll the page must not change the colour.
+const ignoreScrollingFingers = () => {
+	let before = warmth.value;
+	warmth.addEventListener( 'pointerdown', () => {
+		before = warmth.value;
 	} );
+	warmth.addEventListener( 'pointercancel', () => {
+		warmth.value = before;
+		changeWarmth();
+	} );
+};
+
+/**
+ * Makes the controls work.
+ *
+ * @param {() => Promise<void>} wake Runs before a change; paints the room if nothing has yet.
+ */
+const listen = ( wake ) => {
+	const act = ( change ) => async () => {
+		endWelcome();
+		await wake();
+		change();
+	};
+	for ( const [ name, button ] of buttons ) {
+		button.addEventListener(
+			'click',
+			act( () => {
+				switchLamp( name, ! stage.lamps.get( name ).on );
+				introduce( name );
+			} )
+		);
+	}
+	allButton.addEventListener(
+		'click',
+		act( () => switchAll( ! stage.isAnyOn ) )
+	);
+	warmth.addEventListener(
+		'input',
+		act( () => {
+			// In a dark room there would be nothing to see.
+			if ( ! stage.isAnyOn ) {
+				switchAll( true );
+			}
+			changeWarmth();
+		} )
+	);
+	ignoreScrollingFingers();
+	room.classList.add( 'is-live' );
+};
+
+const surviveContextLoss = () => {
+	canvas.addEventListener( 'webglcontextlost', ( event ) => {
+		event.preventDefault();
+		stage.stop();
+		showStillPicture();
+	} );
+	canvas.addEventListener( 'webglcontextrestored', () =>
+		paintWith( canvas.getContext( 'webgl' ) )
+	);
+};
+
+// The processor would paint the welcome for seconds, so it shows a picture of the lit room and
+// paints only once the visitor touches something.
+const startOnProcessor = () => {
+	let waking = null;
+	const wake = () => {
+		waking ??= paintWith( canvas.getContext( 'webgl', CANVAS_SETTINGS ) );
+		return waking;
+	};
+	stage.useProcessorOnly();
+	stage.lamps.forEach( ( lamp ) => {
+		lamp.level = 1;
+	} );
+	switchAll( true );
+	showStillPicture();
+	stage.fit();
+	listen( wake );
 };
 
 const start = async () => {
 	const gl = canvas.getContext( 'webgl', {
-		alpha: false,
-		antialias: false,
-		powerPreference: 'low-power',
+		...CANVAS_SETTINGS,
+		failIfMajorPerformanceCaveat: true,
 	} );
-	// Without WebGL the still picture stays and the stylesheet keeps the controls hidden.
-	if ( ! gl ) {
-		return;
+	surviveContextLoss();
+	if ( gl ) {
+		await paintWith( gl );
+		listen( async () => {} );
+		lightUp();
+	} else if ( document.createElement( 'canvas' ).getContext( 'webgl' ) ) {
+		startOnProcessor();
+	} else {
+		showStillPicture();
 	}
-	painter = createPainter( gl );
-	await showScene();
-	room.classList.add( 'is-live' );
-	listen();
-	describeWarmth();
-	lightUp();
 };
 
-// The still picture is the page's largest paint; the layers wait until it is done.
-if ( document.readyState === 'complete' ) {
-	start();
-} else {
-	window.addEventListener( 'load', start, { once: true } );
-}
+// The still picture is the page's largest paint; the layers wait for it and for nothing else.
+room.querySelector( 'img' )
+	.decode()
+	.catch( () => {} )
+	.then( start )
+	.catch( showStillPicture );

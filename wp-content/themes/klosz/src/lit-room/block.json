@@ -10,10 +10,17 @@
 	"supports": {
 		"html": false,
 		"multiple": false,
-		"align": [ "full" ]
+		"align": false
 	},
 	"attributes": {
-		"align": { "type": "string", "default": "full" }
+		"buttonText": {
+			"type": "string",
+			"default": "Zobacz lampy"
+		},
+		"buttonUrl": {
+			"type": "string",
+			"default": "/lampy/"
+		}
 	},
 	"editorScript": "file:./index.js",
 	"style": "file:./style-index.css",

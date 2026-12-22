@@ -1,9 +1,11 @@
 import {
 	InnerBlocks,
+	InspectorControls,
 	useBlockProps,
 	useInnerBlocksProps,
 } from '@wordpress/block-editor';
 import { registerBlockType } from '@wordpress/blocks';
+import { PanelBody, TextControl } from '@wordpress/components';
 
 import metadata from './block.json';
 import './style.css';
@@ -13,13 +15,14 @@ const TEMPLATE = [
 	[
 		'core/paragraph',
 		{
-			content:
-				'Robimy lampy z blachy, mosiądzu i szkła. Kliknij dowolną i zobacz, co zmienia w pokoju.',
+			content: 'Robimy lampy z blachy, mosiądzu i szkła.',
+			fontSize: 'large',
 		},
 	],
 ];
 
-const Edit = () => {
+const Edit = ( { attributes, setAttributes } ) => {
+	const { buttonText, buttonUrl } = attributes;
 	const words = useInnerBlocksProps(
 		{ className: 'lit-room__words' },
 		{
@@ -29,9 +32,38 @@ const Edit = () => {
 	);
 
 	return (
-		<div { ...useBlockProps( { className: 'is-in-editor' } ) }>
-			<div { ...words } />
-		</div>
+		<>
+			<InspectorControls>
+				<PanelBody title="Przycisk">
+					<TextControl
+						label="Napis"
+						value={ buttonText }
+						onChange={ ( text ) =>
+							setAttributes( { buttonText: text } )
+						}
+						__next40pxDefaultSize
+					/>
+					<TextControl
+						label="Adres"
+						value={ buttonUrl }
+						onChange={ ( url ) =>
+							setAttributes( { buttonUrl: url } )
+						}
+						__next40pxDefaultSize
+					/>
+				</PanelBody>
+			</InspectorControls>
+			<div
+				{ ...useBlockProps( { className: 'alignfull is-in-editor' } ) }
+			>
+				<div { ...words } />
+				<div className="lit-room__dials">
+					<span className="lit-room__go wp-element-button">
+						{ buttonText }
+					</span>
+				</div>
+			</div>
+		</>
 	);
 };
 

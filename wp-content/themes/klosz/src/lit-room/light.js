@@ -120,17 +120,25 @@ export const createPainter = ( gl ) => {
 	gl.uniform1f( gl.getUniformLocation( program, 'exposure' ), EXPOSURE );
 	return {
 		gl,
+		textures: LAYERS.map( () => gl.createTexture() ),
 		weights: gl.getUniformLocation( program, 'weights' ),
 		span: gl.getUniformLocation( program, 'span' ),
 		offset: gl.getUniformLocation( program, 'offset' ),
 	};
 };
 
-export const uploadLayers = ( { gl }, pictures ) => {
+/**
+ * Replaces the light layers on the graphics card.
+ *
+ * @param {Object}             painter  What createPainter() returned.
+ * @param {HTMLImageElement[]} pictures One picture per layer, in the order of LAYERS.
+ */
+export const uploadLayers = ( painter, pictures ) => {
+	const { gl, textures } = painter;
 	gl.pixelStorei( gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE );
 	pictures.forEach( ( picture, unit ) => {
 		gl.activeTexture( gl.TEXTURE0 + unit );
-		gl.bindTexture( gl.TEXTURE_2D, gl.createTexture() );
+		gl.bindTexture( gl.TEXTURE_2D, textures[ unit ] );
 		gl.texImage2D(
 			gl.TEXTURE_2D,
 			0,
