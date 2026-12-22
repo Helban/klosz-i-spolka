@@ -92,8 +92,25 @@ a {
 	flex-shrink: 0;
 }
 
+/* Tells a language from the pages listed before it. */
+@media (min-width: 768px) {
+
+	.site-header > .wp-block-polylang-language-switcher {
+		display: flex;
+		align-items: center;
+		gap: 2rem;
+	}
+
+	.site-header > .wp-block-polylang-language-switcher::before {
+		content: "";
+		width: 1px;
+		height: 1.25rem;
+		background: var(--line);
+	}
+}
+
 /* The menu comes last here, so its button stays at the edge of a phone. */
-@media (max-width: 719.98px) {
+@media (max-width: 767.98px) {
 
 	.site-header > nav {
 		order: 1;
@@ -112,19 +129,6 @@ a {
 	}
 }
 
-/* An open menu and the switcher are too wide for one row. */
-@media (min-width: 600px) and (max-width: 719.98px) {
-
-	.site-header {
-		flex-wrap: wrap;
-		row-gap: 0;
-	}
-
-	.site-header > nav {
-		flex-basis: 100%;
-	}
-}
-
 .site-header .wp-block-site-title a {
 	font-family: var(--wp--preset--font-family--display);
 	font-size: min(1.25rem, 6.5vw);
@@ -139,6 +143,14 @@ a {
 	position: absolute;
 	z-index: 4;
 	inset: 0 0 auto;
+}
+
+/* In a narrow window the header lies on the lit wall, not on the ceiling. */
+@media (max-width: 767.98px) {
+
+	.home .wp-site-blocks:has(.wp-block-klosz-lit-room) > header {
+		background: linear-gradient(rgb(11 18 24 / 0.55) 60%, transparent);
+	}
 }
 
 .admin-bar.home .wp-site-blocks:has(.wp-block-klosz-lit-room) > header {

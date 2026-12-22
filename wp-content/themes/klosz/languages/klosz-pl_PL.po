@@ -333,7 +333,7 @@ msgid "The workshop table: raw shades, a flat disc of sheet metal, brass stems a
 msgstr "Stół w pracowni: surowe klosze, płaski krążek blachy, mosiężne nóżki i jeden pomalowany klosz"
 
 #: patterns/pracownia.php:19
-msgid "There are four of us in the workshop: two work the metal, one does the wiring and one looks after the orders. Every lamp comes with a card that names the person who put it together and checked it."
+msgid "Klosz is Polish for lampshade. There are four of us in the workshop: two work the metal, one does the wiring and one looks after the orders. Every lamp comes with a card that names the person who put it together and checked it."
 msgstr "W pracowni jest nas czworo: dwoje przy metalu, jedna osoba przy elektryce i jedna przy zamówieniach. Do każdej lampy wkładamy kartę z nazwiskiem osoby, która ją złożyła i sprawdziła."
 
 #: patterns/pracownia.php:25

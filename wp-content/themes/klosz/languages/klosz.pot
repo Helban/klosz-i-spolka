@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T16:41:22+00:00\n"
+"POT-Creation-Date: 2026-12-22T17:48:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: klosz\n"
@@ -339,7 +339,7 @@ msgid "The workshop table: raw shades, a flat disc of sheet metal, brass stems a
 msgstr ""
 
 #: patterns/pracownia.php:19
-msgid "There are four of us in the workshop: two work the metal, one does the wiring and one looks after the orders. Every lamp comes with a card that names the person who put it together and checked it."
+msgid "Klosz is Polish for lampshade. There are four of us in the workshop: two work the metal, one does the wiring and one looks after the orders. Every lamp comes with a card that names the person who put it together and checked it."
 msgstr ""
 
 #: patterns/pracownia.php:25

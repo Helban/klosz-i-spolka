@@ -194,7 +194,9 @@ function save_menu( array $menu, string $language ): int {
 			'post_type'    => 'wp_navigation',
 			'post_name'    => $menu['slug'],
 			'post_title'   => $menu['name'],
-			'post_content' => implode( "\n", $links ),
+			// Seen only in the menu opened on a phone, which covers the switcher in the header.
+			'post_content' => implode( "\n", $links ) . "\n" .
+				'<!-- wp:polylang/navigation-language-switcher {"hide_current":true,"className":"only-in-open-menu"} /-->',
 		),
 		$language
 	);

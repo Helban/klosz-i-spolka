@@ -16,7 +16,7 @@
 
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|30"}}},"layout":{"type":"constrained","contentSize":"80rem"}} -->
 <div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--30)"><!-- wp:paragraph {"className":"lead","fontSize":"large"} -->
-<p class="lead has-large-font-size"><?php esc_html_e( 'There are four of us in the workshop: two work the metal, one does the wiring and one looks after the orders. Every lamp comes with a card that names the person who put it together and checked it.', 'klosz' ); ?></p>
+<p class="lead has-large-font-size"><?php esc_html_e( 'Klosz is Polish for lampshade. There are four of us in the workshop: two work the metal, one does the wiring and one looks after the orders. Every lamp comes with a card that names the person who put it together and checked it.', 'klosz' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

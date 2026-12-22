@@ -15,11 +15,12 @@ add_action(
 	}
 );
 
-// The switcher is styled in assets/blocks; Polylang's own stylesheet would only hold the first paint.
+// The switchers are styled in assets/blocks; Polylang's own stylesheets would only hold the first paint.
 add_action(
 	'wp_enqueue_scripts',
 	static function (): void {
 		wp_deregister_style( 'pll-language-switcher' );
+		wp_deregister_style( 'pll-navigation-language-switcher' );
 	}
 );
 

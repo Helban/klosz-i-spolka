@@ -36,7 +36,22 @@
 	right: -0.6rem;
 }
 
-@media (min-width: 600px) {
+/*
+ * WordPress swaps the button for the whole menu at 600 px, where the menu does
+ * not fit beside the name and the switcher yet.
+ */
+@media (max-width: 767.98px) {
+
+	.site-header .wp-block-navigation__responsive-container:not(.is-menu-open) {
+		display: none;
+	}
+
+	.site-header .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: grid;
+	}
+}
+
+@media (min-width: 768px) {
 
 	.wp-block-navigation__responsive-container-open:not(.always-shown) {
 		display: none;
@@ -54,4 +69,19 @@
 	font-family: var(--wp--preset--font-family--display);
 	font-size: 1.625rem;
 	font-weight: 300;
+}
+
+.site-header .wp-block-navigation .only-in-open-menu {
+	display: none;
+}
+
+.site-header .is-menu-open .only-in-open-menu {
+	display: flex;
+	margin-block-start: 1rem;
+}
+
+.site-header .is-menu-open .only-in-open-menu a {
+	font-family: var(--wp--preset--font-family--body);
+	font-size: 1.125rem;
+	font-weight: 400;
 }
