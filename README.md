@@ -31,7 +31,7 @@ Needs Docker, Node 22.22.2+ or 24.15+, and Composer. On a server: PHP 8.1+ with 
 | `wp-content/plugins/klosz-katalog/includes/enquiries` | the enquiry form: receiving, keeping, mailing, deleting |
 | `wp-content/plugins/klosz-katalog/src` | blocks and the editor panels; `build/` is generated |
 | `content` | seed content: texts in `content.json`, photos, import script |
-| `wp-content/mu-plugins` | only for the public demo: keeps mail to the made-up company from leaving |
+| `wp-content/mu-plugins` | only for the public demo: mail to the made-up company never leaves, browsers load nothing from other servers |
 | `tests/integration` | PHPUnit tests inside WordPress |
 | `tests/browser` | Playwright tests: a visitor's and the owner's way through the site, and every page in fourteen window sizes |
 

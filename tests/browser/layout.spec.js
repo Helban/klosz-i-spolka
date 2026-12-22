@@ -74,6 +74,11 @@ for ( const [ width, height ] of WINDOWS ) {
 				page.on( 'pageerror', ( error ) =>
 					scriptErrors.push( error.message )
 				);
+				page.on( 'console', ( message ) => {
+					if ( message.text().includes( 'Content Security' ) ) {
+						scriptErrors.push( message.text() );
+					}
+				} );
 				await page.goto( address );
 				await page.evaluate( scrollThrough );
 				await page.waitForFunction( everyPictureLoaded );
