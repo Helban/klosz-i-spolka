@@ -1,7 +1,7 @@
 /**
  * Theme Name:        Klosz i Spółka
  * Description:       Block theme of a lamp maker, dark until you light it.
- * Version:           1.0.1
+ * Version:           1.1.0
  * Author:            Adam Kramarczyk
  * Author URI:        https://helban.dev
  * Text Domain:       klosz
@@ -82,6 +82,47 @@ a {
 
 .site-header > * {
 	margin-block: 0;
+}
+
+.site-header > nav {
+	margin-inline-start: auto;
+}
+
+.site-header > .wp-block-polylang-language-switcher {
+	flex-shrink: 0;
+}
+
+/* The menu comes last here, so its button stays at the edge of a phone. */
+@media (max-width: 719.98px) {
+
+	.site-header > nav {
+		order: 1;
+		margin-inline-start: 0;
+	}
+
+	.site-header > .wp-block-polylang-language-switcher {
+		margin-inline-start: auto;
+	}
+}
+
+@media (max-width: 599.98px) {
+
+	.site-header {
+		column-gap: 0.75rem;
+	}
+}
+
+/* An open menu and the switcher are too wide for one row. */
+@media (min-width: 600px) and (max-width: 719.98px) {
+
+	.site-header {
+		flex-wrap: wrap;
+		row-gap: 0;
+	}
+
+	.site-header > nav {
+		flex-basis: 100%;
+	}
 }
 
 .site-header .wp-block-site-title a {
@@ -619,6 +660,7 @@ a {
 	}
 
 	.site-header nav,
+	.wp-block-polylang-language-switcher,
 	.site-footer .links,
 	.lights-on,
 	.wp-block-klosz-more-lamps,

@@ -8,6 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/inc/blocks.php';
+require_once __DIR__ . '/inc/languages.php';
 require_once __DIR__ . '/inc/navigation.php';
 require_once __DIR__ . '/inc/room-lamps.php';
 require_once __DIR__ . '/inc/typography.php';

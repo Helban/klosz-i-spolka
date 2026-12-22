@@ -12,7 +12,8 @@ defined( 'ABSPATH' ) || exit;
  * Directory the site lives in, without slashes at the ends; '' for a site at the domain's root.
  */
 function klosz_home_directory(): string {
-	return trim( (string) wp_parse_url( home_url(), PHP_URL_PATH ), '/' );
+	// Not home_url(): in a theme file Polylang answers with the home page of the current language.
+	return trim( (string) wp_parse_url( get_option( 'home' ), PHP_URL_PATH ), '/' );
 }
 
 /**
@@ -37,6 +38,17 @@ function klosz_current_path(): string {
 
 	return klosz_path_in_site( sanitize_url( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) ) );
 }
+
+add_filter(
+	'render_block_data',
+	static function ( array $block ): array {
+		if ( 'core/navigation' === $block['blockName'] ) {
+			$block['attrs']['ariaLabel'] ??= __( 'Main', 'klosz' );
+		}
+
+		return $block;
+	}
+);
 
 /*
  * WordPress marks a menu link by comparing post IDs, and the catalogue and the projects are
