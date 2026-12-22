@@ -52,11 +52,16 @@ function save_photo( string $path, string $alt ): int {
 	$slug      = 'zdjecie-' . pathinfo( $file_name, PATHINFO_FILENAME );
 	$existing  = get_page_by_path( $slug, OBJECT, 'attachment' );
 
-	if ( $existing ) {
-		if ( md5_file( $path ) === md5_file( get_attached_file( $existing->ID ) ) ) {
-			return $existing->ID;
-		}
-		wp_delete_attachment( $existing->ID, true );
+	if ( $existing && md5_file( $path ) === md5_file( get_attached_file( $existing->ID ) ) ) {
+		wp_update_post(
+			array(
+				'ID'         => $existing->ID,
+				'post_title' => wp_slash( $alt ),
+			)
+		);
+		update_post_meta( $existing->ID, '_wp_attachment_image_alt', wp_slash( $alt ) );
+
+		return $existing->ID;
 	}
 
 	$photo  = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
@@ -64,6 +69,10 @@ function save_photo( string $path, string $alt ): int {
 
 	if ( $upload['error'] ) {
 		throw new RuntimeException( esc_html( $file_name . ': ' . $upload['error'] ) );
+	}
+
+	if ( $existing ) {
+		wp_delete_attachment( $existing->ID, true );
 	}
 
 	$photo_id = wp_insert_attachment(
@@ -82,7 +91,7 @@ function save_photo( string $path, string $alt ): int {
 	}
 
 	wp_update_attachment_metadata( $photo_id, wp_generate_attachment_metadata( $photo_id, $upload['file'] ) );
-	update_post_meta( $photo_id, '_wp_attachment_image_alt', $alt );
+	update_post_meta( $photo_id, '_wp_attachment_image_alt', wp_slash( $alt ) );
 
 	return $photo_id;
 }
@@ -138,7 +147,11 @@ function gallery_block( array $photo_ids ): string {
  * @param string $slug Pattern name without the theme.
  */
 function pattern_with_own_photos( string $slug ): string {
-	$markup = WP_Block_Patterns_Registry::get_instance()->get_registered( 'klosz/' . $slug )['content'];
+	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'klosz/' . $slug );
+
+	if ( null === $pattern ) {
+		throw new RuntimeException( esc_html( "No pattern klosz/{$slug}: activate the klosz theme first." ) );
+	}
 
 	return preg_replace_callback(
 		'~<!-- wp:image \{(?<settings>.*?)\} -->(?<before>.*?)<img src="[^"]*/(?<file>[^"/]+)" alt="(?<alt>[^"]*)"/>~s',
@@ -154,7 +167,7 @@ function pattern_with_own_photos( string $slug ): string {
 				$image['alt']
 			);
 		},
-		$markup
+		$pattern['content']
 	);
 }
 
@@ -165,6 +178,10 @@ function pattern_with_own_photos( string $slug ): string {
  */
 function paragraphs( array $paragraphs ): string {
 	return implode( "\n\n", array_map( static fn ( string $text ): string => "<!-- wp:paragraph -->\n<p>{$text}</p>\n<!-- /wp:paragraph -->", $paragraphs ) );
+}
+
+if ( 'pl_PL' !== get_locale() || ! get_option( 'permalink_structure' ) ) {
+	throw new RuntimeException( 'Install the Polish language and set the permalinks first, see "Deploy" in README.md.' );
 }
 
 $klosz_content  = json_decode( file_get_contents( __DIR__ . '/content.json' ), true, 16, JSON_THROW_ON_ERROR ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
@@ -263,6 +280,7 @@ foreach ( $klosz_content['pages'] as $klosz_page ) {
 			'post_type'    => 'page',
 			'post_name'    => $klosz_page['slug'],
 			'post_title'   => $klosz_page['name'],
+			'post_excerpt' => $klosz_page['excerpt'] ?? '',
 			'post_content' => implode( "\n\n", array_map( pattern_with_own_photos( ... ), $klosz_page['patterns'] ) ),
 		)
 	);
@@ -295,6 +313,7 @@ save_entry(
 
 // The demo is open to everybody, so what strangers type into its form does not stay for long.
 update_option( Settings::DAYS, 7 );
+update_option( Settings::RECIPIENT, 'pracownia@kloszispolka.example' );
 update_option( 'blogname', 'Klosz i Spółka' );
 update_option( 'date_format', 'j F Y' );
 update_option( 'time_format', 'H:i' );
