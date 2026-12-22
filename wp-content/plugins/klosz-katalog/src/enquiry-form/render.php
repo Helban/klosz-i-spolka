@@ -101,7 +101,7 @@ $klosz_tie   = static function ( string $field ) use ( $klosz_errors ): void {
 			<p class="enquiry-form__field">
 				<label for="enquiry-lamp"><?php esc_html_e( 'Which lamp?', 'klosz-katalog' ); ?></label>
 				<select id="enquiry-lamp" name="enquiry[lamp]">
-					<option value="0"><?php esc_html_e( 'I do not know yet, help me choose', 'klosz-katalog' ); ?></option>
+					<option value="0"><?php esc_html_e( 'I don’t know yet, help me choose', 'klosz-katalog' ); ?></option>
 					<?php foreach ( array_filter( array_map( Enquiry::lamp_to_ask_about( ... ), wp_list_pluck( Lamps::all(), 'ID' ) ) ) as $klosz_lamp_id ) : ?>
 						<option value="<?php echo esc_attr( (string) $klosz_lamp_id ); ?>"><?php echo esc_html( Enquiry::plain_title( $klosz_lamp_id ) ); ?></option>
 					<?php endforeach; ?>

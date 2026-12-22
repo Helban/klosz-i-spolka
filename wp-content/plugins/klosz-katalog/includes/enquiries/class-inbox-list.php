@@ -48,7 +48,7 @@ final class Inbox_List {
 			'title'       => __( 'Name', 'klosz-katalog' ),
 			self::LAMP    => __( 'Lamp', 'klosz-katalog' ),
 			self::MESSAGE => __( 'Enquiry', 'klosz-katalog' ),
-			self::STATE   => __( 'State', 'klosz-katalog' ),
+			self::STATE   => __( 'Status', 'klosz-katalog' ),
 			self::SENT    => __( 'Sent on', 'klosz-katalog' ),
 		);
 	}

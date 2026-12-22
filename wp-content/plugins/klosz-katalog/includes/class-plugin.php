@@ -39,6 +39,7 @@ final class Plugin {
 
 		( new Languages() )->register();
 		( new Addresses() )->register();
+		( new Switcher_Links() )->register();
 		( new Catalogue() )->register();
 		( new Catalogue_Headings() )->register();
 		( new Page_Meta() )->register();

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T16:39:44+00:00\n"
+"POT-Creation-Date: 2026-12-22T17:48:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: klosz-katalog\n"
@@ -76,7 +76,7 @@ msgid "Which lamp?"
 msgstr ""
 
 #: build/enquiry-form/render.php:104
-msgid "I do not know yet, help me choose"
+msgid "I don’t know yet, help me choose"
 msgstr ""
 
 #: build/enquiry-form/render.php:113
@@ -93,46 +93,46 @@ msgstr ""
 
 #. translators: %s: colour temperature in kelvins.
 #. translators: %s: colour temperatures in kelvins, separated by commas.
-#: build/lamp-filters/render.php:29
+#: build/lamp-filters/render.php:30
 #: includes/class-lamp-data.php:84
 #, php-format
 msgid "%s K"
 msgstr ""
 
 #. translators: %s: power in watts.
-#: build/lamp-filters/render.php:33
+#: build/lamp-filters/render.php:34
 #: includes/class-lamp-data.php:47
 msgid "Power"
 msgstr ""
 
-#: build/lamp-filters/render.php:34
+#: build/lamp-filters/render.php:35
 #: includes/class-lamp-data.php:48
 #: build/editor/index.js:1
 msgid "Colour of light"
 msgstr ""
 
-#: build/lamp-filters/render.php:35
+#: build/lamp-filters/render.php:36
 #: includes/class-lamp-data.php:50
 msgid "Diameter"
 msgstr ""
 
-#: build/lamp-filters/render.php:49
+#: build/lamp-filters/render.php:50
 msgid "Type"
 msgstr ""
 
-#: build/lamp-filters/render.php:50
+#: build/lamp-filters/render.php:51
 msgid "All"
 msgstr ""
 
-#: build/lamp-filters/render.php:67
+#: build/lamp-filters/render.php:68
 msgid "any"
 msgstr ""
 
-#: build/lamp-filters/render.php:81
+#: build/lamp-filters/render.php:82
 msgid "Clear filters"
 msgstr ""
 
-#: build/lamp-filters/render.php:83
+#: build/lamp-filters/render.php:84
 #: build/lamp-details/index.js:1
 msgid "Show"
 msgstr ""
@@ -222,7 +222,7 @@ msgid "Height"
 msgstr ""
 
 #: includes/class-lamp-data.php:52
-msgid "Cord"
+msgid "Cable"
 msgstr ""
 
 #: includes/class-lamp-data.php:53
@@ -427,7 +427,7 @@ msgstr ""
 msgid "Photo coming soon"
 msgstr ""
 
-#: includes/class-plugin.php:104
+#: includes/class-plugin.php:105
 msgid "The lamp catalogue is incomplete on this server: its build directory is missing."
 msgstr ""
 
@@ -569,7 +569,7 @@ msgid "Enquiry"
 msgstr ""
 
 #: includes/enquiries/class-inbox-list.php:51
-msgid "State"
+msgid "Status"
 msgstr ""
 
 #: includes/enquiries/class-inbox-list.php:76
@@ -725,7 +725,7 @@ msgid "Height (cm)"
 msgstr ""
 
 #: build/editor/index.js:1
-msgid "Cord (cm)"
+msgid "Cable (cm)"
 msgstr ""
 
 #: build/editor/index.js:1

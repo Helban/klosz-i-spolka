@@ -17,11 +17,12 @@ $klosz_address = get_post_type_archive_link( Lamps::POST_TYPE );
 $klosz_kinds   = get_terms(
 	array(
 		'taxonomy' => Lamps::KIND,
-		'orderby'  => 'count',
-		'order'    => 'DESC',
+		'orderby'  => 'term_id',
 	)
 );
-$klosz_kinds   = is_wp_error( $klosz_kinds ) ? array() : wp_list_pluck( $klosz_kinds, 'name', 'slug' );
+// Kinds with equally many lamps keep the order they were added in. The database would shuffle them.
+$klosz_kinds   = is_wp_error( $klosz_kinds ) ? array() : wp_list_sort( $klosz_kinds, 'count', 'DESC' );
+$klosz_kinds   = wp_list_pluck( $klosz_kinds, 'name', 'slug' );
 $klosz_colours = array();
 
 foreach ( Lamps::COLOURS as $klosz_kelvin ) {

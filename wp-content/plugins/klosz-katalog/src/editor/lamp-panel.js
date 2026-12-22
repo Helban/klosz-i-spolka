@@ -79,7 +79,7 @@ const describeMeasures = () => [
 	},
 	{
 		name: 'klosz_cord',
-		label: __( 'Cord (cm)', 'klosz-katalog' ),
+		label: __( 'Cable (cm)', 'klosz-katalog' ),
 	},
 ];
 

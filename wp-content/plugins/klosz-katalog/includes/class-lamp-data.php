@@ -49,7 +49,7 @@ final class Lamp_Data {
 				__( 'Light source', 'klosz-katalog' )    => $this->text( Lamps::SOURCE ),
 				__( 'Diameter', 'klosz-katalog' )        => $this->length( Lamps::DIAMETER ),
 				__( 'Height', 'klosz-katalog' )          => $this->length( Lamps::HEIGHT ),
-				__( 'Cord', 'klosz-katalog' )            => $this->length( Lamps::CORD ),
+				__( 'Cable', 'klosz-katalog' )           => $this->length( Lamps::CORD ),
 				__( 'Material', 'klosz-katalog' )        => $this->text( Lamps::MATERIAL ),
 				__( 'Lead time', 'klosz-katalog' )       => $this->text( Lamps::LEAD ),
 			)

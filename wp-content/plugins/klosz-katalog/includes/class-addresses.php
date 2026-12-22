@@ -61,21 +61,23 @@ final class Addresses {
 	}
 
 	/**
-	 * Name of a parameter in the language of the page being printed.
+	 * Name of a parameter in another language.
 	 *
-	 * @param string $polish Polish name.
+	 * @param string  $polish   Polish name.
+	 * @param ?string $language Language code; the language of the page being printed when left out.
 	 */
-	public static function parameter( string $polish ): string {
-		return self::WORDS[ Languages::current() ]['parameters'][ $polish ] ?? $polish;
+	public static function parameter( string $polish, ?string $language = null ): string {
+		return self::WORDS[ $language ?? Languages::current() ]['parameters'][ $polish ] ?? $polish;
 	}
 
 	/**
-	 * An option of a filter in the language of the page being printed.
+	 * An option of a filter in another language.
 	 *
-	 * @param string $polish Range as the code knows it, or a value that needs no translation.
+	 * @param string  $polish   Range as the code knows it, or a value that needs no translation.
+	 * @param ?string $language Language code; the language of the page being printed when left out.
 	 */
-	public static function choice( string $polish ): string {
-		return self::WORDS[ Languages::current() ]['ranges'][ $polish ] ?? $polish;
+	public static function choice( string $polish, ?string $language = null ): string {
+		return self::WORDS[ $language ?? Languages::current() ]['ranges'][ $polish ] ?? $polish;
 	}
 
 	/**

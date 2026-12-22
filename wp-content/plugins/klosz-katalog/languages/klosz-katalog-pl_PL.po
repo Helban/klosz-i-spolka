@@ -70,7 +70,7 @@ msgid "Which lamp?"
 msgstr "Która lampa?"
 
 #: build/enquiry-form/render.php:104
-msgid "I do not know yet, help me choose"
+msgid "I don’t know yet, help me choose"
 msgstr "Jeszcze nie wiem, doradźcie mi"
 
 #: build/enquiry-form/render.php:113
@@ -217,7 +217,7 @@ msgid "Height"
 msgstr "Wysokość"
 
 #: includes/class-lamp-data.php:52
-msgid "Cord"
+msgid "Cable"
 msgstr "Długość przewodu"
 
 #: includes/class-lamp-data.php:53
@@ -564,7 +564,7 @@ msgid "Enquiry"
 msgstr "Zapytanie"
 
 #: includes/enquiries/class-inbox-list.php:51
-msgid "State"
+msgid "Status"
 msgstr "Stan"
 
 #: includes/enquiries/class-inbox-list.php:76
@@ -722,7 +722,7 @@ msgid "Height (cm)"
 msgstr "Wysokość (cm)"
 
 #: build/editor/index.js:1
-msgid "Cord (cm)"
+msgid "Cable (cm)"
 msgstr "Przewód (cm)"
 
 #: build/editor/index.js:1
