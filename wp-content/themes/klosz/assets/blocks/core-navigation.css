@@ -29,6 +29,13 @@
 	margin-inline-end: -0.6rem;
 }
 
+/* The cross opens where the menu button was. */
+.site-header .wp-block-navigation__responsive-container.is-menu-open
+.wp-block-navigation__responsive-container-close {
+	top: 0.25rem;
+	right: -0.6rem;
+}
+
 @media (min-width: 600px) {
 
 	.wp-block-navigation__responsive-container-open:not(.always-shown) {

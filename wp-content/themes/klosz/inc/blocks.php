@@ -61,3 +61,31 @@ add_filter(
 		return $block;
 	}
 );
+
+/*
+ * WordPress promises browsers a photo as wide as the window and they fetch one two or three times
+ * too big. These are the widths the lists really give their photos.
+ */
+add_filter(
+	'render_block_core/post-featured-image',
+	static function ( string $photo_html, array $block ): string {
+		$widths = match ( true ) {
+			'klosz-lamp' === ( $block['attrs']['sizeSlug'] ?? '' ) => '(max-width: 47.99rem) 50vw, 20rem',
+			'3/2' === ( $block['attrs']['aspectRatio'] ?? '' )           => '(max-width: 47.99rem) 100vw, 49rem',
+			'photo' === ( $block['attrs']['className'] ?? '' )           => '(max-width: 43.99rem) 100vw, 42rem',
+			default                                                      => '',
+		};
+
+		$tag = new WP_HTML_Tag_Processor( $photo_html );
+
+		if ( '' === $widths || ! $tag->next_tag( 'img' ) || null === $tag->get_attribute( 'sizes' ) ) {
+			return $photo_html;
+		}
+
+		$tag->set_attribute( 'sizes', $widths );
+
+		return $tag->get_updated_html();
+	},
+	10,
+	2
+);

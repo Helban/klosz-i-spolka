@@ -60,7 +60,13 @@ final class Projects {
 						'core/paragraph',
 						array( 'placeholder' => __( 'What the customer needed and what you made.', 'klosz-katalog' ) ),
 					),
-					array( 'core/gallery' ),
+					array(
+						'core/gallery',
+						array(
+							'columns' => 2,
+							'linkTo'  => 'none',
+						),
+					),
 				),
 			)
 		);

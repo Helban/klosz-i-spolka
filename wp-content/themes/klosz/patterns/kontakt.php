@@ -15,8 +15,8 @@
 
 <!-- wp:group {"className":"facts","layout":{"type":"default"}} -->
 <div class="wp-block-group facts"><!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Napisz</h3>
+<div class="wp-block-group"><!-- wp:heading {"fontSize":"large"} -->
+<h2 class="wp-block-heading has-large-font-size">Napisz</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -25,8 +25,8 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Zadzwoń</h3>
+<div class="wp-block-group"><!-- wp:heading {"fontSize":"large"} -->
+<h2 class="wp-block-heading has-large-font-size">Zadzwoń</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -35,8 +35,8 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Przyjdź</h3>
+<div class="wp-block-group"><!-- wp:heading {"fontSize":"large"} -->
+<h2 class="wp-block-heading has-large-font-size">Przyjdź</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->

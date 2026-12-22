@@ -27,6 +27,11 @@ body {
 	--line: rgb(255 255 255 / 0.16);
 }
 
+/* The line that shows a filter is working; WordPress draws it black. */
+.wp-interactivity-router-loading-bar {
+	background-color: var(--wp--preset--color--glow) !important;
+}
+
 /* The footer stays at the bottom of short pages. */
 .wp-site-blocks {
 	display: flex;
@@ -185,8 +190,9 @@ a {
 	display: block;
 	width: 100%;
 	height: auto;
-	aspect-ratio: 4 / 5;
+	aspect-ratio: 1;
 	object-fit: cover;
+	object-position: 50% 25%;
 }
 
 .colours .words {
@@ -278,11 +284,11 @@ a {
 	}
 }
 
-.facts h3 {
+.facts :is(h2, h3) {
 	margin: 0;
 }
 
-.facts :is(h3, p) + p {
+.facts :is(h2, h3, p) + p {
 	margin-block-start: 0.75rem;
 }
 
@@ -440,7 +446,6 @@ a {
 }
 
 .trail a {
-	display: inline-block;
 	padding-block: 0.6rem;
 }
 
@@ -569,6 +574,9 @@ a {
 	}
 
 	.site-header nav,
+	.site-footer .links,
+	.lights-on,
+	.wp-block-klosz-more-lamps,
 	.lit-room__dials,
 	.lit-room__lamp,
 	.wp-block-klosz-lamp-filters,

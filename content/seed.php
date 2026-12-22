@@ -292,6 +292,7 @@ save_entry(
 	)
 );
 
+update_option( 'blogname', 'Klosz i Spółka' );
 update_option( 'blogdescription', $klosz_content['tagline'] );
 update_option( 'klosz_share_photo', save_photo( __DIR__ . '/photos/udostepnianie.jpg', 'Pokój wieczorem, zapalone lampy' ) );
 update_option( 'site_icon', save_photo( __DIR__ . '/photos/ikona.png', 'Lampa Kopuła, znak firmy Klosz i Spółka' ) );
