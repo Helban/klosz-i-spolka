@@ -4,7 +4,7 @@
 	"phpVersion": "8.3",
 	"port": 8895,
 	"testsEnvironment": false,
-	"plugins": [ "./wp-content/plugins/klosz-katalog" ],
+	"plugins": [ "./wp-content/plugins/klosz-katalog", "https://downloads.wordpress.org/plugin/polylang.3.9.3.zip" ],
 	"themes": [ "./wp-content/themes/klosz" ],
 	"mappings": {
 		"project": ".",
