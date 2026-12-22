@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 const KLOSZ_LONG_NAME = 22;
 
 /**
- * Ties one-letter words to the next word and numbers to their units.
+ * Ties one-letter words to the next word, numbers to their units and both ends of a range.
  *
  * @param string $html Block as printed; tags stay untouched.
  */
@@ -25,8 +25,10 @@ function klosz_tie_words( string $html ): string {
 					'/(^|[\s(„])([aiouwzAIOUWZ]) (?=\S)/u',
 					'/(^|[\s\x{00A0}(„])([aiouwzAIOUWZ]) (?=\S)/u',
 					'/(\d) (?=(?:cm|m|kg|K|W|zł|lat|metr\w*|tygodni\w*)\b|\d{3}\b)/u',
+					'/(\d)([–-])(?=\d)/u',
 				),
-				array( "$1$2\u{00A0}", "$1$2\u{00A0}", "$1\u{00A0}" ),
+				// The last one puts an invisible sign that forbids a break on both sides of "60–70" and "90-000".
+				array( "$1$2\u{00A0}", "$1$2\u{00A0}", "$1\u{00A0}", "$1\u{2060}$2\u{2060}" ),
 				$part
 			);
 

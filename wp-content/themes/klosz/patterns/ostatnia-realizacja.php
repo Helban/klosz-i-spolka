@@ -24,9 +24,9 @@
 <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2"} /-->
 
 <!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:klosz/project-place /-->
+<div class="wp-block-group"><!-- wp:post-title {"isLink":true,"level":3} /-->
 
-<!-- wp:post-title {"isLink":true,"level":3} /-->
+<!-- wp:klosz/project-place /-->
 
 <!-- wp:post-excerpt /--></div>
 <!-- /wp:group -->

@@ -12,17 +12,19 @@ use Klosz\Lamps;
 /**
  * A plain form: it works without scripts, and the redirect after sending keeps a reload from
  * sending the enquiry again.
+ *
+ * No nonce on purpose. WordPress gives the same one to every visitor without an account, so it
+ * proves nothing here, and on a page kept in a cache it would refuse honest people.
  */
 final class Form {
 
 	public const LAMP_PARAMETER = 'lampa';
 	public const SENT_PARAMETER = 'wyslane';
-	public const NONCE          = 'klosz_enquiry';
 
 	/**
 	 * A field people do not see and spam robots fill in.
 	 */
-	public const TRAP = 'website';
+	public const TRAP = 'remarks';
 
 	private const MOST_PER_HOUR = 10;
 
@@ -76,19 +78,17 @@ final class Form {
 	 * Takes the form and either thanks for it or shows it again.
 	 */
 	private function receive(): void {
-		// The nonce is checked in accept(), and Enquiry cleans every field.
-		// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- See the class description.
 		if ( ! is_singular() || ! isset( $_POST['enquiry'] ) || ! is_array( $_POST['enquiry'] ) ) {
 			return;
 		}
 
-		$is_accepted = $this->accept( wp_unslash( $_POST['enquiry'] ), sanitize_key( $_POST['_wpnonce'] ?? '' ) );
-		// phpcs:enable
-
-		if ( $is_accepted ) {
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Enquiry::from_form() cleans every field.
+		if ( $this->accept( wp_unslash( $_POST['enquiry'] ) ) ) {
 			wp_safe_redirect( add_query_arg( self::SENT_PARAMETER, 1, get_permalink() ), 303 );
 			exit;
 		}
+		// phpcs:enable
 
 		nocache_headers();
 	}
@@ -97,10 +97,9 @@ final class Form {
 	 * Checks an enquiry, keeps it and tells the owner.
 	 *
 	 * @param array<string, mixed> $posted Unslashed fields.
-	 * @param string               $nonce  Proof that the form comes from this site.
 	 * @return bool Whether to thank the visitor.
 	 */
-	public function accept( array $posted, string $nonce ): bool {
+	public function accept( array $posted ): bool {
 		// A robot is thanked like anybody else, so it has no reason to try again.
 		if ( '' !== ( $posted[ self::TRAP ] ?? '' ) ) {
 			return true;
@@ -109,40 +108,49 @@ final class Form {
 		$enquiry      = Enquiry::from_form( $posted );
 		self::$errors = $enquiry->errors();
 
-		if ( ! wp_verify_nonce( $nonce, self::NONCE ) ) {
-			$too_old = __( 'This page has been open for a long time. Check your enquiry and send it once more.', 'klosz-katalog' );
+		if ( array() === self::$errors ) {
+			self::$errors = array_filter( array( 'form' => $this->keep( $enquiry ) ) );
+		}
 
-			self::$errors['form'] = $too_old;
-		} elseif ( array() === self::$errors && $this->came_already( $enquiry ) ) {
-			return true;
-		} elseif ( array() === self::$errors && $this->is_over_the_limit() ) {
-			$too_many = __(
+		self::$rejected = self::$errors ? $enquiry : null;
+
+		return array() === self::$errors;
+	}
+
+	/**
+	 * Keeps a correct enquiry, unless it came already or too many came before it.
+	 *
+	 * @param Enquiry $enquiry Correct enquiry.
+	 * @return string What to tell the visitor, or '' when all is well.
+	 */
+	private function keep( Enquiry $enquiry ): string {
+		$limiter = new Limiter( sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '' ) ) );
+		$verdict = $limiter->admit( $enquiry );
+
+		if ( Limiter::REPEATED === $verdict ) {
+			return '';
+		}
+
+		if ( Limiter::TOO_MANY === $verdict ) {
+			return __(
 				'Many enquiries have come from your connection in the last hour. Please send this one by e-mail.',
 				'klosz-katalog'
 			);
-
-			self::$errors['form'] = $too_many;
 		}
 
-		if ( array() === self::$errors ) {
-			$enquiry_id = Inbox::add( $enquiry );
+		$enquiry_id = Inbox::add( $enquiry );
 
-			if ( $enquiry_id ) {
-				$this->remember( $enquiry );
+		if ( ! $enquiry_id ) {
+			$limiter->forget( $enquiry );
 
-				if ( ! Notification::send( $enquiry, $enquiry_id ) ) {
-					Inbox::mark_not_notified( $enquiry_id );
-				}
-
-				return true;
-			}
-
-			self::$errors['form'] = __( 'We could not save your enquiry. Please send it by e-mail.', 'klosz-katalog' );
+			return __( 'We could not save your enquiry. Please send it by e-mail.', 'klosz-katalog' );
 		}
 
-		self::$rejected = $enquiry;
+		if ( ! Notification::send( $enquiry, $enquiry_id ) ) {
+			Inbox::mark_not_notified( $enquiry_id );
+		}
 
-		return false;
+		return '';
 	}
 
 	/**
@@ -170,48 +178,6 @@ final class Form {
 		$slug = wp_unslash( $_GET[ self::LAMP_PARAMETER ] ?? '' );
 		$lamp = is_string( $slug ) && '' !== $slug ? get_page_by_path( sanitize_title( $slug ), OBJECT, Lamps::POST_TYPE ) : null;
 
-		return $lamp && 'publish' === $lamp->post_status ? $lamp->ID : 0;
-	}
-
-	/**
-	 * Whether the same enquiry came a moment ago: a double click, or "send" pressed again.
-	 *
-	 * @param Enquiry $enquiry Enquiry.
-	 */
-	private function came_already( Enquiry $enquiry ): bool {
-		return false !== get_transient( $this->fingerprint( $enquiry ) );
-	}
-
-	/**
-	 * Whether too many enquiries came from one connection.
-	 */
-	private function is_over_the_limit(): bool {
-		return (int) get_transient( $this->connection() ) >= self::MOST_PER_HOUR;
-	}
-
-	/**
-	 * Counts the enquiry in.
-	 *
-	 * @param Enquiry $enquiry Enquiry.
-	 */
-	private function remember( Enquiry $enquiry ): void {
-		set_transient( $this->fingerprint( $enquiry ), 1, 10 * MINUTE_IN_SECONDS );
-		set_transient( $this->connection(), 1 + (int) get_transient( $this->connection() ), HOUR_IN_SECONDS );
-	}
-
-	/**
-	 * Key of an enquiry.
-	 *
-	 * @param Enquiry $enquiry Enquiry.
-	 */
-	private function fingerprint( Enquiry $enquiry ): string {
-		return 'klosz_sent_' . wp_hash( implode( "\n", array( $enquiry->email, $enquiry->message, $enquiry->lamp_id ) ) );
-	}
-
-	/**
-	 * Key of the visitor's connection. Hashed: the address itself is nobody's business.
-	 */
-	private function connection(): string {
-		return 'klosz_from_' . wp_hash( sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '' ) ) );
+		return $lamp ? Enquiry::lamp_to_ask_about( $lamp->ID ) : 0;
 	}
 }

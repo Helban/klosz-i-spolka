@@ -13,7 +13,7 @@ class Test_Theme extends Catalogue_Test_Case {
 	private const MENU = '<!-- wp:navigation --><!-- wp:navigation-link {"label":"Lampy","url":"/lampy/","kind":"custom"} /--><!-- wp:navigation-link {"label":"Kontakt","url":"/kontakt/","kind":"custom"} /--><!-- /wp:navigation -->';
 
 	/**
-	 * Texts before and after; "~" stands for a no-break space.
+	 * Texts before and after; "~" stands for a no-break space, "|" for a word joiner.
 	 *
 	 * @return array<string, array{0: string, 1: string}>
 	 */
@@ -21,7 +21,8 @@ class Test_Theme extends Catalogue_Test_Case {
 		return array(
 			'one-letter words'       => array( '<p>Fotel i lampa w domu</p>', '<p>Fotel i~lampa w~domu</p>' ),
 			'two in a row'           => array( '<p>Lampa i w domu, i w pracy</p>', '<p>Lampa i~w~domu, i~w~pracy</p>' ),
-			'number with a unit'     => array( '<p>Waży 6 kg, ma 60–70 cm</p>', '<p>Waży 6~kg, ma 60–70~cm</p>' ),
+			'number with a unit'     => array( '<p>Waży 6 kg, ma 70 cm</p>', '<p>Waży 6~kg, ma 70~cm</p>' ),
+			'range and postcode'     => array( '<p>9–16, 90-000 Łódź</p>', '<p>9|–|16, 90|-|000 Łódź</p>' ),
 			'thousands'              => array( '<p>od 1 290 zł</p>', '<p>od 1~290~zł</p>' ),
 			'attributes stay as are' => array( '<a href="?a b" title="5 cm i w">x</a>', '<a href="?a b" title="5 cm i w">x</a>' ),
 		);
@@ -36,7 +37,7 @@ class Test_Theme extends Catalogue_Test_Case {
 	 * @param string $after  Expected markup.
 	 */
 	public function test_words_that_belong_together_stay_in_one_line( string $before, string $after ): void {
-		$this->assertSame( str_replace( '~', "\u{00A0}", $after ), klosz_tie_words( $before ) );
+		$this->assertSame( str_replace( array( '~', '|' ), array( "\u{00A0}", "\u{2060}" ), $after ), klosz_tie_words( $before ) );
 	}
 
 	public function test_menu_marks_the_section_also_on_the_page_of_one_lamp(): void {

@@ -256,6 +256,7 @@ a {
 .wide-photo img {
 	aspect-ratio: 21 / 9;
 	max-height: 80svh;
+	object-position: 50% 62%;
 }
 
 .facts {
@@ -343,13 +344,21 @@ a {
 	line-height: 1.2;
 }
 
+.linked-photos small {
+	display: block;
+	margin-block-start: 0.5rem;
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--medium);
+	line-height: 1.6;
+	color: var(--wp--preset--color--mist);
+}
+
 /* The form, and beside it the other ways to reach the workshop. */
 .contact {
 	display: grid;
 	grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
 	gap: 3rem clamp(2rem, 8vw, 8rem);
 	align-items: start;
-	margin-block-start: 2.5rem;
 }
 
 .contact > *,
@@ -391,7 +400,7 @@ a {
 
 .site-footer {
 	display: grid;
-	grid-template-columns: 4fr 5fr 3fr;
+	grid-template-columns: 4fr 5fr max-content;
 	gap: 2rem;
 	padding-block: 3.5rem 2.5rem;
 	color: var(--wp--preset--color--mist);
@@ -412,11 +421,13 @@ a {
 
 .site-footer .links a {
 	display: inline-block;
+	white-space: nowrap;
 	padding-block: 0.2rem;
 }
 
 .site-footer .links {
 	columns: 2;
+	column-gap: 2.5rem;
 }
 
 .site-footer .credit {
@@ -493,11 +504,14 @@ a {
 }
 
 .project-opening h1 {
-	margin-block: 0.5rem 0;
+	margin-block: 0 0.75rem;
 }
 
 .project-opening img {
 	max-height: 80svh;
+
+	/* Lamps hang in the upper half, so that is what a low window keeps. */
+	object-position: 50% 25%;
 }
 
 .project-end {

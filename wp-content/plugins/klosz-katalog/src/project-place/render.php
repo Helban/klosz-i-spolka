@@ -11,16 +11,7 @@ namespace Klosz;
 
 defined( 'ABSPATH' ) || exit;
 
-$klosz_project_id = (int) ( $block->context['postId'] ?? get_the_ID() );
-$klosz_place      = implode(
-	', ',
-	array_filter(
-		array(
-			(string) get_post_meta( $klosz_project_id, Projects::PLACE, true ),
-			(string) absint( get_post_meta( $klosz_project_id, Projects::YEAR, true ) ),
-		)
-	)
-);
+$klosz_place = Projects::place_and_year( (int) ( $block->context['postId'] ?? get_the_ID() ) );
 
 if ( '' !== $klosz_place ) {
 	printf(

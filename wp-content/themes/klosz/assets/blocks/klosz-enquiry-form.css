@@ -13,14 +13,31 @@
 	font-size: clamp(1.375rem, 2.6vw, 2rem);
 }
 
-.wp-block-klosz-enquiry-form > :is(h2, p) + p {
-	margin-block-start: 1rem;
+.wp-block-klosz-enquiry-form > :is(h2, p) + :is(p, figure) {
+	margin-block: 1rem 0;
+}
+
+.wp-block-klosz-enquiry-form figure + p {
+	margin-block-start: 1.5rem;
+}
+
+.wp-block-klosz-enquiry-form figure img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 4px;
 }
 
 .wp-block-klosz-enquiry-form form > :not(.enquiry-form__field),
 .enquiry-form__field.is-wide,
 .enquiry-form__field:has(select) {
 	grid-column: 1 / -1;
+}
+
+.enquiry-form__intro {
+	margin-block-end: 2rem !important;
+	font-size: var(--wp--preset--font-size--large);
+	color: var(--wp--preset--color--mist);
 }
 
 .enquiry-form__field label {

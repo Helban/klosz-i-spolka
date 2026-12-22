@@ -10,15 +10,15 @@
 
 ?>
 <!-- wp:paragraph -->
-<p>To strona pokazowa. Firma Klosz i Spółka nie istnieje, a tę stronę prowadzi autor projektu, <a href="https://helban.dev">helban.dev</a>.</p>
+<p>To strona pokazowa, a firma Klosz i Spółka nie istnieje. Stronę prowadzę ja, Adam Kramarczyk (<a href="https://helban.dev">helban.dev</a>), i to ja odpowiadam za dane z formularza.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Czego tu nie ma</h2>
+<h2 class="wp-block-heading">Czego ta strona nie zbiera</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Strona nie ma statystyk, reklam ani wtyczek mediów społecznościowych i nie zapisuje ciasteczek w przeglądarce osoby, która ją ogląda. Czcionki i zdjęcia są wczytywane z tego samego serwera.</p>
+<p>Strona nie ma statystyk, reklam ani przycisków mediów społecznościowych i nie zapisuje ciasteczek w przeglądarce osoby, która ją ogląda. Czcionki i zdjęcia są wczytywane z tego samego serwera.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->

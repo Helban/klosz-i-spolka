@@ -2,7 +2,7 @@
 
 python3 checks/layout_sweep.py <base url> <screenshot dir> [page ...]      (needs playwright)
 
-Reports: text squeezed into a sliver, texts lying on each other, content past the window's edge,
+Reports: text squeezed into a sliver, words broken in the middle, texts lying on each other, content past the window's edge,
 "full width" sections that stop short of it, pictures that did not load, script errors.
 """
 
@@ -42,7 +42,7 @@ TABS_AT_ONCE = 12
 FIND_PROBLEMS = r"""() => {
   const problems = [];
   const name = (el) => `${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''} "${el.textContent.trim().replace(/\s+/g, ' ').slice(0, 40)}"`;
-  const isForReaders = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) { const s = getComputedStyle(e); if (s.clipPath === 'inset(50%)' || e.matches('.skip-link,.screen-reader-text')) return true; } return false; };
+  const isForReaders = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) { const s = getComputedStyle(e); if (s.clipPath === 'inset(50%)' || e.matches('.skip-link,.screen-reader-text,[aria-hidden="true"]')) return true; } return false; };
   const isShown = (el) => el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && !isForReaders(el);
   // Without the strip kept free for the scrollbar.
   const width = Math.round(document.body.getBoundingClientRect().width);
@@ -58,6 +58,14 @@ FIND_PROBLEMS = r"""() => {
     const lines = new Set(boxes.map((b) => Math.round(b.top))).size;
     if (words >= 5 && lines / words > 0.6) problems.push(`squeezed: ${words} words in ${lines} lines, ${Math.round(box.width)}px wide: ${name(el)}`);
     if (boxes.some((b) => b.left < -1 || b.right > width + 1)) problems.push(`text past the edge: ${name(el)}`);
+  }
+  for (const { el } of texts) for (const node of el.childNodes) {
+    if (node.nodeType !== 3) continue;
+    for (const { 0: word, index } of node.textContent.matchAll(/[\p{L}\d@.]{4,}/gu)) {
+      const range = document.createRange(); range.setStart(node, index); range.setEnd(node, index + word.length);
+      const lines = new Set([...range.getClientRects()].filter((b) => b.width > 1).map((b) => Math.round(b.top))).size;
+      if (lines > 1) problems.push(`word broken into ${lines} lines: ${word} in ${name(el)}`);
+    }
   }
   for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
     const a = texts[i], b = texts[j];

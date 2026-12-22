@@ -14,7 +14,13 @@ wp_interactivity_state( 'klosz/lamp-filters', array( 'answersAtOnce' => false ) 
 $klosz_filters = Catalogue::current_filters();
 $klosz_offered = new Offered_Choices( $klosz_filters );
 $klosz_address = get_post_type_archive_link( Lamps::POST_TYPE );
-$klosz_kinds   = get_terms( array( 'taxonomy' => Lamps::KIND ) );
+$klosz_kinds   = get_terms(
+	array(
+		'taxonomy' => Lamps::KIND,
+		'orderby'  => 'count',
+		'order'    => 'DESC',
+	)
+);
 $klosz_kinds   = is_wp_error( $klosz_kinds ) ? array() : wp_list_pluck( $klosz_kinds, 'name', 'slug' );
 $klosz_colours = array();
 

@@ -57,7 +57,7 @@ const changeWarmth = () => {
 	stage.refresh();
 };
 
-// Tells which lamp was touched and leads to its page.
+// Tells which lamp was touched and what happened to it, and leads to its page.
 const introduce = ( name ) => {
 	const lamp = catalogue[ name ];
 	const title = document.createElement( lamp.url ? 'a' : 'span' );
@@ -65,7 +65,11 @@ const introduce = ( name ) => {
 	if ( lamp.url ) {
 		title.href = lamp.url;
 	}
-	hint.replaceChildren( title, lamp.price ? `, ${ lamp.price }` : '' );
+	const state = stage.lamps.get( name ).on ? texts.isOn : texts.isOff;
+	hint.replaceChildren(
+		title,
+		`${ lamp.price ? `, ${ lamp.price }` : '' }. ${ state }`
+	);
 };
 
 const lightUp = () => {

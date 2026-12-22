@@ -8,7 +8,7 @@
 	"description": "A visitor writes, you get an e-mail and find the enquiry in the dashboard.",
 	"textdomain": "klosz-katalog",
 	"attributes": {
-		"thanks": {
+		"intro": {
 			"type": "string",
 			"default": ""
 		},

@@ -21,10 +21,10 @@
 			"material": "Stal malowana proszkowo, mosiężny rant",
 			"lead": "3 tygodnie",
 			"photo": "Szeroka ciemnozielona lampa wisząca, pod nią jasna plama światła na ścianie",
-			"excerpt": "Szeroki klosz nad stół. Świeci tylko w dół, więc nie razi osób, które przy nim siedzą.",
+			"excerpt": "Szeroki klosz nad stół. Świeci tylko w dół, więc nikogo przy stole nie razi.",
 			"text": [
 				"Klosz wyoblamy z jednego krążka blachy, dlatego nie ma na nim żadnego łączenia. Z zewnątrz jest ciemnozielony i matowy, w środku biały, żeby odbijał jak najwięcej światła na blat.",
-				"Nad stół dla czterech osób wystarczy jedna. Najlepiej wygląda zawieszona 60–70 cm nad blatem."
+				"Nad stół dla czterech osób wystarczy jedna Kopuła. Najlepiej wygląda zawieszona 60–70 cm nad blatem."
 			],
 			"second_photo": "Kopuła 60 nad okrągłym stołem, barwa 2700 K"
 		},
@@ -64,7 +64,7 @@
 			"photo": "Smukła lampa stojąca z małym kloszem na poziomym ramieniu",
 			"excerpt": "Lampa do czytania: ramię sięga nad fotel, a podstawa zostaje z boku.",
 			"text": [
-				"Ramię obraca się wokół słupka, a klosz można pochylić. Podstawa waży 6 kg, więc lampa stoi pewnie nawet z ramieniem wysuniętym do końca."
+				"Ramię sięga 40 cm od słupka i obraca się wokół niego, a klosz można pochylić. Podstawa waży 6 kg, więc lampa stoi pewnie nawet z ramieniem wysuniętym do końca."
 			],
 			"second_photo": "Żuraw 160 przy fotelu, barwa 2700 K"
 		},
@@ -103,7 +103,7 @@
 			"photo": "Okrągły kinkiet, zza którego światło rozchodzi się po ścianie",
 			"excerpt": "Mosiężny krążek, zza którego światło rozlewa się po ścianie.",
 			"text": [
-				"Świeci w stronę ściany, więc nie razi nawet na wysokości oczu. Sprawdza się w korytarzu i przy łóżku."
+				"Odstaje od ściany 6 cm i świeci w jej stronę, więc nie razi nawet na wysokości oczu. Sprawdza się w korytarzu i przy łóżku."
 			],
 			"second_photo": "Tarcza 30 na ścianie jadalni, barwa 2700 K"
 		},
@@ -162,7 +162,7 @@
 			"photo": "Duża świecąca kula z mosiężną oprawką na klatce schodowej",
 			"excerpt": "Duża kula do wysokich wnętrz i klatek schodowych.",
 			"text": [
-				"Rozświetla całe pomieszczenie, nie tylko miejsce pod sobą. Gdy sufit jest wyżej niż 3 metry, robimy przewód na wymiar."
+				"Rozświetla całe pomieszczenie, od podłogi po sufit. Gdy sufit jest wyżej niż 3 metry, robimy przewód na wymiar."
 			]
 		}
 	],
@@ -175,9 +175,9 @@
 			"date": "2026-10-14 10:00:00",
 			"lamps": [ "kopula-60" ],
 			"photo": "Jadalnia z długim stołem, nad nim trzy szerokie lampy w jednym rzędzie",
-			"excerpt": "Jedna lampa oświetlała środek stołu, a końce zostawały w cieniu. Trzy Kopuły 60 objęły cały blat.",
+			"excerpt": "Jedna lampa oświetlała środek stołu, a końce zostawały w cieniu. Trzy Kopuły 60 oświetlają cały blat.",
 			"text": [
-				"Stół ma cztery metry. Poprzednia lampa wisiała pośrodku i przy końcach jadło się prawie po ciemku.",
+				"Stół ma cztery metry długości. Wcześniej wisiała nad nim jedna lampa, więc przy końcach jadło się prawie po ciemku.",
 				"Zawiesiliśmy trzy Kopuły 60 w jednym rzędzie, co 125 cm, na wspólnym obwodzie ze ściemniaczem. Ściany zostały ciemne, więc wieczorem widać głównie stół i ludzi."
 			],
 			"gallery": [
@@ -193,10 +193,10 @@
 			"date": "2026-04-22 10:00:00",
 			"lamps": [ "kula-40", "kula-25" ],
 			"photo": "Wysoka klatka schodowa, nad schodami wiszą świecące kule na różnych wysokościach",
-			"excerpt": "Dwa piętra bez okna. Kule wiszą na różnych wysokościach i świecą na każdy stopień.",
+			"excerpt": "Dwa piętra bez okna. Kule wiszą na różnych wysokościach i oświetlają każdy stopień.",
 			"text": [
 				"Klatka ma sześć i pół metra wysokości i żadnego okna. Na dole paliła się żarówka, u góry było ciemno.",
-				"Zawiesiliśmy trzy Kule 40 i dwie Kule 25, każdą na innej wysokości. Przewody mają od dwóch do czterech metrów i każdy dostał długość na miejscu, kiedy było widać, jak pada światło."
+				"Zawiesiliśmy trzy Kule 40 i dwie Kule 25, każdą na innej wysokości. Przewody mają od dwóch do czterech metrów. Długość każdego ustaliliśmy na miejscu, przy zapalonych lampach."
 			],
 			"gallery": [
 				{ "file": "klatka-z-gory", "alt": "Kule widziane z góry schodów" },
@@ -213,7 +213,7 @@
 			"photo": "Fotel pod lampą do czytania, obok na ścianie okrągły kinkiet z poświatą",
 			"excerpt": "Lampa stojąca z długim przewodem i kinkiet, który świeci na ścianę.",
 			"text": [
-				"Najbliższe gniazdko było trzy metry od fotela. Żuraw dostał dłuższy przewód w oplocie, poprowadzony przy listwie.",
+				"Najbliższe gniazdko było trzy metry od fotela. Do Żurawia daliśmy dłuższy przewód w oplocie i poprowadziliśmy go przy listwie.",
 				"Z drugiej strony fotela wisi Tarcza. Zastąpiła lampę sufitową, która świeciła prosto w oczy."
 			],
 			"gallery": [

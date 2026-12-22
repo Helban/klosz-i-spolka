@@ -2,7 +2,8 @@
 /**
  * The enquiry form, or thanks for sending it.
  *
- * @var array $attributes Block attributes.
+ * @var array  $attributes Block attributes.
+ * @var string $content    What the owner wants to show after sending.
  *
  * @package Klosz
  */
@@ -21,9 +22,7 @@ if ( Form::is_sent() && ! Form::errors() ) {
 	?>
 	<div <?php echo $klosz_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by WordPress. ?>>
 		<h2><?php esc_html_e( 'Thank you, your enquiry is with us', 'klosz-katalog' ); ?></h2>
-		<?php if ( '' !== $attributes['thanks'] ) : ?>
-			<p><?php echo esc_html( $attributes['thanks'] ); ?></p>
-		<?php endif; ?>
+		<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered inner blocks. ?>
 		<p><a href="<?php echo esc_url( $klosz_page ); ?>"><?php esc_html_e( 'Send another enquiry', 'klosz-katalog' ); ?></a></p>
 	</div>
 	<?php
@@ -69,6 +68,9 @@ $klosz_tie   = static function ( string $field ) use ( $klosz_errors ): void {
 };
 ?>
 <div <?php echo $klosz_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by WordPress. ?>>
+	<?php if ( '' !== $attributes['intro'] ) : ?>
+		<p class="enquiry-form__intro"><?php echo esc_html( $attributes['intro'] ); ?></p>
+	<?php endif; ?>
 	<form method="post" action="<?php echo esc_url( $klosz_page ); ?>">
 		<?php if ( $klosz_errors ) : ?>
 			<p class="enquiry-form__error" role="alert" tabindex="-1"<?php echo isset( $klosz_errors['form'] ) ? ' autofocus' : ''; ?>><?php echo esc_html( $klosz_errors['form'] ?? __( 'The enquiry has not been sent yet. Correct the marked fields.', 'klosz-katalog' ) ); ?></p>
@@ -76,7 +78,17 @@ $klosz_tie   = static function ( string $field ) use ( $klosz_errors ): void {
 
 		<?php if ( $klosz_enquiry->lamp_id ) : ?>
 			<div class="enquiry-form__lamp">
-				<?php echo get_the_post_thumbnail( $klosz_enquiry->lamp_id, Lamps::PHOTO_SIZE, array( 'alt' => '' ) ); ?>
+				<?php
+				echo get_the_post_thumbnail(
+					$klosz_enquiry->lamp_id,
+					Lamps::PHOTO_SIZE,
+					array(
+						'alt'           => '',
+						'sizes'         => '6rem',
+						'fetchpriority' => 'auto',
+					)
+				);
+				?>
 				<p>
 					<?php esc_html_e( 'You are asking about', 'klosz-katalog' ); ?>
 					<strong><?php echo esc_html( $klosz_enquiry->lamp_name() ); ?></strong>
@@ -90,8 +102,8 @@ $klosz_tie   = static function ( string $field ) use ( $klosz_errors ): void {
 				<label for="enquiry-lamp"><?php esc_html_e( 'Which lamp?', 'klosz-katalog' ); ?></label>
 				<select id="enquiry-lamp" name="enquiry[lamp]">
 					<option value="0"><?php esc_html_e( 'I do not know yet, help me choose', 'klosz-katalog' ); ?></option>
-					<?php foreach ( Lamps::all() as $klosz_lamp ) : ?>
-						<option value="<?php echo esc_attr( (string) $klosz_lamp->ID ); ?>"><?php echo esc_html( Enquiry::as_typed( get_the_title( $klosz_lamp ) ) ); ?></option>
+					<?php foreach ( array_filter( array_map( Enquiry::lamp_to_ask_about( ... ), wp_list_pluck( Lamps::all(), 'ID' ) ) ) as $klosz_lamp_id ) : ?>
+						<option value="<?php echo esc_attr( (string) $klosz_lamp_id ); ?>"><?php echo esc_html( Enquiry::plain_title( $klosz_lamp_id ) ); ?></option>
 					<?php endforeach; ?>
 				</select>
 			</p>
@@ -121,10 +133,9 @@ $klosz_tie   = static function ( string $field ) use ( $klosz_errors ): void {
 		<?php endforeach; ?>
 
 		<p class="enquiry-form__trap" aria-hidden="true">
-			<label for="enquiry-website"><?php esc_html_e( 'Leave this field empty', 'klosz-katalog' ); ?></label>
-			<input id="enquiry-website" type="text" name="enquiry[<?php echo esc_attr( Form::TRAP ); ?>]" tabindex="-1" autocomplete="off">
+			<label for="enquiry-remarks"><?php esc_html_e( 'Leave this field empty', 'klosz-katalog' ); ?></label>
+			<input id="enquiry-remarks" type="text" name="enquiry[<?php echo esc_attr( Form::TRAP ); ?>]" tabindex="-1" autocomplete="off">
 		</p>
-		<?php wp_nonce_field( Form::NONCE ); ?>
 
 		<p class="enquiry-form__send">
 			<button type="submit" class="wp-element-button"><?php esc_html_e( 'Send the enquiry', 'klosz-katalog' ); ?></button>

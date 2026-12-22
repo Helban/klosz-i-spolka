@@ -79,6 +79,17 @@ final class Projects {
 	}
 
 	/**
+	 * Where and when the project was made, for example "Łódź, 2026"; '' when neither is given.
+	 *
+	 * @param int $project_id Post ID of the project.
+	 */
+	public static function place_and_year( int $project_id ): string {
+		$year = absint( get_post_meta( $project_id, self::YEAR, true ) );
+
+		return implode( ', ', array_filter( array( (string) get_post_meta( $project_id, self::PLACE, true ), (string) $year ) ) );
+	}
+
+	/**
 	 * Removes a deleted lamp from every project; its ID would stay there with no way to untick it.
 	 *
 	 * @param int      $post_id Deleted post.

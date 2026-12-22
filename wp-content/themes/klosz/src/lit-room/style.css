@@ -297,6 +297,13 @@
 	.lit-room__words > p {
 		display: none;
 	}
+
+	/* Down by the slider; under the heading it would cross the reading lamp. */
+	.lit-room__hint {
+		grid-row: 3;
+		align-self: end;
+		margin: 0;
+	}
 }
 
 /* Taller than wide: phones and upright tablets get their own picture. */

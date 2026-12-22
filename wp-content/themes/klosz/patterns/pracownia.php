@@ -16,7 +16,7 @@
 
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|30"}}},"layout":{"type":"constrained","contentSize":"80rem"}} -->
 <div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--30)"><!-- wp:paragraph {"className":"lead","fontSize":"large"} -->
-<p class="lead has-large-font-size">W pracowni jest nas czworo: dwoje przy metalu, jedna osoba przy elektryce i jedna przy zamówieniach. Każdą lampę składa i sprawdza ta sama osoba, której nazwisko jest na karcie w pudełku.</p>
+<p class="lead has-large-font-size">W pracowni jest nas czworo: dwoje przy metalu, jedna osoba przy elektryce i jedna przy zamówieniach. Do każdej lampy wkładamy kartę z nazwiskiem osoby, która ją złożyła i sprawdziła.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -27,7 +27,7 @@
 
 <!-- wp:group {"className":"words","layout":{"type":"default"}} -->
 <div class="wp-block-group words"><!-- wp:heading -->
-<h2 class="wp-block-heading">Od krążka do lampy</h2>
+<h2 class="wp-block-heading">Jak powstaje lampa</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -52,7 +52,7 @@
 <!-- wp:group {"className":"facts","layout":{"type":"default"}} -->
 <div class="wp-block-group facts"><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Ile to trwa</h3>
+<h3 class="wp-block-heading">Ile czeka się na lampę</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -66,7 +66,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Klosz zrobimy w średnicy od 15 do 80 cm i pomalujemy na dowolny kolor z palety RAL. Dolicz tydzień lub dwa.</p>
+<p>Zrobimy klosz o średnicy od 15 do 80 cm i pomalujemy go na dowolny kolor z palety RAL. Dolicz tydzień lub dwa.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -76,17 +76,17 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Pięć lat na lampę i części elektryczne. Żarówki są zwykłe, E27 albo GU10, więc nową kupisz w każdym markecie.</p>
+<p>Pięć lat na lampę i części elektryczne. Żarówki są zwykłe, E27 albo GU10, do kupienia w każdym markecie. W Tarczy jest taśma LED i wymieniamy ją u nas.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Przyjdź zobaczyć</h3>
+<h3 class="wp-block-heading">Zobacz lampy na żywo</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Wszystkie lampy z katalogu wiszą zapalone w pracowni. Napisz dzień wcześniej, żeby ktoś miał dla ciebie czas.</p>
+<p>W pracowni palą się wszystkie lampy z katalogu. Napisz dzień wcześniej, żeby ktoś miał dla ciebie czas.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>

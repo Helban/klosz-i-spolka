@@ -28,105 +28,105 @@ msgstr "Adam Kramarczyk"
 msgid "https://helban.dev"
 msgstr "https://helban.dev"
 
-#: build/enquiry-form/render.php:23
+#: build/enquiry-form/render.php:24
 msgid "Thank you, your enquiry is with us"
 msgstr "Dziękujemy, zapytanie dotarło"
 
-#: build/enquiry-form/render.php:27
+#: build/enquiry-form/render.php:26
 msgid "Send another enquiry"
 msgstr "Wyślij kolejne zapytanie"
 
-#: build/enquiry-form/render.php:38
+#: build/enquiry-form/render.php:37
 #: includes/enquiries/class-enquiry-screen.php:58
-#: includes/enquiries/class-inbox-list.php:44
+#: includes/enquiries/class-inbox-list.php:46
 #: includes/enquiries/class-personal-data.php:76
 msgid "Name"
 msgstr "Imię"
 
-#: build/enquiry-form/render.php:45
+#: build/enquiry-form/render.php:44
 #: includes/enquiries/class-enquiry-screen.php:59
 #: includes/enquiries/class-personal-data.php:77
 msgid "E-mail"
 msgstr "E-mail"
 
-#: build/enquiry-form/render.php:52
+#: build/enquiry-form/render.php:51
 msgid "Phone (optional)"
 msgstr "Telefon (nieobowiązkowo)"
 
-#: build/enquiry-form/render.php:74
+#: build/enquiry-form/render.php:76
 msgid "The enquiry has not been sent yet. Correct the marked fields."
 msgstr "Zapytanie jeszcze nie wyszło. Popraw zaznaczone pola."
 
-#: build/enquiry-form/render.php:81
+#: build/enquiry-form/render.php:83
 msgid "You are asking about"
 msgstr "Pytasz o lampę"
 
-#: build/enquiry-form/render.php:84
+#: build/enquiry-form/render.php:86
 msgid "Choose another lamp"
 msgstr "Wybierz inną lampę"
 
-#: build/enquiry-form/render.php:90
+#: build/enquiry-form/render.php:92
 msgid "Which lamp?"
 msgstr "Która lampa?"
 
-#: build/enquiry-form/render.php:92
+#: build/enquiry-form/render.php:94
 msgid "I do not know yet, help me choose"
 msgstr "Jeszcze nie wiem, doradźcie mi"
 
-#: build/enquiry-form/render.php:101
+#: build/enquiry-form/render.php:103
 msgid "What do you want to light?"
 msgstr "Co chcesz oświetlić?"
 
-#: build/enquiry-form/render.php:124
+#: build/enquiry-form/render.php:126
 msgid "Leave this field empty"
 msgstr "Zostaw to pole puste"
 
-#: build/enquiry-form/render.php:130
+#: build/enquiry-form/render.php:131
 msgid "Send the enquiry"
 msgstr "Wyślij zapytanie"
 
 #. translators: %s: colour temperature in kelvins.
 #. translators: %s: colour temperatures in kelvins, separated by commas.
-#: build/lamp-filters/render.php:23
+#: build/lamp-filters/render.php:29
 #: includes/class-lamp-data.php:84
 #, php-format
 msgid "%s K"
 msgstr "%s K"
 
 #. translators: %s: power in watts.
-#: build/lamp-filters/render.php:27
+#: build/lamp-filters/render.php:33
 #: includes/class-lamp-data.php:47
 msgid "Power"
 msgstr "Moc"
 
-#: build/lamp-filters/render.php:28
+#: build/lamp-filters/render.php:34
 #: includes/class-lamp-data.php:48
 #: build/editor/index.js:1
 msgid "Colour of light"
 msgstr "Barwa światła"
 
-#: build/lamp-filters/render.php:29
+#: build/lamp-filters/render.php:35
 #: includes/class-lamp-data.php:50
 msgid "Diameter"
 msgstr "Średnica"
 
-#: build/lamp-filters/render.php:43
+#: build/lamp-filters/render.php:49
 msgid "Kind"
 msgstr "Rodzaj"
 
-#: build/lamp-filters/render.php:44
+#: build/lamp-filters/render.php:50
 msgid "All"
 msgstr "Wszystkie"
 
-#: build/lamp-filters/render.php:61
+#: build/lamp-filters/render.php:67
 msgid "any"
 msgstr "dowolna"
 
-#: build/lamp-filters/render.php:75
+#: build/lamp-filters/render.php:81
 msgid "Clear filters"
 msgstr "Wyczyść filtry"
 
-#: build/lamp-filters/render.php:77
+#: build/lamp-filters/render.php:83
 #: build/lamp-details/index.js:1
 msgid "Show"
 msgstr "Pokaż"
@@ -284,7 +284,7 @@ msgstr "Nazwa lampy"
 
 #: includes/class-lamps.php:88
 #: includes/enquiries/class-enquiry-screen.php:61
-#: includes/enquiries/class-inbox-list.php:45
+#: includes/enquiries/class-inbox-list.php:47
 #: includes/enquiries/class-personal-data.php:79
 msgid "Lamp"
 msgstr "Lampa"
@@ -513,7 +513,7 @@ msgid "Phone"
 msgstr "Telefon"
 
 #: includes/enquiries/class-enquiry-screen.php:62
-#: includes/enquiries/class-inbox-list.php:48
+#: includes/enquiries/class-inbox-list.php:50
 #: includes/enquiries/class-personal-data.php:81
 msgid "Sent on"
 msgstr "Wysłane"
@@ -522,60 +522,62 @@ msgstr "Wysłane"
 msgid "Move to the trash"
 msgstr "Przenieś do kosza"
 
-#: includes/enquiries/class-enquiry.php:63
+#: includes/enquiries/class-enquiry.php:62
 msgid "Write what you want to light."
 msgstr "Napisz, co chcesz oświetlić."
 
-#: includes/enquiries/class-enquiry.php:67
+#. translators: %d: number of characters.
+#: includes/enquiries/class-enquiry.php:65
+#, php-format
+msgid "Shorten the message to %d characters."
+msgstr "Skróć wiadomość do %d znaków."
+
+#: includes/enquiries/class-enquiry.php:69
 msgid "Tell us your name."
 msgstr "Napisz, jak masz na imię."
 
-#: includes/enquiries/class-enquiry.php:71
+#: includes/enquiries/class-enquiry.php:73
 msgid "We need an e-mail address to reply to, for example anna@poczta.pl."
 msgstr "Podaj adres e-mail, na który odpiszemy, na przykład anna@poczta.pl."
 
-#: includes/enquiries/class-form.php:113
-msgid "This page has been open for a long time. Check your enquiry and send it once more."
-msgstr "Ta strona była długo otwarta. Sprawdź zapytanie i wyślij je jeszcze raz."
-
-#: includes/enquiries/class-form.php:119
+#: includes/enquiries/class-form.php:135
 msgid "Many enquiries have come from your connection in the last hour. Please send this one by e-mail."
 msgstr "W ostatniej godzinie z twojego łącza przyszło już dużo zapytań. To wyślij nam mailem."
 
-#: includes/enquiries/class-form.php:140
+#: includes/enquiries/class-form.php:146
 msgid "We could not save your enquiry. Please send it by e-mail."
 msgstr "Nie udało się zapisać zapytania. Wyślij je nam mailem."
 
-#: includes/enquiries/class-form.php:156
+#: includes/enquiries/class-form.php:164
 msgid "The enquiry needs a correction"
 msgstr "Zapytanie wymaga poprawki"
 
-#: includes/enquiries/class-form.php:158
+#: includes/enquiries/class-form.php:166
 msgid "The enquiry has been sent"
 msgstr "Zapytanie wysłane"
 
-#: includes/enquiries/class-inbox-list.php:46
+#: includes/enquiries/class-inbox-list.php:48
 #: includes/enquiries/class-inbox.php:44
 #: includes/enquiries/class-inbox.php:45
 #: includes/enquiries/class-personal-data.php:80
 msgid "Enquiry"
 msgstr "Zapytanie"
 
-#: includes/enquiries/class-inbox-list.php:47
+#: includes/enquiries/class-inbox-list.php:49
 msgid "State"
 msgstr "Stan"
 
-#: includes/enquiries/class-inbox-list.php:71
+#: includes/enquiries/class-inbox-list.php:73
 msgid "The e-mail about it was not sent."
 msgstr "Mail z powiadomieniem nie wyszedł."
 
 #. translators: %s: e-mail address.
-#: includes/enquiries/class-inbox-list.php:133
+#: includes/enquiries/class-inbox-list.php:152
 #, php-format
 msgid "E-mails about new enquiries go to %s."
 msgstr "Mail o nowym zapytaniu idzie na %s."
 
-#: includes/enquiries/class-inbox-list.php:135
+#: includes/enquiries/class-inbox-list.php:154
 msgid "Change"
 msgstr "Zmień"
 
@@ -599,12 +601,12 @@ msgstr "Nie ma żadnych zapytań."
 msgid "No enquiries in the trash."
 msgstr "W koszu nie ma zapytań."
 
-#: includes/enquiries/class-inbox.php:65
+#: includes/enquiries/class-inbox.php:66
 msgid "Waiting"
 msgstr "Czeka na odpowiedź"
 
 #. translators: %s: number of enquiries.
-#: includes/enquiries/class-inbox.php:67
+#: includes/enquiries/class-inbox.php:68
 #, php-format
 msgid "Waiting <span class=\"count\">(%s)</span>"
 msgid_plural "Waiting <span class=\"count\">(%s)</span>"
@@ -612,12 +614,12 @@ msgstr[0] "Czeka <span class=\"count\">(%s)</span>"
 msgstr[1] "Czeka <span class=\"count\">(%s)</span>"
 msgstr[2] "Czeka <span class=\"count\">(%s)</span>"
 
-#: includes/enquiries/class-inbox.php:77
+#: includes/enquiries/class-inbox.php:78
 msgid "Answered"
 msgstr "Załatwione"
 
 #. translators: %s: number of enquiries.
-#: includes/enquiries/class-inbox.php:79
+#: includes/enquiries/class-inbox.php:80
 #, php-format
 msgid "Answered <span class=\"count\">(%s)</span>"
 msgid_plural "Answered <span class=\"count\">(%s)</span>"
@@ -626,23 +628,23 @@ msgstr[1] "Załatwione <span class=\"count\">(%s)</span>"
 msgstr[2] "Załatwione <span class=\"count\">(%s)</span>"
 
 #. translators: %s: visitor's name.
-#: includes/enquiries/class-notification.php:39
+#: includes/enquiries/class-notification.php:51
 #, php-format
 msgid "Enquiry: %s"
 msgstr "Zapytanie: %s"
 
 #. translators: 1: lamp, 2: visitor's name.
-#: includes/enquiries/class-notification.php:43
+#: includes/enquiries/class-notification.php:55
 #, php-format
 msgid "Enquiry about %1$s: %2$s"
 msgstr "Zapytanie o lampę %1$s: %2$s"
 
-#: includes/enquiries/class-notification.php:57
+#: includes/enquiries/class-notification.php:69
 msgid "Reply to this e-mail to write to the customer."
 msgstr "Odpowiedz na tego maila, a napiszesz prosto do klienta."
 
 #. translators: %s: address of the enquiry in the dashboard.
-#: includes/enquiries/class-notification.php:59
+#: includes/enquiries/class-notification.php:71
 #, php-format
 msgid "The enquiry in the dashboard: %s"
 msgstr "Zapytanie w panelu: %s"
@@ -756,6 +758,18 @@ msgid "Before you publish"
 msgstr "Zanim opublikujesz"
 
 #: build/enquiry-form/index.js:1
+msgid "For example: when you will reply."
+msgstr "Na przykład: kiedy odpiszesz."
+
+#: build/enquiry-form/index.js:1
+msgid "Text above the form"
+msgstr "Tekst nad formularzem"
+
+#: build/enquiry-form/index.js:1
+msgid "It disappears once the enquiry is sent."
+msgstr "Znika po wysłaniu zapytania."
+
+#: build/enquiry-form/index.js:1
 msgid "Text under the button"
 msgstr "Tekst pod przyciskiem"
 
@@ -764,12 +778,8 @@ msgid "For example: what happens with the data."
 msgstr "Na przykład: co się dzieje z danymi."
 
 #: build/enquiry-form/index.js:1
-msgid "Text after sending"
-msgstr "Tekst po wysłaniu"
-
-#: build/enquiry-form/index.js:1
-msgid "For example: when you will reply."
-msgstr "Na przykład: kiedy odpiszesz."
+msgid "After sending the visitor sees:"
+msgstr "Po wysłaniu odwiedzający zobaczy:"
 
 #: build/lamp-details/index.js:1
 msgid "All details"

@@ -35,19 +35,18 @@ final class Enquiry {
 	) {}
 
 	/**
-	 * Reads the form.
+	 * Reads the form. The texts stay as typed, signs like "<" included: they are escaped wherever
+	 * they are printed, and "ceiling <3 m, power >10 W" must reach the owner whole.
 	 *
 	 * @param array<string, mixed> $posted Unslashed fields.
 	 */
 	public static function from_form( array $posted ): self {
-		$fields = array_map( static fn ( mixed $field ): string => is_string( $field ) ? $field : '', $posted );
-
 		return new self(
-			self::line( $fields['name'] ?? '' ),
-			self::line( $fields['email'] ?? '' ),
-			self::line( $fields['phone'] ?? '' ),
-			mb_substr( self::as_typed( sanitize_textarea_field( $fields['message'] ?? '' ) ), 0, self::LONGEST_MESSAGE ),
-			self::published_lamp( absint( $fields['lamp'] ?? 0 ) )
+			self::line( $posted['name'] ?? '' ),
+			self::line( $posted['email'] ?? '' ),
+			self::line( $posted['phone'] ?? '' ),
+			self::text( $posted['message'] ?? '' ),
+			self::lamp_to_ask_about( is_scalar( $posted['lamp'] ?? 0 ) ? absint( $posted['lamp'] ?? 0 ) : 0 )
 		);
 	}
 
@@ -61,6 +60,9 @@ final class Enquiry {
 
 		if ( '' === $this->message ) {
 			$errors['message'] = __( 'Write what you want to light.', 'klosz-katalog' );
+		} elseif ( mb_strlen( $this->message ) > self::LONGEST_MESSAGE ) {
+			/* translators: %d: number of characters. */
+			$errors['message'] = sprintf( __( 'Shorten the message to %d characters.', 'klosz-katalog' ), self::LONGEST_MESSAGE );
 		}
 
 		if ( '' === $this->name ) {
@@ -78,34 +80,55 @@ final class Enquiry {
 	 * Name of the lamp as plain text, or '' for a general question.
 	 */
 	public function lamp_name(): string {
-		return $this->lamp_id ? self::as_typed( get_the_title( $this->lamp_id ) ) : '';
+		return $this->lamp_id ? self::plain_title( $this->lamp_id ) : '';
 	}
 
 	/**
-	 * One line of plain text. Line breaks go: these texts end up in e-mail headers.
+	 * A lamp's name without the entities WordPress puts into titles.
 	 *
-	 * @param string $typed Text from the form.
+	 * @param int $lamp_id Post ID.
 	 */
-	private static function line( string $typed ): string {
-		return mb_substr( self::as_typed( sanitize_text_field( $typed ) ), 0, self::LONGEST_LINE );
+	public static function plain_title( int $lamp_id ): string {
+		return html_entity_decode( get_the_title( $lamp_id ), ENT_QUOTES | ENT_HTML5 );
 	}
 
 	/**
-	 * Plain text again. WordPress keeps "the ceiling is < 3 m" with an entity, which would look
-	 * strange in an e-mail and be escaped twice on a page.
+	 * The lamp, when every visitor can see it; 0 otherwise.
 	 *
-	 * @param string $cleaned Text without tags.
+	 * @param int $lamp_id Post ID, also of something else.
 	 */
-	public static function as_typed( string $cleaned ): string {
-		return html_entity_decode( $cleaned, ENT_QUOTES | ENT_HTML5 );
+	public static function lamp_to_ask_about( int $lamp_id ): int {
+		$lamp = $lamp_id ? get_post( $lamp_id ) : null;
+
+		if ( ! $lamp || Lamps::POST_TYPE !== $lamp->post_type ) {
+			return 0;
+		}
+
+		return 'publish' === $lamp->post_status && '' === $lamp->post_password ? $lamp_id : 0;
 	}
 
 	/**
-	 * The lamp, when visitors can see it; 0 otherwise.
+	 * One line of text. Line breaks go: these texts end up in e-mail headers.
 	 *
-	 * @param int $lamp_id Post ID from the form.
+	 * @param mixed $typed Field from the form.
 	 */
-	private static function published_lamp( int $lamp_id ): int {
-		return Lamps::POST_TYPE === get_post_type( $lamp_id ) && 'publish' === get_post_status( $lamp_id ) ? $lamp_id : 0;
+	private static function line( mixed $typed ): string {
+		return mb_substr( trim( preg_replace( '/\s+/u', ' ', self::text( $typed ) ) ), 0, self::LONGEST_LINE );
+	}
+
+	/**
+	 * Text without control characters and with one kind of line break.
+	 *
+	 * @param mixed $typed Field from the form.
+	 */
+	private static function text( mixed $typed ): string {
+		if ( ! is_string( $typed ) ) {
+			return '';
+		}
+
+		// Nobody types more than four bytes per character, and cleaning megabytes would take seconds.
+		$typed = wp_check_invalid_utf8( mb_strcut( $typed, 0, 5 * self::LONGEST_MESSAGE, 'UTF-8' ) );
+
+		return trim( preg_replace( '/[^\P{Cc}\n\t]/u', '', str_replace( array( "\r\n", "\r" ), "\n", $typed ) ) );
 	}
 }

@@ -59,6 +59,7 @@ final class Inbox {
 			)
 		);
 
+		add_filter( 'wp_untrash_post_status', $this->restore_state( ... ), 10, 3 );
 		register_post_status(
 			self::WAITING,
 			array(
@@ -86,6 +87,18 @@ final class Inbox {
 	}
 
 	/**
+	 * Gives an enquiry taken out of the trash its state back. WordPress would make it a draft, which
+	 * no list of enquiries shows.
+	 *
+	 * @param string $new_status      Status WordPress chose.
+	 * @param int    $post_id         Restored post.
+	 * @param string $previous_status Status before the trash.
+	 */
+	private function restore_state( string $new_status, int $post_id, string $previous_status ): string {
+		return self::POST_TYPE === get_post_type( $post_id ) ? $previous_status : $new_status;
+	}
+
+	/**
 	 * Keeps an enquiry.
 	 *
 	 * @param Enquiry $enquiry Checked enquiry.
@@ -97,8 +110,10 @@ final class Inbox {
 				array(
 					'post_type'    => self::POST_TYPE,
 					'post_status'  => self::WAITING,
-					'post_title'   => $enquiry->name,
-					'post_content' => $enquiry->message,
+					'post_title'   => self::encode( $enquiry->name ),
+					'post_content' => self::encode( $enquiry->message ),
+					// The search in the dashboard looks here too, and not into the fields below.
+					'post_excerpt' => self::encode( $enquiry->email . ' ' . $enquiry->phone ),
 					'meta_input'   => array(
 						self::EMAIL => $enquiry->email,
 						self::PHONE => $enquiry->phone,
@@ -116,12 +131,30 @@ final class Inbox {
 	 */
 	public static function read( WP_Post $post ): Enquiry {
 		return new Enquiry(
-			Enquiry::as_typed( $post->post_title ),
+			self::decode( $post->post_title ),
 			(string) get_post_meta( $post->ID, self::EMAIL, true ),
 			(string) get_post_meta( $post->ID, self::PHONE, true ),
-			Enquiry::as_typed( $post->post_content ),
+			self::decode( $post->post_content ),
 			(int) get_post_meta( $post->ID, self::LAMP, true )
 		);
+	}
+
+	/**
+	 * Hides "<" and "&" from the filter that strips tags when a visitor's text is saved.
+	 *
+	 * @param string $text Text as typed.
+	 */
+	private static function encode( string $text ): string {
+		return htmlspecialchars( $text, ENT_NOQUOTES );
+	}
+
+	/**
+	 * Undoes encode().
+	 *
+	 * @param string $text Text from the database.
+	 */
+	private static function decode( string $text ): string {
+		return htmlspecialchars_decode( $text, ENT_NOQUOTES );
 	}
 
 	/**
@@ -165,19 +198,51 @@ final class Inbox {
 	}
 
 	/**
-	 * Enquiries sent from an address.
+	 * Enquiries sent from an address, wherever they are.
 	 *
 	 * @param string $email Address.
 	 * @return array<WP_Post>
 	 */
 	public static function sent_from( string $email ): array {
-		return get_posts(
+		return self::find(
 			array(
+				'meta_key'   => self::EMAIL, // phpcs:ignore WordPress.DB.SlowDBQuery -- Runs when somebody asks about their data.
+				'meta_value' => $email, // phpcs:ignore WordPress.DB.SlowDBQuery -- As above.
+			)
+		);
+	}
+
+	/**
+	 * Enquiries older than a number of days, wherever they are.
+	 *
+	 * @param int $days Days.
+	 * @return array<WP_Post>
+	 */
+	public static function older_than( int $days ): array {
+		return self::find( array( 'date_query' => array( array( 'before' => "{$days} days ago" ) ) ) );
+	}
+
+	/**
+	 * Every enquiry there is.
+	 *
+	 * @return array<WP_Post>
+	 */
+	public static function all(): array {
+		return self::find( array() );
+	}
+
+	/**
+	 * Enquiries in every status, the trash included.
+	 *
+	 * @param array<string, mixed> $conditions Arguments for WP_Query.
+	 * @return array<WP_Post>
+	 */
+	private static function find( array $conditions ): array {
+		return get_posts(
+			$conditions + array(
 				'post_type'   => self::POST_TYPE,
-				'post_status' => array( self::WAITING, self::ANSWERED, 'trash' ),
+				'post_status' => array_keys( get_post_stati() ),
 				'nopaging'    => true,
-				'meta_key'    => self::EMAIL, // phpcs:ignore WordPress.DB.SlowDBQuery -- Runs when somebody asks about their data.
-				'meta_value'  => $email, // phpcs:ignore WordPress.DB.SlowDBQuery -- As above.
 			)
 		);
 	}

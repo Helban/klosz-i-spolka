@@ -15,6 +15,8 @@ $klosz_lamps = klosz_room_lamps();
 $klosz_texts = array(
 	'allOff'   => 'Zgaś wszystkie',
 	'allOn'    => 'Zapal wszystkie',
+	'isOn'     => 'Teraz świeci.',
+	'isOff'    => 'Teraz nie świeci.',
 	'likeness' => array(
 		array(
 			'upTo' => 2400,
@@ -69,7 +71,7 @@ $klosz_alt   = 'Pokój o zmierzchu: skórzany fotel z lampą do czytania, okrąg
 		<button class="lit-room__lamp" type="button" data-lamp="<?php echo esc_attr( $klosz_slug ); ?>" aria-pressed="false" hidden><span><?php echo esc_html( $klosz_lamp['name'] ); ?></span></button>
 	<?php endforeach; ?>
 	</div>
-	<p class="lit-room__hint" data-hint aria-live="polite">Kliknij lampę i zobacz, co zmienia w pokoju.</p>
+	<p class="lit-room__hint" data-hint aria-live="polite">Zgaś wszystkie, a potem zapalaj po jednej.</p>
 	<div class="lit-room__dials">
 		<div class="lit-room__warmth">
 			<p><label for="lit-room-warmth">Barwa światła</label><output for="lit-room-warmth" data-warmth-output>2700 K, jak żarówka</output></p>

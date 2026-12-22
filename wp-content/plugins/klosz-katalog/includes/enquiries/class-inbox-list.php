@@ -19,15 +19,19 @@ final class Inbox_List {
 	private const STATE   = 'klosz_state';
 	private const SENT    = 'klosz_sent';
 
+	private const PREVIEW_LENGTH = 140;
+
 	/**
 	 * Hooks into the list and the menu.
 	 */
 	public function register(): void {
 		add_filter( 'manage_' . Inbox::POST_TYPE . '_posts_columns', $this->choose_columns( ... ) );
 		add_action( 'manage_' . Inbox::POST_TYPE . '_posts_custom_column', $this->print_column( ... ), 10, 2 );
+		add_filter( 'list_table_primary_column', $this->put_actions_under_message( ... ), 10, 2 );
 		add_filter( 'post_row_actions', $this->choose_row_actions( ... ), 10, 2 );
 		add_filter( 'bulk_actions-edit-' . Inbox::POST_TYPE, $this->choose_bulk_actions( ... ) );
 		add_filter( 'display_post_states', $this->drop_repeated_state( ... ), 10, 2 );
+		add_action( 'admin_print_styles-edit.php', $this->widen_message_column( ... ) );
 		add_action( 'manage_posts_extra_tablenav', $this->print_recipient( ... ) );
 		add_action( 'admin_menu', $this->show_waiting_in_menu( ... ), 99 );
 	}
@@ -61,7 +65,8 @@ final class Inbox_List {
 		if ( self::LAMP === $column ) {
 			echo esc_html( $enquiry->lamp_name() );
 		} elseif ( self::MESSAGE === $column ) {
-			echo esc_html( wp_trim_words( $enquiry->message, 20 ) );
+			// Not wp_trim_words(): it takes "<7 m, power >" for a tag and drops it.
+			echo esc_html( mb_strimwidth( $enquiry->message, 0, self::PREVIEW_LENGTH, '…' ) );
 		} elseif ( self::SENT === $column ) {
 			echo esc_html( get_the_date( 'j F Y, H:i', $enquiry_id ) );
 		} elseif ( self::STATE === $column ) {
@@ -71,6 +76,23 @@ final class Inbox_List {
 				echo '<br>' . esc_html__( 'The e-mail about it was not sent.', 'klosz-katalog' );
 			}
 		}
+	}
+
+	/**
+	 * Gives the message more room than the short columns beside it.
+	 */
+	private function widen_message_column(): void {
+		printf( '<style>.column-%s { width: 38%%; }</style>', esc_html( self::MESSAGE ) );
+	}
+
+	/**
+	 * The links of a row go under the message, where they fit in one line.
+	 *
+	 * @param string $column Column with the links.
+	 * @param string $screen Identifier of the list.
+	 */
+	private function put_actions_under_message( string $column, string $screen ): string {
+		return 'edit-' . Inbox::POST_TYPE === $screen ? self::MESSAGE : $column;
 	}
 
 	/**
@@ -146,8 +168,8 @@ final class Inbox_List {
 			return;
 		}
 
-		foreach ( $GLOBALS['menu'] as $position => $item ) {
-			if ( 'edit.php?post_type=' . Inbox::POST_TYPE === $item[2] ) {
+		foreach ( $GLOBALS['menu'] as $position => $menu_entry ) {
+			if ( 'edit.php?post_type=' . Inbox::POST_TYPE === $menu_entry[2] ) {
 				// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- WordPress offers no other way to add a number.
 				$GLOBALS['menu'][ $position ][0] .= sprintf( ' <span class="awaiting-mod">%d</span>', $waiting );
 			}

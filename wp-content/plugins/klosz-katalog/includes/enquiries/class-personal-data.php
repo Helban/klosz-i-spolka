@@ -128,16 +128,7 @@ final class Personal_Data {
 			return;
 		}
 
-		$old = get_posts(
-			array(
-				'post_type'   => Inbox::POST_TYPE,
-				'post_status' => array( Inbox::WAITING, Inbox::ANSWERED, 'trash' ),
-				'nopaging'    => true,
-				'date_query'  => array( array( 'before' => "{$days} days ago" ) ),
-			)
-		);
-
-		foreach ( $old as $post ) {
+		foreach ( Inbox::older_than( $days ) as $post ) {
 			wp_delete_post( $post->ID, true );
 		}
 	}

@@ -8,21 +8,21 @@
 namespace Klosz\Enquiries;
 
 use WP_Block;
-use WP_Post;
 
 /**
  * Lets a lamp's button lead to the form with the lamp already chosen.
  */
 final class Contact_Page {
 
-	private const PAGE  = 'klosz_contact_page';
+	public const PAGE   = 'klosz_contact_page';
 	private const BLOCK = 'klosz/enquiry-form';
 
 	/**
 	 * Hooks into saving pages and offers the address to blocks.
 	 */
 	public function register(): void {
-		add_action( 'save_post_page', $this->notice_the_form( ... ), 10, 2 );
+		add_action( 'save_post_page', $this->find_the_form( ... ), 10, 0 );
+		add_action( 'after_delete_post', $this->find_the_form( ... ), 10, 0 );
 		register_block_bindings_source(
 			'klosz/enquiry-address',
 			array(
@@ -41,15 +41,30 @@ final class Contact_Page {
 	}
 
 	/**
-	 * Remembers the page that holds the form.
-	 *
-	 * @param int     $page_id Saved page.
-	 * @param WP_Post $page    Its content.
+	 * Remembers the page that holds the form. With forms on two pages the first one stays, and the
+	 * other takes over when the first loses its form.
 	 */
-	private function notice_the_form( int $page_id, WP_Post $page ): void {
-		if ( 'publish' === $page->post_status && has_block( self::BLOCK, $page ) ) {
-			update_option( self::PAGE, $page_id );
-		} elseif ( (int) get_option( self::PAGE ) === $page_id ) {
+	private function find_the_form(): void {
+		$remembered = get_post( (int) get_option( self::PAGE ) );
+
+		if ( $remembered && 'publish' === $remembered->post_status && has_block( self::BLOCK, $remembered ) ) {
+			return;
+		}
+
+		$pages = get_posts(
+			array(
+				'post_type'      => 'page',
+				's'              => 'wp:' . self::BLOCK,
+				'search_columns' => array( 'post_content' ),
+				'posts_per_page' => 1,
+				'orderby'        => 'ID',
+				'order'          => 'ASC',
+			)
+		);
+
+		if ( $pages ) {
+			update_option( self::PAGE, $pages[0]->ID );
+		} else {
 			delete_option( self::PAGE );
 		}
 	}

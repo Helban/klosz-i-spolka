@@ -33,7 +33,12 @@ $klosz_sections = array(
 						<li>
 							<a href="<?php echo esc_url( get_permalink( $klosz_entry ) ); ?>">
 								<?php echo get_the_post_thumbnail( $klosz_entry, $klosz_size, array( 'alt' => '' ) ); ?>
-								<span><?php echo esc_html( get_the_title( $klosz_entry ) ); ?></span>
+								<span>
+									<?php echo esc_html( get_the_title( $klosz_entry ) ); ?>
+									<?php if ( Projects::POST_TYPE === $klosz_entry->post_type ) : ?>
+										<small><?php echo esc_html( Projects::place_and_year( $klosz_entry->ID ) ); ?></small>
+									<?php endif; ?>
+								</span>
 							</a>
 						</li>
 					<?php endforeach; ?>

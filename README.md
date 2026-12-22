@@ -62,7 +62,14 @@ Needs Docker, Node 22.22.2+ or 24.15+, and Composer.
   dashboard says which e-mails failed. The visitor gets no copy: a form that mails any address typed
   into it is a tool for spammers.
 - The form works without scripts and redirects after sending. A robot that fills the hidden field is
-  thanked and ignored. One connection can send ten enquiries an hour.
+  thanked and ignored. One connection can send ten enquiries an hour; it is recognised by
+  `REMOTE_ADDR`, so behind a proxy the server has to restore the visitor's address there.
+- The form has no nonce: visitors without an account all get the same one, so it proves nothing and
+  fails on cached pages.
+- An enquiry stays exactly as typed ("ceiling <3 m") and is escaped wherever it is printed. Do not
+  pass it through `sanitize_text_field()` or `wp_trim_words()`: they cut out what looks like a tag.
+- What the visitor sees after sending is written inside the form block, in the editor.
+- Deleting the plugin deletes the enquiries. Lamps and projects stay.
 - Where the e-mails go and after how many days enquiries are deleted: Settings > General. The seed sets
   7 days, because the demo is open to everybody and its privacy page promises that.
 - A lamp's button gets its address from the block binding `klosz/enquiry-address`: the page that

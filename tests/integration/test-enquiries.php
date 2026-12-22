@@ -5,6 +5,7 @@
  * @package Klosz
  */
 
+use Klosz\Enquiries\Contact_Page;
 use Klosz\Enquiries\Form;
 use Klosz\Enquiries\Inbox;
 use Klosz\Enquiries\Personal_Data;
@@ -20,7 +21,7 @@ class Test_Enquiries extends Catalogue_Test_Case {
 		'name'    => 'Anna Nowak',
 		'email'   => 'anna@example.com',
 		'phone'   => '600 000 000',
-		'message' => "The ceiling is < 3 m & dark.\nWhat fits?",
+		'message' => "The ceiling is <3 m & dark, power >10 W.\nWrite to <jan@example.com>, 50%ab off",
 	);
 
 	public function set_up(): void {
@@ -45,10 +46,9 @@ class Test_Enquiries extends Catalogue_Test_Case {
 	 * Sends the form.
 	 *
 	 * @param array<string, mixed> $changes Fields that differ from a correct enquiry.
-	 * @param ?string              $nonce   Nonce, or null for a fresh one.
 	 */
-	private function send( array $changes = array(), ?string $nonce = null ): bool {
-		return ( new Form() )->accept( $changes + self::ANSWERS, $nonce ?? wp_create_nonce( Form::NONCE ) );
+	private function send( array $changes = array() ): bool {
+		return ( new Form() )->accept( $changes + self::ANSWERS );
 	}
 
 	/**
@@ -73,7 +73,7 @@ class Test_Enquiries extends Catalogue_Test_Case {
 		$this->assertSame( 'workshop@example.com', $mail->to[0][0] );
 		$this->assertSame( 'Enquiry about Dome: Anna Nowak', $mail->subject );
 		$this->assertStringContainsString( 'Reply-To: Anna Nowak <anna@example.com>', $mail->header );
-		$this->assertStringContainsString( 'The ceiling is < 3 m & dark.', $mail->body );
+		$this->assertStringContainsString( 'The ceiling is <3 m & dark, power >10 W.', $mail->body );
 		$this->assertSame( 1, Inbox::count_waiting() );
 	}
 
@@ -94,6 +94,7 @@ class Test_Enquiries extends Catalogue_Test_Case {
 			),
 			'unfinished address' => array( array( 'email' => 'anna@' ), array( 'email' ) ),
 			'array for a text'   => array( array( 'message' => array( 'x' ) ), array( 'message' ) ),
+			'too long'           => array( array( 'message' => str_repeat( 'ż', 5001 ) ), array( 'message' ) ),
 		);
 	}
 
@@ -117,15 +118,19 @@ class Test_Enquiries extends Catalogue_Test_Case {
 		$this->send( array( 'email' => 'anna@' ) );
 		$form = do_blocks( '<!-- wp:klosz/enquiry-form /-->' );
 
-		$this->assertStringContainsString( 'The ceiling is &lt; 3 m &amp; dark.', $form );
+		$this->assertStringContainsString( 'The ceiling is &lt;3 m &amp; dark', $form );
 		$this->assertMatchesRegularExpression( '/value="anna@"[^>]*aria-invalid="true"[^>]*autofocus/s', $form );
 	}
 
-	public function test_page_open_since_yesterday_asks_to_send_again(): void {
-		$this->assertFalse( $this->send( array(), 'expired' ) );
+	public function test_line_breaks_count_as_one_sign_the_way_browsers_count_them(): void {
+		$this->assertTrue( $this->send( array( 'message' => str_repeat( "a\r\n", 2499 ) . 'ab' ) ) );
+	}
 
-		$this->assertSame( array( 'form' ), array_keys( Form::errors() ) );
-		$this->assertSame( array(), $this->kept() );
+	public function test_megabytes_are_refused_quickly(): void {
+		$start = microtime( true );
+		$this->assertFalse( $this->send( array( 'message' => str_repeat( '<', 3 * MB_IN_BYTES ) ) ) );
+
+		$this->assertLessThan( 0.5, microtime( true ) - $start );
 	}
 
 	public function test_robot_is_thanked_and_ignored(): void {
@@ -149,10 +154,19 @@ class Test_Enquiries extends Catalogue_Test_Case {
 		$this->assertCount( 10, $this->kept() );
 	}
 
-	public function test_name_cannot_smuggle_an_email_header(): void {
+	public function test_name_is_one_line_because_it_goes_into_a_header(): void {
 		$this->send( array( 'name' => "Anna\r\nBcc: everybody@example.com" ) );
 
-		$this->assertStringNotContainsString( "\nBcc:", tests_retrieve_phpmailer_instance()->get_sent()->header );
+		$this->assertSame( 'Anna Bcc: everybody@example.com', Inbox::read( $this->kept()[0] )->name );
+	}
+
+	public function test_enquiry_that_could_not_be_kept_can_be_sent_again(): void {
+		add_filter( 'wp_insert_post_empty_content', '__return_true' );
+		$this->assertFalse( $this->send() );
+		remove_filter( 'wp_insert_post_empty_content', '__return_true' );
+
+		$this->assertTrue( $this->send() );
+		$this->assertCount( 1, $this->kept() );
 	}
 
 	public function test_comma_in_a_name_does_not_split_the_reply_address(): void {
@@ -168,16 +182,34 @@ class Test_Enquiries extends Catalogue_Test_Case {
 		$this->assertTrue( Inbox::was_not_notified( $this->kept()[0]->ID ) );
 	}
 
-	public function test_only_a_published_lamp_can_be_asked_about(): void {
-		$draft = $this->create_lamp( 'Prototype' );
-		wp_update_post(
-			array(
-				'ID'          => $draft,
-				'post_status' => 'draft',
-			)
+	/**
+	 * Lamps a visitor cannot open.
+	 *
+	 * @return array<string, array{0: array<string, string>}>
+	 */
+	public static function hidden_lamps(): array {
+		return array(
+			'draft'         => array( array( 'post_status' => 'draft' ) ),
+			'with password' => array( array( 'post_password' => 'secret' ) ),
 		);
-		$this->send( array( 'lamp' => (string) $draft ) );
+	}
 
+	/**
+	 * Checks one hidden lamp.
+	 *
+	 * @dataProvider hidden_lamps
+	 *
+	 * @param array<string, string> $changes What hides the lamp.
+	 */
+	public function test_hidden_lamp_is_neither_offered_nor_accepted( array $changes ): void {
+		$lamp_id = $this->create_lamp( 'Prototype', array( Lamps::PRICE => 4321 ) );
+		wp_update_post( array( 'ID' => $lamp_id ) + $changes );
+		$this->go_to( home_url( '/?lampa=prototype' ) );
+		$form = do_blocks( '<!-- wp:klosz/enquiry-form /-->' );
+		$this->send( array( 'lamp' => (string) $lamp_id ) );
+
+		$this->assertStringNotContainsString( 'Prototype', $form );
+		$this->assertStringNotContainsString( '4', wp_strip_all_tags( $form ) );
 		$this->assertSame( 0, Inbox::read( $this->kept()[0] )->lamp_id );
 	}
 
@@ -199,6 +231,47 @@ class Test_Enquiries extends Catalogue_Test_Case {
 
 		$this->go_to( get_permalink( $page_id ) . '?lampa=dome' );
 		$this->assertStringContainsString( '<strong>Dome</strong>', do_blocks( '<!-- wp:klosz/enquiry-form /-->' ) );
+	}
+
+	public function test_second_form_waits_until_the_first_page_loses_its_own(): void {
+		$with_form = array(
+			'post_type'    => 'page',
+			'post_content' => '<!-- wp:klosz/enquiry-form /-->',
+		);
+		$first     = self::factory()->post->create( $with_form );
+		$second    = self::factory()->post->create( $with_form );
+		$this->assertSame( $first, (int) get_option( Contact_Page::PAGE ) );
+
+		wp_trash_post( $first );
+		$this->assertSame( $second, (int) get_option( Contact_Page::PAGE ) );
+
+		wp_delete_post( $second, true );
+		$this->assertFalse( get_option( Contact_Page::PAGE ) );
+	}
+
+	public function test_enquiry_taken_out_of_the_trash_is_waiting_again_and_still_disappears(): void {
+		$this->send();
+		$enquiry_id = $this->kept()[0]->ID;
+		wp_trash_post( $enquiry_id );
+		$this->assertCount( 1, $this->kept(), 'Data in the trash is still data.' );
+
+		wp_untrash_post( $enquiry_id );
+		$this->assertSame( Inbox::WAITING, get_post_status( $enquiry_id ) );
+	}
+
+	public function test_owner_finds_an_enquiry_by_the_address_and_the_phone(): void {
+		$this->send();
+
+		foreach ( array( 'anna@example.com', '600 000' ) as $phrase ) {
+			$found = get_posts(
+				array(
+					'post_type'   => Inbox::POST_TYPE,
+					'post_status' => Inbox::WAITING,
+					's'           => $phrase,
+				)
+			);
+			$this->assertCount( 1, $found, $phrase );
+		}
 	}
 
 	public function test_visitor_cannot_reach_an_enquiry(): void {

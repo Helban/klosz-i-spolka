@@ -10,11 +10,11 @@
 ?>
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained","contentSize":"80rem"}} -->
 <div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:heading -->
-<h2 class="wp-block-heading">Jedna lampa, trzy barwy</h2>
+<h2 class="wp-block-heading">Jedna lampa, trzy barwy światła</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"lead","fontSize":"large"} -->
-<p class="lead has-large-font-size">To cały czas ten sam Grzyb 35 na tym samym blacie. Zmienia się tylko światło. Barwę wybierasz przy zamówieniu.</p>
+<p class="lead has-large-font-size">Na wszystkich trzech zdjęciach stoi Grzyb 35 i tylko światło jest inne. Barwę wybierasz przy zamówieniu.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"className":"colours","layout":{"type":"default"}} -->
@@ -29,7 +29,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Do sypialni i na długie wieczory, kiedy nikt już nie szuka okularów.</p>
+<p>Do sypialni i na wieczór. Światło jest pomarańczowe, prawie jak przy kominku.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
