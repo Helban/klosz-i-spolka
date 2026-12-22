@@ -42,6 +42,7 @@ final class Plugin {
 		( new Page_Meta() )->register();
 		( new Photos() )->register();
 		( new Account_Names() )->register();
+		( new Protected_Entries() )->register();
 		( new Lamp_Columns() )->register();
 		( new Enquiries\Form() )->register();
 		( new Enquiries\Settings() )->register();
@@ -60,6 +61,10 @@ final class Plugin {
 		register_deactivation_hook(
 			$this->plugin_file,
 			static function (): void {
+				// Still registered in this request, they would write their addresses back.
+				unregister_post_type( Lamps::POST_TYPE );
+				unregister_post_type( Projects::POST_TYPE );
+				unregister_taxonomy( Lamps::KIND );
 				flush_rewrite_rules();
 				wp_clear_scheduled_hook( Enquiries\Personal_Data::DAILY_JOB );
 			}

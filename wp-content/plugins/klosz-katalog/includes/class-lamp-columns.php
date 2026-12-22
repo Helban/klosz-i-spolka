@@ -88,13 +88,7 @@ final class Lamp_Columns {
 	 */
 	private function sort_like_the_catalogue( WP_Query $query ): void {
 		if ( is_admin() && $query->is_main_query() && Lamps::POST_TYPE === $query->get( 'post_type' ) && ! $query->get( 'orderby' ) ) {
-			$query->set(
-				'orderby',
-				array(
-					'menu_order' => 'ASC',
-					'title'      => 'ASC',
-				)
-			);
+			$query->set( 'orderby', Lamps::ORDER );
 		}
 	}
 

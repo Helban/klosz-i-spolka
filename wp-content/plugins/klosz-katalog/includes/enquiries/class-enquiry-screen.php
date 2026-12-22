@@ -56,7 +56,7 @@ final class Enquiry_Screen {
 		$dial    = preg_replace( '/[^\d+]/', '', $enquiry->phone );
 		$answers = array(
 			__( 'Name', 'klosz-katalog' )    => esc_html( $enquiry->name ),
-			__( 'E-mail', 'klosz-katalog' )  => $this->link( 'mailto:' . $enquiry->email, $enquiry->email ),
+			__( 'E-mail', 'klosz-katalog' )  => $this->link( $enquiry->mail_address(), $enquiry->email ),
 			__( 'Phone', 'klosz-katalog' )   => $this->link( 'tel:' . $dial, $enquiry->phone ),
 			__( 'Lamp', 'klosz-katalog' )    => $this->link( (string) get_permalink( $enquiry->lamp_id ), $enquiry->lamp_name() ),
 			__( 'Sent on', 'klosz-katalog' ) => esc_html( get_the_date( 'j F Y, H:i', $post ) ),

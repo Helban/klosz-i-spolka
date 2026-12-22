@@ -26,8 +26,6 @@ final class Form {
 	 */
 	public const TRAP = 'remarks';
 
-	private const MOST_PER_HOUR = 10;
-
 	/**
 	 * The enquiry that has to be corrected, shown again with what the visitor typed.
 	 *
@@ -133,7 +131,7 @@ final class Form {
 
 		if ( Limiter::TOO_MANY === $verdict ) {
 			return __(
-				'Many enquiries have come from your connection in the last hour. Please send this one by e-mail.',
+				'Many enquiries have come in the last hour. Please send this one by e-mail.',
 				'klosz-katalog'
 			);
 		}

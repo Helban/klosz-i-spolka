@@ -12,7 +12,7 @@ const addressOf = ( form ) => {
 
 // "Pendant lamps, 5 lamps" instead of "page loaded". Said aloud even when the number stays the
 // same, which a live region in the page would pass over.
-function* announceList() {
+const announceList = function* () {
 	const { speak } = yield import( '@wordpress/a11y' );
 	speak(
 		[ 'h1', '.wp-block-query p:not(:empty)' ]
@@ -20,13 +20,13 @@ function* announceList() {
 			.filter( Boolean )
 			.join( ', ' )
 	);
-}
+};
 
-function* open( address ) {
+const open = function* ( address ) {
 	const { actions } = yield import( '@wordpress/interactivity-router' );
 	yield actions.navigate( address, { screenReaderAnnouncement: false } );
 	yield* announceList();
-}
+};
 
 // Whether the visitor changed anything since the server printed the form.
 const wasTouched = ( form ) =>

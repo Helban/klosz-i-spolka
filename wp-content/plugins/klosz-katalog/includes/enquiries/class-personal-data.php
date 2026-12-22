@@ -85,7 +85,8 @@ final class Personal_Data {
 		foreach ( array_filter( $answers ) as $label => $answer ) {
 			$rows[] = array(
 				'name'  => $label,
-				'value' => $answer,
+				// WordPress runs the value through a tag filter, which would eat "<jan@example.com>".
+				'value' => esc_html( $answer ),
 			);
 		}
 
@@ -105,31 +106,27 @@ final class Personal_Data {
 	 */
 	private function erase( string $email ): array {
 		$enquiries = Inbox::sent_from( $email );
-
-		foreach ( $enquiries as $post ) {
-			wp_delete_post( $post->ID, true );
-		}
+		$deleted   = array_filter( $enquiries, static fn ( WP_Post $post ): bool => (bool) wp_delete_post( $post->ID, true ) );
+		$is_clean  = count( $deleted ) === count( $enquiries );
 
 		return array(
-			'items_removed'  => count( $enquiries ),
-			'items_retained' => false,
-			'messages'       => array(),
+			'items_removed'  => count( $deleted ),
+			'items_retained' => ! $is_clean,
+			'messages'       => $is_clean ? array() : array(
+				__( 'Some enquiries could not be deleted. Delete them in the list of enquiries.', 'klosz-katalog' ),
+			),
 			'done'           => true,
 		);
 	}
 
 	/**
-	 * Deletes enquiries older than the owner wants to keep.
+	 * Deletes enquiries older than the owner wants to keep, and what the limiter no longer needs.
 	 */
 	private function delete_old(): void {
-		$days = Settings::days();
+		delete_expired_transients();
 
-		if ( 0 === $days ) {
-			return;
-		}
-
-		foreach ( Inbox::older_than( $days ) as $post ) {
-			wp_delete_post( $post->ID, true );
+		if ( Settings::days() > 0 ) {
+			Inbox::delete_older_than( Settings::days() );
 		}
 	}
 }

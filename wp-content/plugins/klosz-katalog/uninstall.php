@@ -13,9 +13,7 @@ require_once __DIR__ . '/includes/autoload.php';
 // WordPress finds posts only in the states it knows.
 ( new Klosz\Enquiries\Inbox() )->register();
 
-foreach ( Klosz\Enquiries\Inbox::all() as $klosz_enquiry ) {
-	wp_delete_post( $klosz_enquiry->ID, true );
-}
+Klosz\Enquiries\Inbox::delete_all();
 
 delete_option( Klosz\Enquiries\Settings::RECIPIENT );
 delete_option( Klosz\Enquiries\Settings::DAYS );

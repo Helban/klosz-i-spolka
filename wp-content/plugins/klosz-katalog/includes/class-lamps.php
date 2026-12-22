@@ -25,6 +25,14 @@ final class Lamps {
 	public const LEAD     = 'klosz_lead_time';
 
 	/**
+	 * The owner's own order first, then the alphabet.
+	 */
+	public const ORDER = array(
+		'menu_order' => 'ASC',
+		'title'      => 'ASC',
+	);
+
+	/**
 	 * Upright photo for lists, cut from whatever shape the owner uploads.
 	 */
 	public const PHOTO_SIZE = 'klosz-lamp';
@@ -60,8 +68,7 @@ final class Lamps {
 			array(
 				'post_type' => self::POST_TYPE,
 				'nopaging'  => true,
-				'orderby'   => 'menu_order title',
-				'order'     => 'ASC',
+				'orderby'   => self::ORDER,
 			)
 		);
 	}

@@ -6,6 +6,7 @@
  */
 
 use Klosz\Lamps;
+use Klosz\Projects;
 
 /**
  * Tags in the page head.
@@ -77,6 +78,43 @@ class Test_Page_Meta extends Catalogue_Test_Case {
 		$this->assertFalse( apply_filters( 'wp_sitemaps_add_provider', new WP_Sitemaps_Users(), 'users' ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
 	}
 
+	public function test_previews_and_feeds_are_signed_by_the_company(): void {
+		$author_id = self::factory()->user->create( array( 'display_name' => 'owner-login' ) );
+		$lamp_id   = $this->create_lamp( 'Dome' );
+		wp_update_post(
+			array(
+				'ID'          => $lamp_id,
+				'post_author' => $author_id,
+			)
+		);
+		$preview = get_oembed_response_data( $lamp_id, 600 );
+
+		$this->assertSame( get_bloginfo( 'name' ), $preview['author_name'] );
+		$this->assertSame( home_url( '/' ), $preview['author_url'] );
+
+		$this->go_to( home_url( '/?feed=rss2&post_type=' . Lamps::POST_TYPE ) );
+		$GLOBALS['wp_query']->the_post();
+		$this->assertSame( get_bloginfo( 'name' ), get_the_author() );
+
+		$this->go_to( home_url( '/?feed=rss2&author=' . $author_id ) );
+		do_action( 'template_redirect' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
+		$this->assertFalse( is_feed() );
+		$this->assertFalse( have_posts() );
+	}
+
+	public function test_page_is_described_by_its_excerpt_when_the_owner_wrote_one(): void {
+		$page_id = self::factory()->post->create(
+			array(
+				'post_type'    => 'page',
+				'post_excerpt' => 'Write to the workshop.',
+				'post_content' => '<p>Thank you.</p>',
+			)
+		);
+
+		$this->assertTrue( post_type_supports( 'page', 'excerpt' ) );
+		$this->assertStringContainsString( '<meta name="description" content="Write to the workshop.">', $this->head_at( get_permalink( $page_id ) ) );
+	}
+
 	public function test_password_protected_lamp_tells_nothing(): void {
 		$lamp_id = $this->create_lamp( 'Prototype', array( Lamps::PRICE => 4321 ) );
 		wp_update_post(
@@ -94,6 +132,41 @@ class Test_Page_Meta extends Catalogue_Test_Case {
 		$this->assertStringNotContainsString( 'Wholesale', $head );
 		$this->assertStringNotContainsString( '4321', $head );
 		$this->assertSame( '', trim( $body ) );
+	}
+
+	public function test_fields_of_a_protected_lamp_are_not_in_the_public_api(): void {
+		$lamp_id = $this->create_lamp( 'Prototype', array( Lamps::PRICE => 4321 ) );
+		$request = new WP_REST_Request( 'GET', '/wp/v2/' . Lamps::POST_TYPE . '/' . $lamp_id );
+		$this->assertSame( 4321, rest_do_request( $request )->get_data()['meta'][ Lamps::PRICE ] );
+
+		wp_update_post(
+			array(
+				'ID'            => $lamp_id,
+				'post_password' => 'secret',
+			)
+		);
+		$this->assertArrayNotHasKey( 'meta', rest_do_request( $request )->get_data() );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'editor' ) ) );
+		$this->assertSame( 4321, rest_do_request( $request )->get_data()['meta'][ Lamps::PRICE ] );
+	}
+
+	public function test_protected_project_hides_its_place_lamps_and_photos(): void {
+		$photo_id   = self::factory()->attachment->create_object( 'a.jpg', 0, array( 'post_mime_type' => 'image/jpeg' ) );
+		$project_id = self::factory()->post->create(
+			array(
+				'post_type'     => Projects::POST_TYPE,
+				'post_password' => 'secret',
+				'post_content'  => '<!-- wp:image {"id":' . $photo_id . '} --><figure></figure><!-- /wp:image -->',
+				'meta_input'    => array( Projects::PLACE => 'Hidden Town' ),
+			)
+		);
+		add_post_meta( $project_id, Projects::LAMP, $this->create_lamp( 'Dome' ) );
+		$this->go_to( get_permalink( $project_id ) );
+		$GLOBALS['wp_query']->the_post();
+
+		$this->assertSame( '', trim( do_blocks( '<!-- wp:klosz/project-place /--><!-- wp:klosz/project-lamps /-->' ) ) );
+		$this->assertSame( 0, get_post_thumbnail_id( $project_id ) );
 	}
 
 	public function test_visitor_cannot_list_accounts_but_the_editor_can(): void {

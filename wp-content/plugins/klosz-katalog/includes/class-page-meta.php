@@ -19,6 +19,8 @@ final class Page_Meta {
 	 */
 	public function register(): void {
 		add_action( 'wp_head', $this->print_tags( ... ), 5 );
+		// Where the owner writes the description of a page that does not open with a good one.
+		add_action( 'init', static fn () => add_post_type_support( 'page', 'excerpt' ) );
 	}
 
 	/**

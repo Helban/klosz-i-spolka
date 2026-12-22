@@ -34,7 +34,7 @@ final class Enquiry_Actions {
 
 		return sprintf(
 			'<a href="%s">%s</a>',
-			esc_url( 'mailto:' . $enquiry->email . '?subject=' . rawurlencode( 'Re: ' . $subject ) ),
+			esc_url( $enquiry->mail_address() . '?subject=' . rawurlencode( 'Re: ' . $subject ) ),
 			esc_html__( 'Reply by e-mail', 'klosz-katalog' )
 		);
 	}

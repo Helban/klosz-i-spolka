@@ -17,14 +17,6 @@ final class Catalogue {
 	private const LAMPS_PER_PAGE = 12;
 
 	/**
-	 * The owner's own order first, then the alphabet.
-	 */
-	private const ORDER = array(
-		'menu_order' => 'ASC',
-		'title'      => 'ASC',
-	);
-
-	/**
 	 * Hooks the catalogue into the main query.
 	 */
 	public function register(): void {
@@ -66,7 +58,7 @@ final class Catalogue {
 		$filters = self::current_filters();
 
 		$query->set( 'posts_per_page', self::LAMPS_PER_PAGE );
-		$query->set( 'orderby', self::ORDER );
+		$query->set( 'orderby', Lamps::ORDER );
 
 		// The page of a kind is already limited to it.
 		if ( $is_archive ) {
@@ -101,7 +93,7 @@ final class Catalogue {
 	 */
 	private function order_lamps_like_the_catalogue( array $query ): array {
 		if ( Lamps::POST_TYPE === ( $query['post_type'] ?? '' ) ) {
-			$query['orderby'] = self::ORDER;
+			$query['orderby'] = Lamps::ORDER;
 			unset( $query['order'] );
 		}
 

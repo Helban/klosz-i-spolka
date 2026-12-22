@@ -70,10 +70,18 @@ final class Enquiry {
 		}
 
 		if ( ! is_email( $this->email ) ) {
-			$errors['email'] = __( 'We need an e-mail address to reply to, for example anna@poczta.pl.', 'klosz-katalog' );
+			$errors['email'] = __( 'We need an e-mail address to reply to, for example anna@example.com.', 'klosz-katalog' );
 		}
 
 		return $errors;
+	}
+
+	/**
+	 * Address that opens a new e-mail to the visitor. Encoded, because "x?cc=somebody@example.com"
+	 * passes for a correct address and would add recipients.
+	 */
+	public function mail_address(): string {
+		return 'mailto:' . str_replace( '%40', '@', rawurlencode( $this->email ) );
 	}
 
 	/**

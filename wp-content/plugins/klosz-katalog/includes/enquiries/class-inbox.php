@@ -213,29 +213,38 @@ final class Inbox {
 	}
 
 	/**
-	 * Enquiries older than a number of days, wherever they are.
+	 * Deletes enquiries older than a number of days, wherever they are.
 	 *
 	 * @param int $days Days.
-	 * @return array<WP_Post>
 	 */
-	public static function older_than( int $days ): array {
-		return self::find( array( 'date_query' => array( array( 'before' => "{$days} days ago" ) ) ) );
+	public static function delete_older_than( int $days ): void {
+		self::delete( array( 'date_query' => array( array( 'before' => "{$days} days ago" ) ) ) );
 	}
 
 	/**
-	 * Every enquiry there is.
-	 *
-	 * @return array<WP_Post>
+	 * Deletes every enquiry there is.
 	 */
-	public static function all(): array {
-		return self::find( array() );
+	public static function delete_all(): void {
+		self::delete( array() );
+	}
+
+	/**
+	 * Deletes enquiries for good. Reads only their numbers: after a wave of spam the texts would not
+	 * fit in memory.
+	 *
+	 * @param array<string, mixed> $conditions Arguments for WP_Query.
+	 */
+	private static function delete( array $conditions ): void {
+		foreach ( self::find( $conditions + array( 'fields' => 'ids' ) ) as $enquiry_id ) {
+			wp_delete_post( $enquiry_id, true );
+		}
 	}
 
 	/**
 	 * Enquiries in every status, the trash included.
 	 *
 	 * @param array<string, mixed> $conditions Arguments for WP_Query.
-	 * @return array<WP_Post>
+	 * @return array<WP_Post|int>
 	 */
 	private static function find( array $conditions ): array {
 		return get_posts(

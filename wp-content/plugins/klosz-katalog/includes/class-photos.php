@@ -42,6 +42,10 @@ final class Photos {
 			return $photo_id;
 		}
 
+		if ( post_password_required( $post ) ) {
+			return $photo_id;
+		}
+
 		if ( ! preg_match( '/<!-- wp:image (\{.*?\}) -->/', $post->post_content, $image ) ) {
 			return $photo_id;
 		}

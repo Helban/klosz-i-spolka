@@ -7,7 +7,9 @@
 
 use Klosz\Enquiries\Contact_Page;
 use Klosz\Enquiries\Form;
+use Klosz\Enquiries\Enquiry;
 use Klosz\Enquiries\Inbox;
+use Klosz\Enquiries\Limiter;
 use Klosz\Enquiries\Personal_Data;
 use Klosz\Enquiries\Settings;
 use Klosz\Lamps;
@@ -154,6 +156,68 @@ class Test_Enquiries extends Catalogue_Test_Case {
 		$this->assertCount( 10, $this->kept() );
 	}
 
+	/**
+	 * An enquiry unlike any other.
+	 *
+	 * @param int $number Makes it different.
+	 */
+	private static function question( int $number ): Enquiry {
+		return new Enquiry( 'Anna', 'anna@example.com', '', "Question {$number}", 0 );
+	}
+
+	/**
+	 * Two addresses, and whether they are one connection.
+	 *
+	 * @return array<string, array{0: string, 1: string, 2: bool}>
+	 */
+	public static function connections(): array {
+		return array(
+			'IPv6 of one subscriber'  => array( '2001:db8:1:2::1', '2001:db8:1:2:ffff::9', true ),
+			'IPv6 of two subscribers' => array( '2001:db8:1:2::1', '2001:db8:1:3::1', false ),
+			'IPv4 written as IPv6'    => array( '::ffff:192.0.2.1', '192.0.2.1', true ),
+			'two such addresses'      => array( '::ffff:192.0.2.1', '::ffff:192.0.2.2', false ),
+		);
+	}
+
+	/**
+	 * Checks one pair of addresses.
+	 *
+	 * @dataProvider connections
+	 *
+	 * @param string $one     Address that has used up its limit.
+	 * @param string $other   Address that asks next.
+	 * @param bool   $is_same Whether they count together.
+	 */
+	public function test_limit_counts_subscribers_and_not_addresses( string $one, string $other, bool $is_same ): void {
+		foreach ( range( 1, 10 ) as $number ) {
+			( new Limiter( $one ) )->admit( self::question( $number ) );
+		}
+
+		$this->assertSame( $is_same ? Limiter::TOO_MANY : Limiter::NEW_ONE, ( new Limiter( $other ) )->admit( self::question( 11 ) ) );
+	}
+
+	public function test_many_connections_together_cannot_flood_the_inbox(): void {
+		foreach ( range( 1, 100 ) as $number ) {
+			$this->assertSame( Limiter::NEW_ONE, ( new Limiter( "192.0.2.{$number}" ) )->admit( self::question( $number ) ) );
+		}
+
+		$this->assertSame( Limiter::TOO_MANY, ( new Limiter( '192.0.2.200' ) )->admit( self::question( 101 ) ) );
+	}
+
+	public function test_enquiry_with_a_corrected_phone_is_a_new_one(): void {
+		$this->send();
+		$this->send( array( 'phone' => '601 000 000' ) );
+
+		$this->assertCount( 2, $this->kept() );
+	}
+
+	public function test_address_cannot_add_recipients_to_the_owners_reply(): void {
+		$tricky = new Enquiry( 'Anna', 'x?cc=spy@example.com', '', '', 0 );
+
+		$this->assertNotFalse( is_email( $tricky->email ) );
+		$this->assertSame( 'mailto:x%3Fcc%3Dspy@example.com', $tricky->mail_address() );
+	}
+
 	public function test_name_is_one_line_because_it_goes_into_a_header(): void {
 		$this->send( array( 'name' => "Anna\r\nBcc: everybody@example.com" ) );
 
@@ -294,6 +358,10 @@ class Test_Enquiries extends Catalogue_Test_Case {
 		$exported  = $exporters['klosz-enquiries']['callback']( self::ANSWERS['email'], 1 );
 
 		$this->assertContains( '600 000 000', wp_list_pluck( $exported['data'][0]['data'], 'value' ) );
+		$this->assertStringContainsString(
+			'Write to &lt;jan@example.com&gt;',
+			wp_kses( implode( wp_list_pluck( $exported['data'][0]['data'], 'value' ) ), 'personal_data_export' )
+		);
 		$this->assertSame( 1, $erasers['klosz-enquiries']['callback']( self::ANSWERS['email'], 1 )['items_removed'] );
 		$this->assertSame( array(), $this->kept() );
 	}

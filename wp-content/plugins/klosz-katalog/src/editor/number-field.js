@@ -7,7 +7,7 @@ import { readNumber } from './read-number';
  * A number from 0 up; an empty box is stored as 0, "not given".
  *
  * The box keeps the text as typed until the owner leaves it. Writing the rounded number back after
- * every key turned "780,50" into 7810.
+ * every key would turn "780,50" into 7810.
  *
  * @param {Object}                   props
  * @param {string}                   props.label    Label with the unit.
