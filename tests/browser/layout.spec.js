@@ -12,6 +12,7 @@ const PAGES = [
 	'/lampy/zuraw-160/',
 	'/realizacje/',
 	'/realizacje/stol-dla-dziesieciu/',
+	'/realizacje/klatka-schodowa/',
 	'/realizacje/kacik-do-czytania/',
 	'/pracownia/',
 	'/kontakt/',

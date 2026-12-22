@@ -26,7 +26,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Imię, adres e-mail, telefon i treść zapytania zapisują się w panelu tej strony. Służą tylko do pokazania, jak działa formularz: nikomu ich nie przekazuję i nikt na nie nie odpisuje. Po 7 dniach kasują się same, a z kopii zapasowych serwera znikają najpóźniej dwa tygodnie później.</p>
+<p>Imię, adres e-mail, telefon i treść zapytania zapisują się w panelu tej strony. Służą tylko do pokazania, jak działa formularz: nikomu ich nie przekazuję i nikt na nie nie odpisuje. Po 7 dniach kasują się same. W codziennych kopiach zapasowych serwera zostają jeszcze około dwóch tygodni.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -42,5 +42,5 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Serwer zapisuje w dzienniku adres IP, godzinę i adres otwartej strony. Te wpisy służą tylko do szukania awarii i ataków.</p>
+<p>Serwer zapisuje w dzienniku adres IP, godzinę i adres otwartej strony. Te wpisy służą tylko do szukania awarii i ataków, a serwer trzyma je najwyżej 90 dni.</p>
 <!-- /wp:paragraph -->

@@ -131,7 +131,7 @@ Then on the server:
 4. For a demo upload `wp-content/mu-plugins` too, and fill the site: copy `content` outside the public
    directory and run `wp eval-file <path>/seed.php --user=<administrator>`. It overwrites its own pages,
    lamps and projects every time.
-5. Enquiries are deleted by WordPress's daily job, which waits for a visitor. Run it from the server's cron:
+5. Old enquiries are deleted by an hourly WordPress job, which waits for a visitor. Run it from the server's cron:
    `wp cron event run --due-now`.
 6. The server has to send `.avif` as `image/avif` (Apache: `AddType image/avif .avif`).
 

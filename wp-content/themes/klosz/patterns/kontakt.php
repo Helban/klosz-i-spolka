@@ -10,7 +10,7 @@
 ?>
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"0","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"80rem"}} -->
 <div class="wp-block-group alignfull" style="padding-top:0;padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"className":"contact","layout":{"type":"default"}} -->
-<div class="wp-block-group contact"><!-- wp:klosz/enquiry-form {"intro": "Opisz miejsce, które chcesz oświetlić. Odpisujemy w ciągu jednego dnia roboczego.", "note": "Strona jest pokazowa: zapytanie trafi do panelu WordPressa i po 7 dniach zniknie."} -->
+<div class="wp-block-group contact"><!-- wp:klosz/enquiry-form {"intro": "Opisz miejsce, które chcesz oświetlić, i napisz, jak wysoko jest sufit.", "note": "Strona jest pokazowa: zapytanie trafi do panelu WordPressa i po 7 dniach zniknie."} -->
 <!-- wp:paragraph -->
 <p>Strona jest pokazowa, więc nikt nie odpisze. Zapytanie jest teraz w panelu WordPressa i po 7 dniach samo zniknie. Właściciel firmy widzi je tak:</p>
 <!-- /wp:paragraph -->

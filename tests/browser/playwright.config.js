@@ -24,13 +24,13 @@ module.exports = defineConfig( {
 	projects: [
 		{
 			name: 'behaviour',
-			testIgnore: [ 'layout.spec.js', 'new-lamp.spec.js' ],
+			testIgnore: [ 'layout.spec.js', 'new-entries.spec.js' ],
 			use: CHROMIUM,
 		},
 		{
-			// Alone at the end: the other tests count the lamps in the catalogue.
-			name: 'new lamp',
-			testMatch: 'new-lamp.spec.js',
+			// Alone at the end: the other tests count lamps and projects.
+			name: 'new entries',
+			testMatch: 'new-entries.spec.js',
 			dependencies: [ 'behaviour' ],
 			use: CHROMIUM,
 		},

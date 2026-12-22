@@ -372,17 +372,18 @@ class Test_Enquiries extends Catalogue_Test_Case {
 		wp_update_post(
 			array(
 				'ID'            => $this->kept()[1]->ID,
-				'post_date'     => gmdate( 'Y-m-d H:i:s', time() - 8 * DAY_IN_SECONDS ),
-				'post_date_gmt' => gmdate( 'Y-m-d H:i:s', time() - 8 * DAY_IN_SECONDS ),
+				'post_date'     => gmdate( 'Y-m-d H:i:s', time() - 7 * DAY_IN_SECONDS - HOUR_IN_SECONDS ),
+				'post_date_gmt' => gmdate( 'Y-m-d H:i:s', time() - 7 * DAY_IN_SECONDS - HOUR_IN_SECONDS ),
 				'edit_date'     => true,
 			)
 		);
 
-		do_action( Personal_Data::DAILY_JOB ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- The plugin's own hook.
+		$this->assertSame( 'hourly', wp_get_schedule( Personal_Data::CLEANING ), 'Once a day would keep an enquiry for almost eight days.' );
+		do_action( Personal_Data::CLEANING ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- The plugin's own hook.
 		$this->assertCount( 2, $this->kept() );
 
 		update_option( Settings::DAYS, 7 );
-		do_action( Personal_Data::DAILY_JOB ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- As above.
+		do_action( Personal_Data::CLEANING ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- As above.
 		$this->assertCount( 1, $this->kept() );
 	}
 }

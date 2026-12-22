@@ -19,4 +19,4 @@ delete_option( Klosz\Enquiries\Settings::RECIPIENT );
 delete_option( Klosz\Enquiries\Settings::DAYS );
 delete_option( Klosz\Enquiries\Contact_Page::PAGE );
 delete_option( 'klosz_share_photo' );
-wp_clear_scheduled_hook( Klosz\Enquiries\Personal_Data::DAILY_JOB );
+wp_clear_scheduled_hook( Klosz\Enquiries\Personal_Data::CLEANING );

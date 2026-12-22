@@ -14,20 +14,20 @@ use WP_Post;
  */
 final class Personal_Data {
 
-	public const DAILY_JOB = 'klosz_delete_old_enquiries';
+	public const CLEANING = 'klosz_delete_old_enquiries';
 
 	private const NAME = 'klosz-enquiries';
 
 	/**
-	 * Hooks into the privacy tools and the daily job.
+	 * Hooks into the privacy tools and the hourly cleaning.
 	 */
 	public function register(): void {
 		add_filter( 'wp_privacy_personal_data_exporters', $this->offer_export( ... ) );
 		add_filter( 'wp_privacy_personal_data_erasers', $this->offer_erasure( ... ) );
-		add_action( self::DAILY_JOB, $this->delete_old( ... ) );
+		add_action( self::CLEANING, $this->delete_old( ... ) );
 
-		if ( ! wp_next_scheduled( self::DAILY_JOB ) ) {
-			wp_schedule_event( time(), 'daily', self::DAILY_JOB );
+		if ( ! wp_next_scheduled( self::CLEANING ) ) {
+			wp_schedule_event( time(), 'hourly', self::CLEANING );
 		}
 	}
 

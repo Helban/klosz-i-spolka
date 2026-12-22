@@ -66,7 +66,7 @@ final class Plugin {
 				unregister_post_type( Projects::POST_TYPE );
 				unregister_taxonomy( Lamps::KIND );
 				flush_rewrite_rules();
-				wp_clear_scheduled_hook( Enquiries\Personal_Data::DAILY_JOB );
+				wp_clear_scheduled_hook( Enquiries\Personal_Data::CLEANING );
 			}
 		);
 	}

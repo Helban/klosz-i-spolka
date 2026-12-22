@@ -18,8 +18,9 @@ const seedSite = () => {
 		// Enquiries of earlier runs, and the limit they count towards.
 		'wp post delete $(wp post list --post_type=klosz_enquiry --post_status=any,klosz_waiting,klosz_answered --format=ids) --force || true',
 		'wp transient delete --all',
-		// A lamp left by a test that failed halfway.
+		// What a test that failed halfway left behind.
 		'wp post delete $(wp post list --post_type=klosz_lamp --post_status=any,trash --s="Dzwon 25" --format=ids) --force || true',
+		'wp post delete $(wp post list --post_type=klosz_project --post_status=any,trash --s="Dwie kule" --format=ids) --force || true',
 	];
 	execFileSync(
 		'npx',

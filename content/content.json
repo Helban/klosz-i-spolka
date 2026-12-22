@@ -231,7 +231,7 @@
 		},
 		{ "slug": "pracownia", "name": "Pracownia", "patterns": [ "pracownia", "zapytaj" ] },
 		{ "slug": "kontakt",
-			"excerpt": "Opisz miejsce, które chcesz oświetlić, i wyślij zapytanie do pracowni. Odpisujemy w ciągu jednego dnia roboczego.", "name": "Kontakt", "patterns": [ "kontakt" ] },
+			"excerpt": "Opisz miejsce, które chcesz oświetlić, i wyślij zapytanie do pracowni. To strona pokazowa: firma jest zmyślona.", "name": "Kontakt", "patterns": [ "kontakt" ] },
 		{ "slug": "polityka-prywatnosci", "name": "Polityka prywatności", "patterns": [ "prywatnosc" ], "privacy": true }
 	],
 	"menu": [
