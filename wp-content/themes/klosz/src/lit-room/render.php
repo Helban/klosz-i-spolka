@@ -15,26 +15,26 @@ $klosz_room = get_theme_file_uri( 'assets/room' );
 $klosz_ver   = wp_get_theme()->get( 'Version' );
 $klosz_lamps = klosz_room_lamps();
 $klosz_texts = array(
-	'allOff'   => 'Zgaś wszystkie',
-	'allOn'    => 'Zapal wszystkie',
-	'isOn'     => 'Teraz świeci.',
-	'isOff'    => 'Teraz nie świeci.',
+	'allOff'   => __( 'Switch all off', 'klosz' ),
+	'allOn'    => __( 'Switch all on', 'klosz' ),
+	'isOn'     => __( 'It is on now.', 'klosz' ),
+	'isOff'    => __( 'It is off now.', 'klosz' ),
 	'likeness' => array(
 		array(
 			'upTo' => 2400,
-			'text' => 'jak świeca',
+			'text' => __( 'like a candle', 'klosz' ),
 		),
 		array(
 			'upTo' => 2900,
-			'text' => 'jak żarówka',
+			'text' => __( 'like a bulb', 'klosz' ),
 		),
 		array(
 			'upTo' => 3500,
-			'text' => 'jak halogen',
+			'text' => __( 'like a halogen', 'klosz' ),
 		),
 		array(
 			'upTo' => 4000,
-			'text' => 'do pracy',
+			'text' => __( 'for work', 'klosz' ),
 		),
 	),
 );
@@ -44,8 +44,10 @@ $klosz_setup = array(
 	'texts'     => $klosz_texts,
 	'catalogue' => $klosz_lamps,
 );
-$klosz_go    = str_starts_with( $attributes['buttonUrl'], '/' ) ? home_url( $attributes['buttonUrl'] ) : $attributes['buttonUrl'];
-$klosz_alt   = 'Pokój o zmierzchu: skórzany fotel z lampą do czytania, okrągły stół pod szeroką lampą i komoda, nad którą wisi szklana kula';
+$klosz_go    = '' === $attributes['buttonUrl'] ? klosz_address( 'klosz_lamp' ) : $attributes['buttonUrl'];
+$klosz_go    = str_starts_with( $klosz_go, '/' ) ? home_url( $klosz_go ) : $klosz_go;
+$klosz_label = '' === $attributes['buttonText'] ? __( 'See the lamps', 'klosz' ) : $attributes['buttonText'];
+$klosz_alt   = __( 'A room at dusk: a leather armchair with a reading lamp, a round table under a wide lamp and a chest of drawers with a glass globe hanging above it', 'klosz' );
 ?>
 <div <?php echo get_block_wrapper_attributes( array( 'class' => 'alignfull', 'data-lit-room' => $klosz_room ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- Escaped by WordPress. ?>>
 	<div class="lit-room__picture">
@@ -69,19 +71,19 @@ $klosz_alt   = 'Pokój o zmierzchu: skórzany fotel z lampą do czytania, okrąg
 	<div class="lit-room__words">
 		<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered inner blocks. ?>
 	</div>
-	<div class="lit-room__lamps" role="group" aria-label="Lampy w pokoju">
+	<div class="lit-room__lamps" role="group" aria-label="<?php esc_attr_e( 'Lamps in the room', 'klosz' ); ?>">
 	<?php foreach ( $klosz_lamps as $klosz_slug => $klosz_lamp ) : ?>
 		<button class="lit-room__lamp" type="button" data-lamp="<?php echo esc_attr( $klosz_slug ); ?>" aria-pressed="false" hidden><span><?php echo esc_html( $klosz_lamp['name'] ); ?></span></button>
 	<?php endforeach; ?>
 	</div>
-	<p class="lit-room__hint" data-hint aria-live="polite">Zgaś wszystkie, a potem zapalaj po jednej.</p>
+	<p class="lit-room__hint" data-hint aria-live="polite"><?php esc_html_e( 'Switch all off, then light one at a time.', 'klosz' ); ?></p>
 	<div class="lit-room__dials">
 		<div class="lit-room__warmth">
-			<p><label for="lit-room-warmth">Barwa światła</label><output for="lit-room-warmth" data-warmth-output>2700 K, jak żarówka</output></p>
+			<p><label for="lit-room-warmth"><?php esc_html_e( 'Colour of light', 'klosz' ); ?></label><output for="lit-room-warmth" data-warmth-output><?php esc_html_e( '2700 K, like a bulb', 'klosz' ); ?></output></p>
 			<input id="lit-room-warmth" type="range" min="2200" max="4000" step="100" value="2700" autocomplete="off" data-warmth>
 		</div>
-		<button class="lit-room__all" type="button" data-all>Zapal wszystkie</button>
-		<a class="lit-room__go wp-element-button" href="<?php echo esc_url( $klosz_go ); ?>"><?php echo esc_html( $attributes['buttonText'] ); ?></a>
+		<button class="lit-room__all" type="button" data-all><?php echo esc_html( $klosz_texts['allOn'] ); ?></button>
+		<a class="lit-room__go wp-element-button" href="<?php echo esc_url( $klosz_go ); ?>"><?php echo esc_html( $klosz_label ); ?></a>
 	</div>
 	<script type="application/json"><?php echo wp_json_encode( $klosz_setup, JSON_HEX_TAG | JSON_HEX_AMP ); ?></script>
 </div>

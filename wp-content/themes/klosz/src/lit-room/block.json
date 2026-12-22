@@ -2,10 +2,10 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "klosz/lit-room",
-	"title": "Pokój z lampami",
+	"title": "Room with lamps",
 	"category": "theme",
 	"icon": "lightbulb",
-	"description": "Pokój o zmierzchu, w którym odwiedzający zapala lampy i zmienia barwę światła. Tekst na nim edytujesz jak każdy inny.",
+	"description": "A room at dusk where visitors switch lamps on and change the colour of the light. Its text is edited like any other.",
 	"textdomain": "klosz",
 	"supports": {
 		"html": false,
@@ -15,11 +15,11 @@
 	"attributes": {
 		"buttonText": {
 			"type": "string",
-			"default": "Zobacz lampy"
+			"default": ""
 		},
 		"buttonUrl": {
 			"type": "string",
-			"default": "/lampy/"
+			"default": ""
 		}
 	},
 	"editorScript": "file:./index.js",

@@ -17,12 +17,12 @@ defined( 'ABSPATH' ) || exit;
  */
 function klosz_room_lamps(): array {
 	$in_picture = array(
-		'zuraw'  => array( 'zuraw-160', 'Lampa do czytania' ),
-		'tarcza' => array( 'tarcza-30', 'Kinkiet' ),
-		'kopula' => array( 'kopula-60', 'Lampa nad stołem' ),
-		'kula'   => array( 'kula-25', 'Szklana kula' ),
-		'grzyb'  => array( 'grzyb-35', 'Lampa stołowa' ),
-		'stozki' => array( 'stozek-16', 'Dwie małe lampy wiszące' ),
+		'zuraw'  => array( 'zuraw-160', __( 'Reading lamp', 'klosz' ) ),
+		'tarcza' => array( 'tarcza-30', __( 'Wall lamp', 'klosz' ) ),
+		'kopula' => array( 'kopula-60', __( 'Lamp over the table', 'klosz' ) ),
+		'kula'   => array( 'kula-25', __( 'Glass globe', 'klosz' ) ),
+		'grzyb'  => array( 'grzyb-35', __( 'Table lamp', 'klosz' ) ),
+		'stozki' => array( 'stozek-16', __( 'Two small pendant lamps', 'klosz' ) ),
 	);
 
 	return array_map(
@@ -30,6 +30,12 @@ function klosz_room_lamps(): array {
 			list( $slug, $description ) = $lamp;
 
 			$post = post_type_exists( 'klosz_lamp' ) ? get_page_by_path( $slug, OBJECT, 'klosz_lamp' ) : null;
+
+			// The slugs are Polish; a lamp nobody has translated keeps its description, without a link.
+			if ( $post && klosz_has_languages() ) {
+				$translated_id = pll_get_post( $post->ID );
+				$post          = $translated_id ? get_post( $translated_id ) : null;
+			}
 
 			if ( ! $post || 'publish' !== $post->post_status ) {
 				return array(

@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Ostatnia realizacja
+ * Title: Latest project
  * Slug: klosz/ostatnia-realizacja
  * Categories: klosz
  *
@@ -11,11 +11,11 @@
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained","contentSize":"80rem"}} -->
 <div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:group {"className":"section-head","layout":{"type":"default"}} -->
 <div class="wp-block-group section-head"><!-- wp:heading -->
-<h2 class="wp-block-heading">Ostatnia realizacja</h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'Latest project', 'klosz' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><a href="/realizacje/">Wszystkie realizacje</a></p>
+<p><a href="<?php echo esc_url( klosz_address( 'klosz_project' ) ); ?>"><?php esc_html_e( 'All projects', 'klosz' ); ?></a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

@@ -6,17 +6,24 @@ import {
 } from '@wordpress/block-editor';
 import { registerBlockType } from '@wordpress/blocks';
 import { PanelBody, TextControl } from '@wordpress/components';
+import { __ } from '@wordpress/i18n';
 
 import metadata from './block.json';
 import './editor.css';
 import './style.css';
 
 const TEMPLATE = [
-	[ 'core/heading', { level: 1, content: 'Robi się ciemno.<br>I dobrze.' } ],
+	[
+		'core/heading',
+		{ level: 1, content: __( 'It’s getting dark.<br>Good.', 'klosz' ) },
+	],
 	[
 		'core/paragraph',
 		{
-			content: 'Robimy lampy z blachy, mosiądzu i szkła.',
+			content: __(
+				'We make lamps from sheet metal, brass and glass.',
+				'klosz'
+			),
 			fontSize: 'large',
 		},
 	],
@@ -35,9 +42,10 @@ const Edit = ( { attributes, setAttributes } ) => {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title="Przycisk">
+				<PanelBody title={ __( 'Button', 'klosz' ) }>
 					<TextControl
-						label="Napis"
+						label={ __( 'Text', 'klosz' ) }
+						placeholder={ __( 'See the lamps', 'klosz' ) }
 						value={ buttonText }
 						onChange={ ( text ) =>
 							setAttributes( { buttonText: text } )
@@ -45,7 +53,11 @@ const Edit = ( { attributes, setAttributes } ) => {
 						__next40pxDefaultSize
 					/>
 					<TextControl
-						label="Adres"
+						label={ __( 'Address', 'klosz' ) }
+						help={ __(
+							'Leave empty to lead to the catalogue.',
+							'klosz'
+						) }
 						value={ buttonUrl }
 						onChange={ ( url ) =>
 							setAttributes( { buttonUrl: url } )
@@ -60,7 +72,7 @@ const Edit = ( { attributes, setAttributes } ) => {
 				<div { ...words } />
 				<div className="lit-room__dials">
 					<span className="lit-room__go wp-element-button">
-						{ buttonText }
+						{ buttonText || __( 'See the lamps', 'klosz' ) }
 					</span>
 				</div>
 			</div>

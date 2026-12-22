@@ -12,3 +12,6 @@ artifacts/
 wp-content/plugins/*/languages/*.mo
 wp-content/plugins/*/languages/*.json
 wp-content/plugins/*/languages/*.php
+wp-content/themes/*/languages/*.mo
+wp-content/themes/*/languages/*.json
+wp-content/themes/*/languages/*.php

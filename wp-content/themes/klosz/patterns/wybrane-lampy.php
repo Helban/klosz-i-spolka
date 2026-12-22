@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Pierwsze lampy z katalogu
+ * Title: First lamps of the catalogue
  * Slug: klosz/wybrane-lampy
  * Categories: klosz
  *
@@ -11,11 +11,11 @@
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"80rem"}} -->
 <div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"className":"section-head","layout":{"type":"default"}} -->
 <div class="wp-block-group section-head"><!-- wp:heading -->
-<h2 class="wp-block-heading">Lampy z naszej pracowni</h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'Lamps from our workshop', 'klosz' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><a href="/lampy/">Wszystkie lampy</a></p>
+<p><a href="<?php echo esc_url( klosz_address( 'klosz_lamp' ) ); ?>"><?php esc_html_e( 'All lamps', 'klosz' ); ?></a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

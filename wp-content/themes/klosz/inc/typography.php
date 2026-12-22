@@ -1,6 +1,6 @@
 <?php
 /**
- * Polish typesetting: what must not be split between lines, and long names.
+ * Typesetting: what must not be split between lines, and long names.
  *
  * @package Klosz
  */
@@ -24,11 +24,12 @@ function klosz_tie_words( string $html ): string {
 					// Twice, because in "i w domu" the first match takes the space the second one needs.
 					'/(^|[\s(„])([aiouwzAIOUWZ]) (?=\S)/u',
 					'/(^|[\s\x{00A0}(„])([aiouwzAIOUWZ]) (?=\S)/u',
-					'/(\d) (?=(?:cm|m|kg|K|W|zł|lat|metr\w*|tygodni\w*)\b|\d{3}\b)/u',
+					'/(\d) (?=(?:cm|m|kg|K|W|zł|lat|metr\w*|tygodni\w*|weeks?|years?|am|pm)\b|\d{3}\b)/u',
+					'/(PLN) (?=\d)/u',
 					'/(\d)([–-])(?=\d)/u',
 				),
 				// The last one puts an invisible sign that forbids a break on both sides of "60–70" and "90-000".
-				array( "$1$2\u{00A0}", "$1$2\u{00A0}", "$1\u{00A0}", "$1\u{2060}$2\u{2060}" ),
+				array( "$1$2\u{00A0}", "$1$2\u{00A0}", "$1\u{00A0}", "$1\u{00A0}", "$1\u{2060}$2\u{2060}" ),
 				$part
 			);
 

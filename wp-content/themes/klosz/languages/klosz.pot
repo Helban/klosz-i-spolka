@@ -1,0 +1,693 @@
+# Copyright (C) 2026 Adam Kramarczyk
+# This file is distributed under the GNU General Public License v2.0 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Klosz i Spółka 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/klosz\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-22T16:41:22+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: klosz\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Klosz i Spółka"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Block theme of a lamp maker, dark until you light it."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Adam Kramarczyk"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css
+msgid "https://helban.dev"
+msgstr ""
+
+#: build/lit-room/render.php:18
+msgid "Switch all off"
+msgstr ""
+
+#: build/lit-room/render.php:19
+msgid "Switch all on"
+msgstr ""
+
+#: build/lit-room/render.php:20
+msgid "It is on now."
+msgstr ""
+
+#: build/lit-room/render.php:21
+msgid "It is off now."
+msgstr ""
+
+#: build/lit-room/render.php:25
+msgid "like a candle"
+msgstr ""
+
+#: build/lit-room/render.php:29
+msgid "like a bulb"
+msgstr ""
+
+#: build/lit-room/render.php:33
+msgid "like a halogen"
+msgstr ""
+
+#: build/lit-room/render.php:37
+msgid "for work"
+msgstr ""
+
+#: build/lit-room/render.php:49
+#: build/lit-room/index.js:1
+msgid "See the lamps"
+msgstr ""
+
+#: build/lit-room/render.php:50
+msgid "A room at dusk: a leather armchair with a reading lamp, a round table under a wide lamp and a chest of drawers with a glass globe hanging above it"
+msgstr ""
+
+#: build/lit-room/render.php:74
+msgid "Lamps in the room"
+msgstr ""
+
+#: build/lit-room/render.php:79
+msgid "Switch all off, then light one at a time."
+msgstr ""
+
+#: build/lit-room/render.php:82
+msgid "Colour of light"
+msgstr ""
+
+#: build/lit-room/render.php:82
+#: patterns/trzy-barwy.php:44
+msgid "2700 K, like a bulb"
+msgstr ""
+
+#: inc/blocks.php:42
+msgid "The theme has no built files and the room is missing. Run: npm ci && npm run build."
+msgstr ""
+
+#: inc/navigation.php:46
+msgid "Main"
+msgstr ""
+
+#: inc/room-lamps.php:20
+msgid "Reading lamp"
+msgstr ""
+
+#: inc/room-lamps.php:21
+msgid "Wall lamp"
+msgstr ""
+
+#: inc/room-lamps.php:22
+msgid "Lamp over the table"
+msgstr ""
+
+#: inc/room-lamps.php:23
+msgid "Glass globe"
+msgstr ""
+
+#: inc/room-lamps.php:24
+msgid "Table lamp"
+msgstr ""
+
+#: inc/room-lamps.php:25
+msgid "Two small pendant lamps"
+msgstr ""
+
+#: patterns/ask-about-lamp.php
+msgctxt "Pattern title"
+msgid "Ask about this lamp"
+msgstr ""
+
+#: patterns/ask-about-lamp.php:14
+msgid "Ask about this lamp"
+msgstr ""
+
+#: patterns/klosz.php
+msgctxt "Pattern title"
+msgid "A shade from one disc"
+msgstr ""
+
+#: patterns/klosz.php:13
+msgid "Raw steel shades on the workshop table, a flat disc of sheet metal behind them"
+msgstr ""
+
+#: patterns/klosz.php:18
+msgid "A shade spun from a single disc"
+msgstr ""
+
+#: patterns/klosz.php:22
+msgid "The disc turns on a lathe while a roller presses it against a form until it becomes a dome. That is why our shades have no seam and no weld."
+msgstr ""
+
+#: patterns/klosz.php:26
+msgid "See how a lamp is made"
+msgstr ""
+
+#: patterns/kontakt.php
+msgctxt "Pattern title"
+msgid "Contact"
+msgstr ""
+
+#: patterns/kontakt.php:11
+msgid "Describe the place you want to light and tell us how high the ceiling is."
+msgstr ""
+
+#: patterns/kontakt.php:12
+msgid "This is a demo site: your enquiry goes to the WordPress dashboard and disappears after 7 days."
+msgstr ""
+
+#: patterns/kontakt.php:19
+msgid "This is a demo site, so nobody will reply. Your enquiry is now in the WordPress dashboard and will disappear by itself after 7 days. This is how the owner sees it:"
+msgstr ""
+
+#: patterns/kontakt.php:23
+msgctxt "file name of a screenshot"
+msgid "enquiries-dashboard.webp"
+msgstr ""
+
+#: patterns/kontakt.php:23
+msgid "List of enquiries in the WordPress dashboard: name, lamp, beginning of the message and state"
+msgstr ""
+
+#: patterns/kontakt.php:30
+msgid "E-mail"
+msgstr ""
+
+#: patterns/kontakt.php:34
+msgid "The address is made up, like the whole company."
+msgstr ""
+
+#: patterns/kontakt.php:40
+msgid "Phone"
+msgstr ""
+
+#: patterns/kontakt.php:44
+msgid "The number is made up too."
+msgstr ""
+
+#: patterns/kontakt.php:50
+msgid "Workshop"
+msgstr ""
+
+#: patterns/kontakt.php:54
+msgid "ul. Zmierzchowa 7, 90-000 Łódź, Poland"
+msgstr ""
+
+#: patterns/kontakt.php:54
+msgid "Monday to Friday, 9 am to 4 pm. Let us know a day ahead."
+msgstr ""
+
+#: patterns/link-to-lamps.php
+msgctxt "Pattern title"
+msgid "Link to the catalogue"
+msgstr ""
+
+#: patterns/link-to-lamps.php:13
+msgid "Lamps"
+msgstr ""
+
+#: patterns/news-heading.php
+msgctxt "Pattern title"
+msgid "Heading of the news"
+msgstr ""
+
+#: patterns/news-heading.php:13
+msgid "News"
+msgstr ""
+
+#: patterns/no-lamps.php
+msgctxt "Pattern title"
+msgid "No lamps found"
+msgstr ""
+
+#: patterns/no-lamps.php:13
+msgid "We have no lamp like that right now. Change the filters or tell us what you are looking for. We also make lamps to order."
+msgstr ""
+
+#: patterns/no-lamps.php:18
+#: patterns/zapytaj.php:22
+msgid "Write to the workshop"
+msgstr ""
+
+#: patterns/no-posts.php
+msgctxt "Pattern title"
+msgid "Nothing here yet"
+msgstr ""
+
+#: patterns/no-posts.php:13
+msgid "There is nothing here yet."
+msgstr ""
+
+#: patterns/no-projects.php
+msgctxt "Pattern title"
+msgid "No projects yet"
+msgstr ""
+
+#. translators: 1: opening tag of a link, 2: its closing tag.
+#: patterns/no-projects.php:12
+#, php-format
+msgid "Photos of our first projects are on their way. Meanwhile, see the %1$slamps in the catalogue%2$s."
+msgstr ""
+
+#: patterns/not-found.php
+msgctxt "Pattern title"
+msgid "Page not found"
+msgstr ""
+
+#: patterns/not-found.php:13
+msgid "It’s dark in here"
+msgstr ""
+
+#: patterns/not-found.php:17
+msgid "There is nothing at this address. A lamp may have been renamed, or there is a typo in the link."
+msgstr ""
+
+#: patterns/not-found.php:22
+msgid "Go to the lamps"
+msgstr ""
+
+#: patterns/nothing-found.php
+msgctxt "Pattern title"
+msgid "Nothing found"
+msgstr ""
+
+#. translators: 1: opening tag of a link, 2: its closing tag.
+#: patterns/nothing-found.php:12
+#, php-format
+msgid "We found nothing like that. Try a shorter word or look through the %1$slamp catalogue%2$s."
+msgstr ""
+
+#: patterns/ostatnia-realizacja.php
+msgctxt "Pattern title"
+msgid "Latest project"
+msgstr ""
+
+#: patterns/ostatnia-realizacja.php:14
+msgid "Latest project"
+msgstr ""
+
+#: patterns/ostatnia-realizacja.php:18
+msgid "All projects"
+msgstr ""
+
+#: patterns/other-projects.php
+msgctxt "Pattern title"
+msgid "Previous and next project"
+msgstr ""
+
+#: patterns/other-projects.php:12
+msgid "Previous project:"
+msgstr ""
+
+#: patterns/other-projects.php:13
+msgid "Next project:"
+msgstr ""
+
+#: patterns/pokoj.php
+msgctxt "Pattern title"
+msgid "Room with lamps"
+msgstr ""
+
+#: patterns/pokoj.php:13
+#: build/lit-room/index.js:1
+msgid "It’s getting dark.<br>Good."
+msgstr ""
+
+#: patterns/pokoj.php:17
+#: build/lit-room/index.js:1
+msgid "We make lamps from sheet metal, brass and glass."
+msgstr ""
+
+#: patterns/pracownia.php
+msgctxt "Pattern title"
+msgid "Workshop"
+msgstr ""
+
+#: patterns/pracownia.php:13
+msgid "The workshop table: raw shades, a flat disc of sheet metal, brass stems and one painted shade"
+msgstr ""
+
+#: patterns/pracownia.php:19
+msgid "There are four of us in the workshop: two work the metal, one does the wiring and one looks after the orders. Every lamp comes with a card that names the person who put it together and checked it."
+msgstr ""
+
+#: patterns/pracownia.php:25
+msgid "Turned brass stem of a table lamp"
+msgstr ""
+
+#: patterns/pracownia.php:30
+msgid "How a lamp is made"
+msgstr ""
+
+#: patterns/pracownia.php:34
+msgid "We spin the shade cold, on a lathe, from a flat disc of sheet metal. Then we sand it, and a paint shop in Zgierz powder-coats it and bakes it in an oven."
+msgstr ""
+
+#: patterns/pracownia.php:38
+msgid "We turn the brass parts ourselves and leave them unlacquered. After a year they darken, and each lamp looks a little different. The globes are blown for us at a glassworks."
+msgstr ""
+
+#: patterns/pracownia.php:42
+msgid "At the end we leave the lamp on for a day and a night. Then we pack it."
+msgstr ""
+
+#: patterns/pracownia.php:49
+msgid "Before you order"
+msgstr ""
+
+#: patterns/pracownia.php:55
+msgid "How long a lamp takes"
+msgstr ""
+
+#: patterns/pracownia.php:59
+msgid "We make the lamps in the catalogue in two to four weeks. The exact time is on each lamp’s page."
+msgstr ""
+
+#: patterns/pracownia.php:65
+msgid "Another size or colour"
+msgstr ""
+
+#: patterns/pracownia.php:69
+msgid "We can make a shade from 15 to 80 cm across and paint it any RAL colour. Allow another week or two."
+msgstr ""
+
+#: patterns/pracownia.php:75
+msgid "Guarantee"
+msgstr ""
+
+#: patterns/pracownia.php:79
+msgid "Five years on the lamp and its electrical parts. The bulbs are ordinary ones, E27 or GU10, sold in any supermarket. The Disc has an LED strip instead, and we replace it here."
+msgstr ""
+
+#: patterns/pracownia.php:85
+msgid "See the lamps for yourself"
+msgstr ""
+
+#: patterns/pracownia.php:89
+msgid "You can see every lamp in the catalogue lit in the workshop. Write a day ahead, and one of us will have time for you."
+msgstr ""
+
+#: patterns/prywatnosc.php
+msgctxt "Pattern title"
+msgid "Privacy policy"
+msgstr ""
+
+#. translators: %s: link.
+#: patterns/prywatnosc.php:12
+#, php-format
+msgid "This is a demo site, and the company Klosz i Spółka does not exist. The site is run by me, Adam Kramarczyk (%s), and I am responsible for the data from the form."
+msgstr ""
+
+#. translators: %s: link.
+#: patterns/prywatnosc.php:14
+#, php-format
+msgid "Do you want your enquiry gone sooner? Write to %s from the address you gave in the form."
+msgstr ""
+
+#: patterns/prywatnosc.php:21
+msgid "What this site does not collect"
+msgstr ""
+
+#: patterns/prywatnosc.php:25
+msgid "The site has no analytics, ads or social media buttons, and it sets no cookies in a visitor’s browser. Fonts and pictures load from the same server."
+msgstr ""
+
+#: patterns/prywatnosc.php:29
+msgid "The enquiry form"
+msgstr ""
+
+#: patterns/prywatnosc.php:33
+msgid "Your name, e-mail address, phone number and message are saved in this site’s dashboard. They are there only to show how the form works: I pass them on to nobody, and nobody replies to them. After 7 days they are deleted automatically. They stay in the server’s daily backups for about two more weeks."
+msgstr ""
+
+#: patterns/prywatnosc.php:41
+msgid "After you send an enquiry, the site keeps a hash of your IP address for two days at most. It stops one person from flooding the dashboard with hundreds of enquiries."
+msgstr ""
+
+#: patterns/prywatnosc.php:45
+msgid "What the server records"
+msgstr ""
+
+#: patterns/prywatnosc.php:49
+msgid "The server logs the IP address, the time and the address of the page opened. These entries are used only to look into failures and attacks, and the server keeps them for 90 days at most."
+msgstr ""
+
+#: patterns/search-form.php
+msgctxt "Pattern title"
+msgid "Search form"
+msgstr ""
+
+#: patterns/search-form.php:12
+msgid "Search the site"
+msgstr ""
+
+#: patterns/search-form.php:14
+msgid "What are you looking for?"
+msgstr ""
+
+#: patterns/search-form.php:17
+msgid "Search"
+msgstr ""
+
+#: patterns/trzy-barwy.php
+msgctxt "Pattern title"
+msgid "Three colours of light"
+msgstr ""
+
+#: patterns/trzy-barwy.php:13
+msgid "One lamp, three colours of light"
+msgstr ""
+
+#: patterns/trzy-barwy.php:17
+msgid "It’s the same Mushroom 35 in all three pictures, only the light is different. You choose the colour when you order."
+msgstr ""
+
+#: patterns/trzy-barwy.php:23
+msgid "Table lamp in amber light"
+msgstr ""
+
+#: patterns/trzy-barwy.php:28
+msgid "2200 K, like a candle"
+msgstr ""
+
+#: patterns/trzy-barwy.php:32
+msgid "For the bedroom and for evenings. The light is orange, almost like a fireplace."
+msgstr ""
+
+#: patterns/trzy-barwy.php:39
+msgid "The same lamp in warm white light"
+msgstr ""
+
+#: patterns/trzy-barwy.php:48
+msgid "For the living room, or over a table. If you don’t know which to choose, take this one."
+msgstr ""
+
+#: patterns/trzy-barwy.php:55
+msgid "The same lamp in cool white light"
+msgstr ""
+
+#: patterns/trzy-barwy.php:60
+msgid "4000 K, for work"
+msgstr ""
+
+#: patterns/trzy-barwy.php:64
+msgid "For a workshop, a walk-in wardrobe or the worktop where you chop vegetables."
+msgstr ""
+
+#: patterns/wybrane-lampy.php
+msgctxt "Pattern title"
+msgid "First lamps of the catalogue"
+msgstr ""
+
+#: patterns/wybrane-lampy.php:14
+msgid "Lamps from our workshop"
+msgstr ""
+
+#: patterns/wybrane-lampy.php:18
+msgid "All lamps"
+msgstr ""
+
+#: patterns/zapytaj.php
+msgctxt "Pattern title"
+msgid "Invitation to write"
+msgstr ""
+
+#: patterns/zapytaj.php:13
+msgid "What do you want to light?"
+msgstr ""
+
+#: patterns/zapytaj.php:17
+msgid "Tell us what kind of place it is and how high the ceiling is. We’ll suggest a lamp and a colour of light."
+msgstr ""
+
+#: build/lit-room/index.js:1
+msgid "Button"
+msgstr ""
+
+#: build/lit-room/index.js:1
+msgid "Text"
+msgstr ""
+
+#: build/lit-room/index.js:1
+msgid "Address"
+msgstr ""
+
+#: build/lit-room/index.js:1
+msgid "Leave empty to lead to the catalogue."
+msgstr ""
+
+#: build/lit-room/block.json
+msgctxt "block title"
+msgid "Room with lamps"
+msgstr ""
+
+#: build/lit-room/block.json
+msgctxt "block description"
+msgid "A room at dusk where visitors switch lamps on and change the colour of the light. Its text is edited like any other."
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Night"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Dusk"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Mist"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "White"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Glow"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Brass"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XS"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "S"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "M"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "L"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Text (Figtree)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Headings (Unbounded)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Body text"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Introduction"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Heading"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Title"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Lamp page"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Project page"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Lamp catalogue"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "List of projects"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Lamps of one kind"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer (English)"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Lamp catalogue with filters"
+msgstr ""

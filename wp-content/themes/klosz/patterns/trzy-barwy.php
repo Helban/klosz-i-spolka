@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Trzy barwy światła
+ * Title: Three colours of light
  * Slug: klosz/trzy-barwy
  * Categories: klosz
  *
@@ -10,58 +10,58 @@
 ?>
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained","contentSize":"80rem"}} -->
 <div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:heading -->
-<h2 class="wp-block-heading">Jedna lampa, trzy barwy światła</h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'One lamp, three colours of light', 'klosz' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"lead","fontSize":"large"} -->
-<p class="lead has-large-font-size">Na wszystkich trzech zdjęciach stoi Grzyb 35 i tylko światło jest inne. Barwę wybierasz przy zamówieniu.</p>
+<p class="lead has-large-font-size"><?php esc_html_e( 'It’s the same Mushroom 35 in all three pictures, only the light is different. You choose the colour when you order.', 'klosz' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"className":"colours","layout":{"type":"default"}} -->
 <div class="wp-block-group colours"><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/photos/barwa-2200.webp' ) ); ?>" alt="Lampa stołowa w bursztynowym świetle"/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/photos/barwa-2200.webp' ) ); ?>" alt="<?php esc_attr_e( 'Table lamp in amber light', 'klosz' ); ?>"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:group {"className":"words","layout":{"type":"default"}} -->
 <div class="wp-block-group words"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">2200 K, jak świeca</h3>
+<h3 class="wp-block-heading"><?php esc_html_e( '2200 K, like a candle', 'klosz' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Do sypialni i na wieczór. Światło jest pomarańczowe, prawie jak przy kominku.</p>
+<p><?php esc_html_e( 'For the bedroom and for evenings. The light is orange, almost like a fireplace.', 'klosz' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/photos/barwa-2700.webp' ) ); ?>" alt="Ta sama lampa w ciepłym białym świetle"/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/photos/barwa-2700.webp' ) ); ?>" alt="<?php esc_attr_e( 'The same lamp in warm white light', 'klosz' ); ?>"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:group {"className":"words","layout":{"type":"default"}} -->
 <div class="wp-block-group words"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">2700 K, jak żarówka</h3>
+<h3 class="wp-block-heading"><?php esc_html_e( '2700 K, like a bulb', 'klosz' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Do salonu i nad stół. Jeśli nie wiesz, którą wybrać, weź tę.</p>
+<p><?php esc_html_e( 'For the living room, or over a table. If you don’t know which to choose, take this one.', 'klosz' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/photos/barwa-4000.webp' ) ); ?>" alt="Ta sama lampa w chłodnym białym świetle"/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/photos/barwa-4000.webp' ) ); ?>" alt="<?php esc_attr_e( 'The same lamp in cool white light', 'klosz' ); ?>"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:group {"className":"words","layout":{"type":"default"}} -->
 <div class="wp-block-group words"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">4000 K, do pracy</h3>
+<h3 class="wp-block-heading"><?php esc_html_e( '4000 K, for work', 'klosz' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Do pracowni, garderoby i nad blat, na którym kroisz.</p>
+<p><?php esc_html_e( 'For a workshop, a walk-in wardrobe or the worktop where you chop vegetables.', 'klosz' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>

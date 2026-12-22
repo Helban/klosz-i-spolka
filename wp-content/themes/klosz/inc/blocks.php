@@ -39,8 +39,7 @@ add_action(
 	static function (): void {
 		if ( current_user_can( 'switch_themes' ) && ! is_readable( get_theme_file_path( 'build/blocks-manifest.php' ) ) ) {
 			wp_admin_notice(
-				'Motyw Klosz i Spółka nie ma zbudowanych plików, więc pokój na stronie głównej się nie pokaże. ' .
-				'Uruchom w repozytorium: npm ci && npm run build.',
+				esc_html__( 'The theme has no built files and the room is missing. Run: npm ci && npm run build.', 'klosz' ),
 				array( 'type' => 'error' )
 			);
 		}

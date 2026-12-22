@@ -12,12 +12,12 @@
 			"defaultGradients": false,
 			"defaultDuotone": false,
 			"palette": [
-				{ "slug": "night", "name": "Noc", "color": "#0b1218" },
-				{ "slug": "dusk", "name": "Zmierzch", "color": "#151f2b" },
-				{ "slug": "mist", "name": "Mgła", "color": "#a9b7c4" },
-				{ "slug": "white", "name": "Biel", "color": "#ffffff" },
-				{ "slug": "glow", "name": "Poświata", "color": "#ffd9a0" },
-				{ "slug": "brass", "name": "Mosiądz", "color": "#c99a57" }
+				{ "slug": "night", "name": "Night", "color": "#0b1218" },
+				{ "slug": "dusk", "name": "Dusk", "color": "#151f2b" },
+				{ "slug": "mist", "name": "Mist", "color": "#a9b7c4" },
+				{ "slug": "white", "name": "White", "color": "#ffffff" },
+				{ "slug": "glow", "name": "Glow", "color": "#ffd9a0" },
+				{ "slug": "brass", "name": "Brass", "color": "#c99a57" }
 			]
 		},
 		"spacing": {
@@ -39,7 +39,7 @@
 			"fontFamilies": [
 				{
 					"slug": "body",
-					"name": "Tekst (Figtree)",
+					"name": "Text (Figtree)",
 					"fontFamily": "Figtree, sans-serif",
 					"fontFace": [
 						{ "fontFamily": "Figtree", "fontWeight": "400 600", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/figtree.woff2" ] }
@@ -47,7 +47,7 @@
 				},
 				{
 					"slug": "display",
-					"name": "Nagłówki (Unbounded)",
+					"name": "Headings (Unbounded)",
 					"fontFamily": "Unbounded, sans-serif",
 					"fontFace": [
 						{ "fontFamily": "Unbounded", "fontWeight": "300 500", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/unbounded.woff2" ] }
@@ -55,11 +55,11 @@
 				}
 			],
 			"fontSizes": [
-				{ "slug": "small", "name": "Mały", "size": "0.9375rem", "fluid": false },
-				{ "slug": "medium", "name": "Tekst", "size": "1.0625rem", "fluid": false },
-				{ "slug": "large", "name": "Wstęp", "size": "1.375rem", "fluid": { "min": "1.1875rem", "max": "1.375rem" } },
-				{ "slug": "x-large", "name": "Nagłówek", "size": "2.75rem", "fluid": { "min": "1.625rem", "max": "2.75rem" } },
-				{ "slug": "xx-large", "name": "Tytuł", "size": "4rem", "fluid": { "min": "1.75rem", "max": "4rem" } }
+				{ "slug": "small", "name": "Small", "size": "0.9375rem", "fluid": false },
+				{ "slug": "medium", "name": "Body text", "size": "1.0625rem", "fluid": false },
+				{ "slug": "large", "name": "Introduction", "size": "1.375rem", "fluid": { "min": "1.1875rem", "max": "1.375rem" } },
+				{ "slug": "x-large", "name": "Heading", "size": "2.75rem", "fluid": { "min": "1.625rem", "max": "2.75rem" } },
+				{ "slug": "xx-large", "name": "Title", "size": "4rem", "fluid": { "min": "1.75rem", "max": "4rem" } }
 			]
 		}
 	},
@@ -100,15 +100,16 @@
 		}
 	},
 	"customTemplates": [
-		{ "name": "single-klosz_lamp", "title": "Strona lampy", "postTypes": [ "klosz_lamp" ] },
-		{ "name": "single-klosz_project", "title": "Strona realizacji", "postTypes": [ "klosz_project" ] },
-		{ "name": "archive-klosz_lamp", "title": "Katalog lamp", "postTypes": [] },
-		{ "name": "archive-klosz_project", "title": "Lista realizacji", "postTypes": [] },
-		{ "name": "taxonomy-klosz_lamp_kind", "title": "Lampy jednego rodzaju", "postTypes": [] }
+		{ "name": "single-klosz_lamp", "title": "Lamp page", "postTypes": [ "klosz_lamp" ] },
+		{ "name": "single-klosz_project", "title": "Project page", "postTypes": [ "klosz_project" ] },
+		{ "name": "archive-klosz_lamp", "title": "Lamp catalogue", "postTypes": [] },
+		{ "name": "archive-klosz_project", "title": "List of projects", "postTypes": [] },
+		{ "name": "taxonomy-klosz_lamp_kind", "title": "Lamps of one kind", "postTypes": [] }
 	],
 	"templateParts": [
-		{ "area": "header", "name": "header", "title": "Nagłówek" },
-		{ "area": "footer", "name": "footer", "title": "Stopka" },
-		{ "area": "uncategorized", "name": "catalogue", "title": "Katalog lamp z filtrami" }
+		{ "area": "header", "name": "header", "title": "Header" },
+		{ "area": "footer", "name": "footer", "title": "Footer" },
+		{ "area": "footer", "name": "footer-en", "title": "Footer (English)" },
+		{ "area": "uncategorized", "name": "catalogue", "title": "Lamp catalogue with filters" }
 	]
 }
