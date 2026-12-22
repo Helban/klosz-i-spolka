@@ -23,6 +23,7 @@ class Test_Theme extends Catalogue_Test_Case {
 			'two in a row'           => array( '<p>Lampa i w domu, i w pracy</p>', '<p>Lampa i~w~domu, i~w~pracy</p>' ),
 			'number with a unit'     => array( '<p>Waży 6 kg, ma 70 cm</p>', '<p>Waży 6~kg, ma 70~cm</p>' ),
 			'range and postcode'     => array( '<p>9–16, 90-000 Łódź</p>', '<p>9|–|16, 90|-|000 Łódź</p>' ),
+			'English units'          => array( '<p>3 weeks, 9 am, from PLN 1,290</p>', '<p>3~weeks, 9~am, from PLN~1,290</p>' ),
 			'thousands'              => array( '<p>od 1 290 zł</p>', '<p>od 1~290~zł</p>' ),
 			'attributes stay as are' => array( '<a href="?a b" title="5 cm i w">x</a>', '<a href="?a b" title="5 cm i w">x</a>' ),
 		);

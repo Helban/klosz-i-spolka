@@ -22,7 +22,7 @@ class Test_Site_Bootstrap extends WP_UnitTestCase {
 		$room = do_blocks( '<!-- wp:klosz/lit-room --><!-- wp:heading {"level":1} --><h1 class="wp-block-heading">Tekst</h1><!-- /wp:heading --><!-- /wp:klosz/lit-room -->' );
 
 		$this->assertStringContainsString( '<h1 class="wp-block-heading">Tekst</h1>', $room );
-		$this->assertStringContainsString( 'href="' . home_url( '/lampy/' ) . '"', $room );
+		$this->assertStringContainsString( 'href="' . esc_url( get_post_type_archive_link( Klosz\Lamps::POST_TYPE ) ) . '"', $room );
 		$this->assertStringContainsString( 'wide/dusk.avif', $room );
 	}
 

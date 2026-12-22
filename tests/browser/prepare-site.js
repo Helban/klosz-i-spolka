@@ -3,24 +3,37 @@ const path = require( 'node:path' );
 
 const { request } = require( '@playwright/test' );
 
+const LEFTOVERS = [
+	[ 'klosz_lamp', 'Dzwon 25' ],
+	[ 'klosz_lamp', 'Dzban 30' ],
+	[ 'klosz_lamp', 'Jug 30' ],
+	[ 'klosz_project', 'Dwie kule w kuchni' ],
+];
+
 /**
- * Turns the test site into the site the seed describes, in Polish.
+ * Turns the test site into the site the seed describes, in Polish and English.
  */
 const seedSite = () => {
 	const steps = [
+		'wp language core install en_GB',
 		'wp language core install pl_PL --activate',
-		'wp plugin activate klosz-katalog',
+		'wp plugin activate klosz-katalog polylang',
+		'wp language plugin install polylang pl_PL',
 		'wp theme activate klosz',
 		"wp rewrite structure '/%postname%/' --hard",
+		'wp eval-file project/content/languages.php --user=admin',
 		'wp eval-file project/content/seed.php --user=admin',
 		// The editor greets a new user with a window that covers everything.
 		`wp user meta update admin wp_persisted_preferences '{"core/edit-post":{"welcomeGuide":false},"_modified":"2026-01-01T00:00:00.000Z"}' --format=json`,
 		// Enquiries of earlier runs, and the limit they count towards.
 		'wp post delete $(wp post list --post_type=klosz_enquiry --post_status=any,klosz_waiting,klosz_answered --format=ids) --force || true',
 		'wp transient delete --all',
-		// What a test that failed halfway left behind.
-		'wp post delete $(wp post list --post_type=klosz_lamp --post_status=any,trash --s="Dzwon 25" --format=ids) --force || true',
-		'wp post delete $(wp post list --post_type=klosz_project --post_status=any,trash --s="Dwie kule" --format=ids) --force || true',
+		// What a test that failed halfway left behind. By the exact title: a search looks into the texts
+		// too, and would delete the seed's own entries.
+		...LEFTOVERS.map(
+			( [ type, title ] ) =>
+				`wp post delete $(wp post list --post_type=${ type } --post_status=any,trash --title="${ title }" --format=ids) --force || true`
+		),
 	];
 	execFileSync(
 		'npx',

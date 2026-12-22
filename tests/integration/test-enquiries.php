@@ -10,6 +10,7 @@ use Klosz\Enquiries\Form;
 use Klosz\Enquiries\Enquiry;
 use Klosz\Enquiries\Inbox;
 use Klosz\Enquiries\Limiter;
+use Klosz\Enquiries\Notification;
 use Klosz\Enquiries\Personal_Data;
 use Klosz\Enquiries\Settings;
 use Klosz\Lamps;
@@ -237,6 +238,20 @@ class Test_Enquiries extends Catalogue_Test_Case {
 		$this->send( array( 'name' => 'Nowak, Anna "Ania"' ) );
 
 		$this->assertStringContainsString( 'Reply-To: Nowak Anna Ania <anna@example.com>', tests_retrieve_phpmailer_instance()->get_sent()->header );
+	}
+
+	public function test_owner_is_written_to_in_the_language_of_the_site(): void {
+		// The test suite has its own list of languages, without Polish.
+		add_filter( 'get_available_languages', static fn (): array => array( 'pl_PL' ) );
+		$GLOBALS['wp_locale_switcher'] = new WP_Locale_Switcher(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Reads the list only when it is made.
+		$GLOBALS['wp_locale_switcher']->init();
+		switch_to_locale( 'pl_PL' );
+		$this->assertSame( 'Zapytanie: Anna Nowak', Notification::subject( Enquiry::from_form( self::ANSWERS ) ), 'Run `npm run i18n:compile` first.' );
+
+		$this->send();
+		restore_previous_locale();
+
+		$this->assertSame( 'Enquiry: Anna Nowak', tests_retrieve_phpmailer_instance()->get_sent()->subject );
 	}
 
 	public function test_enquiry_survives_a_mail_failure(): void {

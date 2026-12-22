@@ -46,7 +46,29 @@ class Test_Owner_Fields extends Catalogue_Test_Case {
 		$this->assertSame( 200, $response->get_status() );
 		$this->assertSame( array( '7.5 W', '60 cm across' ), $lamp->summary() );
 		$this->assertSame( array( '7.5 W', '2700, 3000 K', '60 cm', '29 cm', 'Steel, brass' ), array_values( $lamp->details() ) );
-		$this->assertSame( "from PLN 1\u{00A0}290", $lamp->price() );
+		$this->assertSame( 'from PLN 1,290', $lamp->price() );
+	}
+
+	public function test_polish_price_has_a_space_between_thousands_because_a_comma_starts_decimals(): void {
+		$lamp_id = $this->create_lamp( 'Dome', array( Lamps::PRICE => 1290 ) );
+		add_filter( 'locale', static fn (): string => 'pl_PL' );
+
+		$this->assertStringContainsString( "1\u{00A0}290", ( new Lamp_Data( $lamp_id ) )->price() );
+	}
+
+	/**
+	 * Polylang deletes from the other version each field it is told to copy and does not find.
+	 */
+	public function test_version_added_by_hand_does_not_erase_the_numbers_of_the_other_one(): void {
+		$bare = $this->create_lamp( 'Dome' );
+		$full = $this->create_lamp( 'Kopuła', array( Lamps::POWER => 18, Lamps::MATERIAL => 'Stal' ), array( 2700 ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- Reads as one lamp.
+		$keys = array( Lamps::POWER, Lamps::MATERIAL, Lamps::COLOUR, 'other_plugin' );
+
+		// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Polylang's hook.
+		$this->assertSame( array( 'other_plugin' ), apply_filters( 'pll_copy_post_metas', $keys, true, $bare ) );
+		$this->assertSame( array( 'other_plugin', Lamps::POWER, Lamps::COLOUR ), apply_filters( 'pll_copy_post_metas', $keys, true, $full ) );
+		$this->assertSame( $keys, apply_filters( 'pll_copy_post_metas', $keys, false, $full ), 'A new version starts with everything.' );
+		// phpcs:enable
 	}
 
 	public function test_empty_fields_are_left_out(): void {

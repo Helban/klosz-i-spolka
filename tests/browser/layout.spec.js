@@ -2,6 +2,7 @@ const path = require( 'node:path' );
 
 const { expect, test } = require( '@playwright/test' );
 
+const MISSING = [ '/nie-ma-takiej-strony/', '/en/no-such-page/' ];
 const PAGES = [
 	'/',
 	'/lampy/',
@@ -20,7 +21,21 @@ const PAGES = [
 	'/kontakt/?wyslane=1',
 	'/polityka-prywatnosci/',
 	'/?s=lampa',
-	'/nie-ma-takiej-strony/',
+	'/en/',
+	'/en/lamps/',
+	'/en/lamps/?type=wall&colour=2200',
+	'/en/lamp-type/pendant/',
+	'/en/lamps/dome-60/',
+	'/en/lamps/mushroom-35/',
+	'/en/projects/',
+	'/en/projects/table-for-ten/',
+	'/en/projects/reading-corner/',
+	'/en/workshop/',
+	'/en/contact/?lamp=dome-60',
+	'/en/contact/?sent=1',
+	'/en/privacy/',
+	'/en/?s=lamp',
+	...MISSING,
 ];
 // Phones, a phone on its side, tablets both ways, laptops with a short window, wide monitors.
 const WINDOWS = [
@@ -80,7 +95,10 @@ for ( const [ width, height ] of WINDOWS ) {
 						scriptErrors.push( message.text() );
 					}
 				} );
-				await page.goto( address );
+				const answer = await page.goto( address );
+				expect( answer.status() ).toBe(
+					MISSING.includes( address ) ? 404 : 200
+				);
 				await page.evaluate( scrollThrough );
 				await page.waitForFunction( everyPictureLoaded );
 				await page.addScriptTag( {
