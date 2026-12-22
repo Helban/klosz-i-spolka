@@ -34,7 +34,7 @@ test( 'English pages have an English menu and footer, and leave no cookie', asyn
 } ) => {
 	await page.goto( '/en/lamps/dome-60/' );
 
-	await expect( page.locator( 'header nav a' ) ).toHaveText( [
+	await expect( page.locator( 'header nav a:visible' ) ).toHaveText( [
 		'Lamps',
 		'Projects',
 		'Workshop',
@@ -90,6 +90,60 @@ test( 'English filters have English addresses', async ( { page } ) => {
 	] );
 	await page.reload();
 	await expect( page.locator( '.lamps > li' ) ).toHaveCount( 2 );
+} );
+
+test( 'changing the language keeps the filters and the lamp asked about', async ( {
+	page,
+} ) => {
+	await page.goto( '/en/lamps/' );
+	await page.getByText( 'Pendant', { exact: true } ).click();
+	await expect( page.locator( 'h1' ) ).toHaveText( 'Pendant lamps' );
+	await page.getByLabel( 'Power' ).selectOption( { label: 'up to 10 W' } );
+	await expect( page.locator( '.lamps > li' ) ).toHaveCount( 2 );
+	await page.getByRole( 'link', { name: 'Polski' } ).click();
+	await expect( page ).toHaveURL( '/lampy/?rodzaj=wiszace&moc=do-10' );
+	await expect( page.locator( '.lamps > li' ) ).toHaveCount( 2 );
+
+	await page.goto( '/kontakt/?lampa=zuraw-160' );
+	await page.getByRole( 'link', { name: 'English' } ).click();
+	await expect( page ).toHaveURL( '/en/contact/?lamp=crane-160' );
+} );
+
+test( 'the menu can be reached in a window of any width', async ( {
+	page,
+} ) => {
+	await page.goto( '/en/projects/' );
+	for ( const width of [ 320, 599, 600, 700, 767, 768, 1366 ] ) {
+		await page.setViewportSize( { width, height: 700 } );
+		const open = page.getByRole( 'button', { name: 'Open menu' } );
+		if ( await open.isVisible() ) {
+			await open.click();
+		}
+		await expect(
+			page
+				.locator( 'header nav' )
+				.getByRole( 'link', { name: 'Workshop' } )
+		).toBeVisible();
+		if ( await page.getByRole( 'dialog' ).isVisible() ) {
+			await page.keyboard.press( 'Escape' );
+		}
+	}
+} );
+
+test( 'the menu opened on a phone offers the other language', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 390, height: 844 } );
+	await page.goto( '/realizacje/' );
+	await page
+		.locator( '.wp-block-navigation__responsive-container-open' )
+		.click();
+	await page
+		.getByRole( 'dialog' )
+		.getByRole( 'link', { name: 'English' } )
+		.click();
+
+	await expect( page ).toHaveURL( '/en/projects/' );
 } );
 
 test( 'Polish words in an English address choose nothing', async ( {
