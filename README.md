@@ -3,14 +3,16 @@
 Website of a fictional lamp maker: a block theme and a plugin with a catalogue the owner runs from
 the dashboard. A portfolio piece by [helban.dev](https://helban.dev); the company does not exist.
 
-Live, in Polish: [klosz.helban.dev](https://klosz.helban.dev). Send an enquiry there to see how the owner
-gets it; enquiries disappear after seven days.
+Live, in Polish: [klosz.helban.dev](https://klosz.helban.dev). The visitor can switch the lamps in the room on
+the front page and change the colour of their light. Send an enquiry and the page after it shows a picture
+of the dashboard where it lands; it disappears after seven days.
 
 ![Front page: a room at dusk in which the visitor switches lamps on and off](wp-content/themes/klosz/screenshot.png)
 
 PageSpeed Insights, 22 December 2026: 100 in all four categories, measured cold on six pages for phones
-and four for desktops. Google's machine has no graphics card, so on the front page it gets a picture of
-the lit room; a phone that paints the room itself loads 175 kB of light layers after that picture.
+and four for desktops. One reservation about the front page: Google's machine has no graphics card, so it
+was measured with a still picture of the lit room. A real phone also loads 175 kB for the switchable lamps,
+after that picture is on the screen.
 
 ## Run it locally
 
@@ -24,6 +26,9 @@ Needs Docker, Node 22.22.2+ or 24.15+, and Composer. On a server: PHP 8.1+ with 
     npx wp-env run cli wp language core install pl_PL --activate
     npx wp-env run cli wp rewrite structure '/%postname%/' --hard
     npx wp-env run cli wp eval-file wp-content/site-content/seed.php --user=admin
+
+The last command fills the site with the demo's lamps, projects and pages. Inside the containers the
+`content` directory is mounted as `wp-content/site-content`.
 
 ## Directories
 
@@ -44,8 +49,11 @@ Needs Docker, Node 22.22.2+ or 24.15+, and Composer. On a server: PHP 8.1+ with 
     npm run lint && composer lint
     npm run env:test && composer test
     npm run test:js
-    npm run test:browser       # on the env:test site; first time: npx playwright install chromium-headless-shell
+    npm run test:browser       # first time: npx playwright install chromium-headless-shell
     npm run test:layout        # looks for squeezed, cut and overlapping texts
+
+`env:test` starts a second site, http://localhost:8895, so the tests never touch the one you work on. The
+PHP and browser tests use it.
 
 ## Business rules and traps
 
@@ -60,8 +68,9 @@ Needs Docker, Node 22.22.2+ or 24.15+, and Composer. On a server: PHP 8.1+ with 
   has 0, so it starts at the top; the seed numbers its lamps 10, 20, 30.
 - Each kind has an indexable page (`/rodzaj-lamp/wiszace/`) with the same catalogue. The kind's
   description is that page's heading ("Lampy wiszące"); its name is the short label in the filters.
-- Filters that would find nothing are disabled, so a visitor cannot click into an empty list. The form
-  decides that in PHP (`Lamp_Filters::accept()`), the list in SQL; a test compares the two.
+- Filters that would find nothing are disabled, so a visitor cannot click into an empty list. The rule
+  exists twice: in PHP for the form (`Lamp_Filters::accept()`) and in SQL for the list. A test compares
+  the answers.
 - Account names are kept out of the sitemap, author pages, feeds, link previews and the public REST API
   (`Account_Names`). Fields of a lamp behind a password are kept out of that API too (`Protected_Entries`).
 - The room on the front page shows six particular lamps. `inc/room-lamps.php` ties them to the
@@ -93,20 +102,28 @@ Needs Docker, Node 22.22.2+ or 24.15+, and Composer. On a server: PHP 8.1+ with 
 
 ## The room on the front page
 
-The room was rendered in Blender seven times, each time with one light on. The block adds
-the layers up in linear light on a WebGL canvas, so a switch is a weight and a colour of light is a
-tint. Without a graphics card the visitor gets a picture of the lit room and painting starts with the
-first click; without WebGL or scripts the picture stays.
+The room was rendered in Blender seven times, each time with one light on: the six lamps, and dusk
+behind the window. The block adds these layers up in linear light on a WebGL canvas, so a switch is a
+weight and a colour of light is a tint.
+
+- Without a graphics card the visitor first gets a picture of the lit room; painting starts with the first
+  click.
+- Without WebGL or scripts the picture stays.
 
 The layers are AVIF files stored as RGB, not YUV: browsers round YUV differently and dark walls
 turn pink in steps. Each holds the cube root of light divided by its peak (`room.json`).
 
 ## Deploy
 
+On your computer build the blocks and compile the translations. The compiler is WP-CLI, which lives in the
+local environment, so that has to run:
+
     npm ci && npm run build
     npm run env:start && npm run i18n:compile
 
-1. Install WordPress under its final `https` address: the seed writes full addresses of photos.
+Then on the server:
+
+1. Install WordPress under its final `https` address: the script that fills the demo writes full addresses of photos.
 2. `wp language core install pl_PL --activate` and `wp rewrite structure '/%postname%/'`. On Apache add
    WordPress's standard `.htaccess`.
 3. Upload `wp-content/themes/klosz` and `wp-content/plugins/klosz-katalog` without their `src`
@@ -123,5 +140,5 @@ old files until it changes.
 
 ## Licence
 
-GPL-2.0-or-later, see `LICENSE`. Fonts, the tone curve and the furniture in the pictures come from others:
+GPL-2.0-or-later, see `LICENSE`. The fonts, the furniture in the pictures and the curve that turns light into screen colours come from others:
 `wp-content/themes/klosz/THIRD-PARTY.md`.
