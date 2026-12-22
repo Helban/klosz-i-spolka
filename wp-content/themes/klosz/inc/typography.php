@@ -19,10 +19,19 @@ function klosz_tie_words( string $html ): string {
 
 	foreach ( $parts as $index => $part ) {
 		if ( '' !== $part && '<' !== $part[0] ) {
-			// Twice, because in "i w domu" the first match takes the space the second one needs.
-			$part            = preg_replace( '/(^|[\s(„])([aiouwzAIOUWZ]) (?=\S)/u', "$1$2\u{00A0}", $part );
-			$part            = preg_replace( '/(^|[\s\x{00A0}(„])([aiouwzAIOUWZ]) (?=\S)/u', "$1$2\u{00A0}", $part );
-			$parts[ $index ] = preg_replace( '/(\d) (?=(?:cm|m|kg|K|W|zł|lat|metr\w*|tygodni\w*)\b|\d{3}\b)/u', "$1\u{00A0}", $part );
+			$tied = preg_replace(
+				array(
+					// Twice, because in "i w domu" the first match takes the space the second one needs.
+					'/(^|[\s(„])([aiouwzAIOUWZ]) (?=\S)/u',
+					'/(^|[\s\x{00A0}(„])([aiouwzAIOUWZ]) (?=\S)/u',
+					'/(\d) (?=(?:cm|m|kg|K|W|zł|lat|metr\w*|tygodni\w*)\b|\d{3}\b)/u',
+				),
+				array( "$1$2\u{00A0}", "$1$2\u{00A0}", "$1\u{00A0}" ),
+				$part
+			);
+
+			// Null for text in a broken encoding, which is still better shown as it is.
+			$parts[ $index ] = $tied ?? $part;
 		}
 	}
 

@@ -66,4 +66,18 @@ class Test_Catalogue_Headings extends Catalogue_Test_Case {
 
 		$this->assertStringStartsWith( 'Pendant lamps', wp_get_document_title() );
 	}
+
+	public function test_heading_keeps_signs_that_mean_something_in_patterns(): void {
+		wp_insert_term(
+			'Cheap',
+			Lamps::KIND,
+			array(
+				'slug'        => 'tanie',
+				'description' => 'Up to $100 or \\\\1',
+			)
+		);
+		$this->go_to( home_url( '/lampy/?rodzaj=tanie' ) );
+
+		$this->assertStringContainsString( '>Up to $100 or \\1</h1>', do_blocks( '<!-- wp:query-title {"type":"archive","showPrefix":false} /-->' ) );
+	}
 }

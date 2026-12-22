@@ -71,10 +71,35 @@ class Test_Page_Meta extends Catalogue_Test_Case {
 		$author_id = self::factory()->user->create( array( 'role' => 'editor' ) );
 		self::factory()->post->create( array( 'post_author' => $author_id ) );
 		$this->go_to( home_url( '/?author=' . $author_id ) );
-		remove_action( 'template_redirect', 'redirect_canonical' );
 		do_action( 'template_redirect' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
 
 		$this->assertTrue( is_404() );
 		$this->assertFalse( apply_filters( 'wp_sitemaps_add_provider', new WP_Sitemaps_Users(), 'users' ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
+	}
+
+	public function test_password_protected_lamp_tells_nothing(): void {
+		$lamp_id = $this->create_lamp( 'Prototype', array( Lamps::PRICE => 4321 ) );
+		wp_update_post(
+			array(
+				'ID'            => $lamp_id,
+				'post_excerpt'  => '',
+				'post_content'  => '<p>Wholesale price inside.</p>',
+				'post_password' => 'secret',
+			)
+		);
+		$head = $this->head_at( get_permalink( $lamp_id ) );
+		$GLOBALS['wp_query']->the_post();
+		$body = do_blocks( '<!-- wp:klosz/lamp-details /--><!-- wp:klosz/lamp-details {"display":"price"} /-->' );
+
+		$this->assertStringNotContainsString( 'Wholesale', $head );
+		$this->assertStringNotContainsString( '4321', $head );
+		$this->assertSame( '', trim( $body ) );
+	}
+
+	public function test_visitor_cannot_list_accounts_but_the_editor_can(): void {
+		$this->assertArrayNotHasKey( '/wp/v2/users', apply_filters( 'rest_endpoints', array( '/wp/v2/users' => array() ) ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'editor' ) ) );
+		$this->assertArrayHasKey( '/wp/v2/users', apply_filters( 'rest_endpoints', array( '/wp/v2/users' => array() ) ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
 	}
 }

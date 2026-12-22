@@ -59,7 +59,7 @@ final class Lamp_Filters {
 		$kind = self::text( $parameters, self::KIND );
 
 		return new self(
-			term_exists( $kind, Lamps::KIND ) ? $kind : '',
+			get_term_by( 'slug', $kind, Lamps::KIND ) ? $kind : '',
 			self::one_of( self::text( $parameters, self::POWER ), array_keys( self::POWER_RANGES ) ),
 			self::one_of( self::text( $parameters, self::COLOUR ), array_map( 'strval', Lamps::COLOURS ) ),
 			self::one_of( self::text( $parameters, self::DIAMETER ), array_keys( self::DIAMETER_RANGES ) )
@@ -70,37 +70,30 @@ final class Lamp_Filters {
 	 * The same choice with one filter changed.
 	 *
 	 * @param string $name   Parameter name.
-	 * @param string $choice New value, or '' for "any".
+	 * @param string $choice Value the form offers, or '' for "any".
 	 */
 	public function with( string $name, string $choice ): self {
-		return self::from_parameters(
-			array(
-				self::KIND     => $this->kind,
-				self::POWER    => $this->power,
-				self::COLOUR   => $this->colour,
-				self::DIAMETER => $this->diameter,
-				$name          => $choice,
-			)
+		return new self(
+			self::KIND === $name ? $choice : $this->kind,
+			self::POWER === $name ? $choice : $this->power,
+			self::COLOUR === $name ? $choice : $this->colour,
+			self::DIAMETER === $name ? $choice : $this->diameter
 		);
 	}
 
 	/**
-	 * Whether any published lamp meets the choice.
+	 * Whether a lamp meets the choice. Says the same as tax_query() and meta_query() together, but
+	 * about a lamp already loaded, so the form can test every option without a query for each.
+	 *
+	 * @param int $lamp_id Post ID of the lamp.
 	 */
-	public function find_anything(): bool {
-		// phpcs:disable WordPress.DB.SlowDBQuery -- A catalogue of tens of lamps, and WordPress caches the answer.
-		$found = get_posts(
-			array(
-				'post_type'      => Lamps::POST_TYPE,
-				'posts_per_page' => 1,
-				'fields'         => 'ids',
-				'tax_query'      => $this->tax_query(),
-				'meta_query'     => $this->meta_query(),
-			)
-		);
-		// phpcs:enable
+	public function accept( int $lamp_id ): bool {
+		$colours = Fields::repeated( $lamp_id, Lamps::COLOUR );
 
-		return array() !== $found;
+		return ( '' === $this->kind || in_array( $this->kind, self::kinds_of( $lamp_id ), true ) )
+			&& ( '' === $this->colour || in_array( (int) $this->colour, $colours, true ) )
+			&& ( '' === $this->power || self::is_between( $lamp_id, Lamps::POWER, self::POWER_RANGES[ $this->power ] ) )
+			&& ( '' === $this->diameter || self::is_between( $lamp_id, Lamps::DIAMETER, self::DIAMETER_RANGES[ $this->diameter ] ) );
 	}
 
 	/**
@@ -195,6 +188,40 @@ final class Lamp_Filters {
 			'compare' => 'BETWEEN',
 			'type'    => 'DECIMAL(10,1)',
 		);
+	}
+
+	/**
+	 * Whether a lamp's number lies in a range.
+	 *
+	 * @param int                       $lamp_id Post ID of the lamp.
+	 * @param string                    $field   Meta key.
+	 * @param array{0: float, 1: float} $range   Lowest and highest accepted number.
+	 */
+	private static function is_between( int $lamp_id, string $field, array $range ): bool {
+		$number = round( (float) get_post_meta( $lamp_id, $field, true ), 1 );
+
+		return $number >= $range[0] && $number <= $range[1];
+	}
+
+	/**
+	 * Slugs of the lamp's kinds and of the kinds they belong to.
+	 *
+	 * @param int $lamp_id Post ID of the lamp.
+	 * @return array<string>
+	 */
+	private static function kinds_of( int $lamp_id ): array {
+		$slugs = array();
+		$terms = get_the_terms( $lamp_id, Lamps::KIND );
+
+		foreach ( is_array( $terms ) ? $terms : array() as $kind ) {
+			$slugs[] = $kind->slug;
+
+			foreach ( get_ancestors( $kind->term_id, Lamps::KIND, 'taxonomy' ) as $parent_id ) {
+				$slugs[] = get_term( $parent_id, Lamps::KIND )->slug;
+			}
+		}
+
+		return $slugs;
 	}
 
 	/**

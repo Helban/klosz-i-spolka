@@ -37,6 +37,7 @@ final class Plugin {
 		( new Catalogue_Headings() )->register();
 		( new Page_Meta() )->register();
 		( new Photos() )->register();
+		( new Account_Names() )->register();
 		( new Lamp_Columns() )->register();
 
 		register_activation_hook(

@@ -15,12 +15,10 @@ final class Page_Meta {
 	private const DESCRIPTION_WORDS = 30;
 
 	/**
-	 * Hooks into the page head and the sitemap.
+	 * Hooks into the page head.
 	 */
 	public function register(): void {
 		add_action( 'wp_head', $this->print_tags( ... ), 5 );
-		add_filter( 'wp_sitemaps_add_provider', $this->leave_users_out( ... ), 10, 2 );
-		add_action( 'template_redirect', $this->hide_author_pages( ... ) );
 	}
 
 	/**
@@ -61,7 +59,7 @@ final class Page_Meta {
 
 		echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
 
-		if ( is_singular( Lamps::POST_TYPE ) ) {
+		if ( is_singular( Lamps::POST_TYPE ) && ! post_password_required() ) {
 			$this->print_product( $description, $picture[0] ?? '' );
 		}
 	}
@@ -93,6 +91,10 @@ final class Page_Meta {
 	private function description(): string {
 		if ( is_front_page() ) {
 			return get_bloginfo( 'description' );
+		}
+
+		if ( is_singular() && post_password_required() ) {
+			return '';
 		}
 
 		if ( is_singular() ) {
@@ -148,7 +150,7 @@ final class Page_Meta {
 		$product = array(
 			'@context'    => 'https://schema.org',
 			'@type'       => 'Product',
-			'name'        => get_the_title(),
+			'name'        => html_entity_decode( get_the_title(), ENT_QUOTES | ENT_HTML5 ),
 			'description' => $description,
 			'image'       => $picture,
 			'brand'       => array(
@@ -170,27 +172,5 @@ final class Page_Meta {
 			wp_json_encode( array_filter( $product ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ),
 			array( 'type' => 'application/ld+json' )
 		);
-	}
-
-	/**
-	 * Keeps account names out of the sitemap.
-	 *
-	 * @param mixed  $provider Sitemap provider.
-	 * @param string $name     Its name.
-	 * @return mixed
-	 */
-	private function leave_users_out( mixed $provider, string $name ): mixed {
-		return 'users' === $name ? false : $provider;
-	}
-
-	/**
-	 * A company site has no pages about its authors.
-	 */
-	private function hide_author_pages(): void {
-		if ( is_author() ) {
-			$GLOBALS['wp_query']->set_404();
-			status_header( 404 );
-			nocache_headers();
-		}
 	}
 }

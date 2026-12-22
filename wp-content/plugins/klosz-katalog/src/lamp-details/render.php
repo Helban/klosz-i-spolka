@@ -12,7 +12,13 @@ namespace Klosz;
 
 defined( 'ABSPATH' ) || exit;
 
-$klosz_lamp    = new Lamp_Data( (int) ( $block->context['postId'] ?? get_the_ID() ) );
+$klosz_lamp_id = (int) ( $block->context['postId'] ?? get_the_ID() );
+
+if ( post_password_required( $klosz_lamp_id ) ) {
+	return;
+}
+
+$klosz_lamp    = new Lamp_Data( $klosz_lamp_id );
 $klosz_wrapper = get_block_wrapper_attributes( array( 'class' => 'is-' . $attributes['display'] ) );
 
 if ( 'table' === $attributes['display'] ) {

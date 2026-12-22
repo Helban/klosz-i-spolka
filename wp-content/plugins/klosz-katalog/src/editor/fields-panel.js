@@ -1,4 +1,5 @@
 import { Flex } from '@wordpress/components';
+import { useViewportMatch } from '@wordpress/compose';
 import { useRegistry } from '@wordpress/data';
 import {
 	PluginDocumentSettingPanel,
@@ -41,9 +42,12 @@ const useOpenAtFirst = ( panel ) => {
  */
 const useOpenSidebar = () => {
 	const { select, dispatch } = useRegistry();
+	// On a phone the sidebar covers the whole lamp.
+	const hasRoom = useViewportMatch( 'medium' );
 
 	useEffect( () => {
 		if (
+			hasRoom &&
 			! select( INTERFACE_STORE ).getActiveComplementaryArea( 'core' )
 		) {
 			dispatch( INTERFACE_STORE ).enableComplementaryArea(
@@ -51,7 +55,7 @@ const useOpenSidebar = () => {
 				'edit-post/document'
 			);
 		}
-	}, [ dispatch, select ] );
+	}, [ dispatch, hasRoom, select ] );
 };
 
 /**

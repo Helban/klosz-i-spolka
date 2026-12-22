@@ -40,8 +40,8 @@ function klosz_room_lamps(): array {
 			}
 
 			return array(
-				'name'  => get_the_title( $post ),
-				'price' => ( new Klosz\Lamp_Data( $post->ID ) )->price(),
+				'name'  => html_entity_decode( get_the_title( $post ), ENT_QUOTES | ENT_HTML5 ),
+				'price' => post_password_required( $post ) ? '' : ( new Klosz\Lamp_Data( $post->ID ) )->price(),
 				'url'   => get_permalink( $post ),
 			);
 		},

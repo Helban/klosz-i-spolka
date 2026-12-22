@@ -10,10 +10,22 @@ const addressOf = ( form ) => {
 	return address.href;
 };
 
+// "Pendant lamps, 5 lamps" instead of "page loaded". Said aloud even when the number stays the
+// same, which a live region in the page would pass over.
+function* announceList() {
+	const { speak } = yield import( '@wordpress/a11y' );
+	speak(
+		[ 'h1', '.wp-block-query p:not(:empty)' ]
+			.map( ( text ) => document.querySelector( text )?.textContent )
+			.filter( Boolean )
+			.join( ', ' )
+	);
+}
+
 function* open( address ) {
 	const { actions } = yield import( '@wordpress/interactivity-router' );
-	// The number of lamps announces itself; "page loaded" would only talk over it.
 	yield actions.navigate( address, { screenReaderAnnouncement: false } );
+	yield* announceList();
 }
 
 // Whether the visitor changed anything since the server printed the form.

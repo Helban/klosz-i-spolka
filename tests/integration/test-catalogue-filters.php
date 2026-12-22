@@ -6,7 +6,9 @@
  */
 
 use Klosz\Catalogue;
+use Klosz\Lamp_Filters;
 use Klosz\Lamps;
+use Klosz\Offered_Choices;
 
 /**
  * Filters read from the address.
@@ -115,5 +117,39 @@ class Test_Catalogue_Filters extends Catalogue_Test_Case {
 		$this->lamps_at( 'moc=do-10' );
 
 		$this->assertCount( 4, get_posts( array( 'post_type' => Lamps::POST_TYPE, 'suppress_filters' => false ) ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- Short query.
+	}
+
+	/**
+	 * The form decides about its options without asking the database for each; it has to reach the
+	 * same verdict as the list itself.
+	 */
+	public function test_form_and_list_agree_about_every_pair_of_choices(): void {
+		$kind = get_term_by( 'slug', 'wiszace', Lamps::KIND );
+		wp_insert_term( 'rzedowe', Lamps::KIND, array( 'parent' => $kind->term_id ) );
+		$this->create_lamp( 'Row', array( Lamps::POWER => 30 ), array( 4000 ), 'rzedowe' );
+		$choices   = array(
+			Lamp_Filters::KIND     => array( 'wiszace', 'kinkiety', 'rzedowe' ),
+			Lamp_Filters::POWER    => array_keys( Lamp_Filters::power_labels() ),
+			Lamp_Filters::COLOUR   => array_map( 'strval', Lamps::COLOURS ),
+			Lamp_Filters::DIAMETER => array_keys( Lamp_Filters::diameter_labels() ),
+		);
+		$dead_ends = 0;
+
+		foreach ( $choices as $first_name => $first_choices ) {
+			foreach ( $first_choices as $first ) {
+				foreach ( array_diff_key( $choices, array( $first_name => true ) ) as $second_name => $second_choices ) {
+					foreach ( $second_choices as $second ) {
+						$offered     = new Offered_Choices( Lamp_Filters::from_parameters( array( $first_name => $first ) ) );
+						$is_dead_end = $offered->is_dead_end( $second_name, $second );
+						$query       = "{$first_name}={$first}&{$second_name}={$second}";
+
+						$this->assertSame( array() === $this->lamps_at( $query ), $is_dead_end, $query );
+						$dead_ends += (int) $is_dead_end;
+					}
+				}
+			}
+		}
+
+		$this->assertGreaterThan( 10, $dead_ends );
 	}
 }

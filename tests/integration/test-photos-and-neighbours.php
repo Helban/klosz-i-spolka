@@ -20,13 +20,16 @@ class Test_Photos_And_Neighbours extends Catalogue_Test_Case {
 		$project_id = self::factory()->post->create(
 			array(
 				'post_type'    => Projects::POST_TYPE,
-				'post_content' => '<!-- wp:gallery --><figure><!-- wp:image {"id":' . $photo_id . ',"sizeSlug":"large"} --><figure></figure><!-- /wp:image --></figure><!-- /wp:gallery -->',
+				'post_content' => '<!-- wp:gallery --><figure><!-- wp:image {"lightbox":{"enabled":true},"id":' . $photo_id . ',"sizeSlug":"large"} --><figure></figure><!-- /wp:image --></figure><!-- /wp:gallery -->',
 			)
 		);
 		$page_id    = self::factory()->post->create( array( 'post_content' => get_post_field( 'post_content', $project_id ) ) );
 
 		$this->assertSame( $photo_id, get_post_thumbnail_id( $project_id ) );
 		$this->assertSame( 0, get_post_thumbnail_id( $page_id ) );
+
+		set_current_screen( 'edit-post' );
+		$this->assertSame( 0, get_post_thumbnail_id( $project_id ), 'The dashboard says the photo is missing.' );
 	}
 
 	public function test_lamp_without_a_photo_keeps_its_place_in_the_list(): void {

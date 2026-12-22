@@ -70,10 +70,11 @@ export class Stage {
 	 * Starts painting, also after the browser took the graphics card away and gave it back.
 	 *
 	 * @param {WebGLRenderingContext} gl Canvas context.
+	 * @return {Promise<boolean>} Whether the room is on the canvas.
 	 */
-	async paintWith( gl ) {
+	paintWith( gl ) {
 		this.#painter = createPainter( gl );
-		await this.#showScene();
+		return this.#showScene();
 	}
 
 	stop() {
@@ -145,19 +146,32 @@ export class Stage {
 	}
 
 	async #showScene() {
-		const name = this.#wantedScene();
-		const pictures = await Promise.all(
+		const painter = this.#painter;
+		let name;
+		let pictures;
+		do {
+			name = this.#wantedScene();
+			pictures = await this.#loadLayers( name );
+			// Turned to the other side while the pictures were on their way.
+		} while ( name !== this.#wantedScene() );
+		// The browser may have taken the graphics card away in the meantime.
+		if ( painter !== this.#painter ) {
+			return false;
+		}
+		uploadLayers( painter, pictures );
+		this.#scene = this.#describe( name );
+		this.fit();
+		// Lamps may have been switched before there was a picture to show it.
+		this.refresh();
+		return true;
+	}
+
+	#loadLayers( name ) {
+		return Promise.all(
 			LAYERS.map( ( layer ) =>
 				loadPicture( `${ this.address }/${ name }/${ layer }.avif` )
 			)
 		);
-		// Turned back, or lost the graphics card, while the pictures were on their way.
-		if ( name !== this.#wantedScene() || ! this.#painter ) {
-			return;
-		}
-		uploadLayers( this.#painter, pictures );
-		this.#scene = this.#describe( name );
-		this.fit();
 	}
 
 	#paint() {

@@ -60,13 +60,12 @@ const changeWarmth = () => {
 // Tells which lamp was touched and leads to its page.
 const introduce = ( name ) => {
 	const lamp = catalogue[ name ];
-	if ( ! lamp.url ) {
-		return;
+	const title = document.createElement( lamp.url ? 'a' : 'span' );
+	title.textContent = lamp.name;
+	if ( lamp.url ) {
+		title.href = lamp.url;
 	}
-	const link = document.createElement( 'a' );
-	link.href = lamp.url;
-	link.textContent = lamp.name;
-	hint.replaceChildren( link, lamp.price ? `, ${ lamp.price }` : '' );
+	hint.replaceChildren( title, lamp.price ? `, ${ lamp.price }` : '' );
 };
 
 const lightUp = () => {
@@ -84,23 +83,37 @@ const endWelcome = () => {
 };
 
 const paintWith = async ( gl ) => {
-	await stage.paintWith( gl );
-	room.classList.add( 'is-painted' );
+	if ( await stage.paintWith( gl ) ) {
+		room.classList.add( 'is-painted' );
+	}
 };
 
-const showStillPicture = () => {
+const showStillPicture = async () => {
 	room.classList.remove( 'is-painted' );
+	const litRoom = room.querySelector( '.is-lit img' );
+	litRoom.loading = 'eager';
+	// The room at dusk stays until the other picture is here.
+	await litRoom.decode();
 	room.classList.add( 'is-still' );
 };
 
-// A finger that lands on the slider to scroll the page must not change the colour.
+// A finger that lands on the slider to scroll the page must change neither colour nor lamps.
 const ignoreScrollingFingers = () => {
-	let before = warmth.value;
+	let before;
 	warmth.addEventListener( 'pointerdown', () => {
-		before = warmth.value;
+		before = {
+			kelvin: warmth.value,
+			// During the welcome the lamps still dark are about to light up.
+			lit: LAMPS.filter(
+				( name ) => welcome.length || stage.lamps.get( name ).on
+			),
+		};
 	} );
 	warmth.addEventListener( 'pointercancel', () => {
-		warmth.value = before;
+		warmth.value = before.kelvin;
+		LAMPS.forEach( ( name ) =>
+			switchLamp( name, before.lit.includes( name ) )
+		);
 		changeWarmth();
 	} );
 };

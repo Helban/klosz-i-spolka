@@ -12,6 +12,7 @@ defined( 'ABSPATH' ) || exit;
 wp_interactivity_state( 'klosz/lamp-filters', array( 'answersAtOnce' => false ) );
 
 $klosz_filters = Catalogue::current_filters();
+$klosz_offered = new Offered_Choices( $klosz_filters );
 $klosz_address = get_post_type_archive_link( Lamps::POST_TYPE );
 $klosz_kinds   = get_terms( array( 'taxonomy' => Lamps::KIND ) );
 $klosz_kinds   = is_wp_error( $klosz_kinds ) ? array() : wp_list_pluck( $klosz_kinds, 'name', 'slug' );
@@ -47,7 +48,7 @@ $klosz_selects = array(
 						name="<?php echo esc_attr( Lamp_Filters::KIND ); ?>"
 						value="<?php echo esc_attr( $klosz_slug ); ?>"
 						<?php checked( $klosz_filters->kind, $klosz_slug ); ?>
-						<?php disabled( '' !== $klosz_slug && $klosz_slug !== $klosz_filters->kind && ! $klosz_filters->with( Lamp_Filters::KIND, $klosz_slug )->find_anything() ); ?>
+						<?php disabled( '' !== $klosz_slug && $klosz_slug !== $klosz_filters->kind && $klosz_offered->is_dead_end( Lamp_Filters::KIND, $klosz_slug ) ); ?>
 					>
 					<span><?php echo esc_html( $klosz_name ); ?></span>
 				</label>
@@ -62,7 +63,7 @@ $klosz_selects = array(
 						<option
 							value="<?php echo esc_attr( $klosz_key ); ?>"
 							<?php selected( $klosz_chosen, (string) $klosz_key ); ?>
-							<?php disabled( (string) $klosz_key !== $klosz_chosen && ! $klosz_filters->with( $klosz_name, (string) $klosz_key )->find_anything() ); ?>
+							<?php disabled( (string) $klosz_key !== $klosz_chosen && $klosz_offered->is_dead_end( $klosz_name, (string) $klosz_key ) ); ?>
 						>
 							<?php echo esc_html( $klosz_text ); ?>
 						</option>

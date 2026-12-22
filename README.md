@@ -50,7 +50,9 @@ Needs Docker, Node 22.22.2+ or 24.15+, and Composer.
   has 0, so it starts at the top; the seed numbers its lamps 10, 20, 30.
 - Each kind has an indexable page (`/rodzaj-lamp/wiszace/`) with the same catalogue. The kind's
   description is that page's heading ("Lampy wiszące"); its name is the short label in the filters.
-- Filters that would find nothing are disabled, so a visitor cannot click into an empty list.
+- Filters that would find nothing are disabled, so a visitor cannot click into an empty list. The form
+  decides that in PHP (`Lamp_Filters::accept()`), the list in SQL; a test compares the two.
+- Account names are kept out of the sitemap, author pages and the public REST API (`Account_Names`).
 - The room on the front page shows six particular lamps. `inc/room-lamps.php` ties them to the
   catalogue by slug; a lamp the owner deletes keeps a plain description there and loses its link.
 - The menu is an ordinary navigation the owner edits; the header shows the newest one.

@@ -30,46 +30,46 @@ msgstr "https://helban.dev"
 
 #. translators: %s: colour temperature in kelvins.
 #. translators: %s: colour temperatures in kelvins, separated by commas.
-#: build/lamp-filters/render.php:22
+#: build/lamp-filters/render.php:23
 #: includes/class-lamp-data.php:84
 #, php-format
 msgid "%s K"
 msgstr "%s K"
 
 #. translators: %s: power in watts.
-#: build/lamp-filters/render.php:26
+#: build/lamp-filters/render.php:27
 #: includes/class-lamp-data.php:47
 msgid "Power"
 msgstr "Moc"
 
-#: build/lamp-filters/render.php:27
+#: build/lamp-filters/render.php:28
 #: includes/class-lamp-data.php:48
 #: build/editor/index.js:1
 msgid "Colour of light"
 msgstr "Barwa światła"
 
-#: build/lamp-filters/render.php:28
+#: build/lamp-filters/render.php:29
 #: includes/class-lamp-data.php:50
 msgid "Diameter"
 msgstr "Średnica"
 
-#: build/lamp-filters/render.php:42
+#: build/lamp-filters/render.php:43
 msgid "Kind"
 msgstr "Rodzaj"
 
-#: build/lamp-filters/render.php:43
+#: build/lamp-filters/render.php:44
 msgid "All"
 msgstr "Wszystkie"
 
-#: build/lamp-filters/render.php:60
+#: build/lamp-filters/render.php:61
 msgid "any"
 msgstr "dowolna"
 
-#: build/lamp-filters/render.php:74
+#: build/lamp-filters/render.php:75
 msgid "Clear filters"
 msgstr "Wyczyść filtry"
 
-#: build/lamp-filters/render.php:76
+#: build/lamp-filters/render.php:77
 #: build/lamp-details/index.js:1
 msgid "Show"
 msgstr "Pokaż"
@@ -92,7 +92,7 @@ msgid "Lamps"
 msgstr "Lampy"
 
 #. translators: %d: number of lamps.
-#: includes/class-catalogue-headings.php:82
+#: includes/class-catalogue-headings.php:87
 #, php-format
 msgid "%d lamp"
 msgid_plural "%d lamps"
@@ -197,27 +197,27 @@ msgstr "średnica %s cm"
 msgid "%s cm"
 msgstr "%s cm"
 
-#: includes/class-lamp-filters.php:165
+#: includes/class-lamp-filters.php:158
 msgid "up to 10 W"
 msgstr "do 10 W"
 
-#: includes/class-lamp-filters.php:166
+#: includes/class-lamp-filters.php:159
 msgid "10 to 20 W"
 msgstr "10–20 W"
 
-#: includes/class-lamp-filters.php:167
+#: includes/class-lamp-filters.php:160
 msgid "over 20 W"
 msgstr "ponad 20 W"
 
-#: includes/class-lamp-filters.php:178
+#: includes/class-lamp-filters.php:171
 msgid "up to 20 cm"
 msgstr "do 20 cm"
 
-#: includes/class-lamp-filters.php:179
+#: includes/class-lamp-filters.php:172
 msgid "20 to 40 cm"
 msgstr "20–40 cm"
 
-#: includes/class-lamp-filters.php:180
+#: includes/class-lamp-filters.php:173
 msgid "over 40 cm"
 msgstr "ponad 40 cm"
 
@@ -349,20 +349,20 @@ msgid "Back to the kinds"
 msgstr "Wróć do rodzajów"
 
 #. translators: 1: heading of the catalogue page, 2: site description.
-#: includes/class-page-meta.php:107
+#: includes/class-page-meta.php:109
 #, php-format
 msgid "%1$s with prices, sizes and colours of light. %2$s."
 msgstr "%1$s z cenami, wymiarami i barwą światła. %2$s."
 
-#: includes/class-page-meta.php:113
+#: includes/class-page-meta.php:115
 msgid "Places we made lamps for, with the list of lamps used in each."
 msgstr "Miejsca, dla których zrobiliśmy lampy, z listą lamp użytych w każdym."
 
-#: includes/class-photos.php:58
+#: includes/class-photos.php:67
 msgid "Photo coming soon"
 msgstr "Zdjęcie wkrótce"
 
-#: includes/class-plugin.php:81
+#: includes/class-plugin.php:82
 msgid "The lamp catalogue is incomplete on this server: its build directory is missing."
 msgstr "Katalog lamp jest na tym serwerze niekompletny: brakuje jego katalogu build."
 

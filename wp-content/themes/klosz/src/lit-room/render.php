@@ -63,15 +63,17 @@ $klosz_alt   = 'Pokój o zmierzchu: skórzany fotel z lampą do czytania, okrąg
 	</div>
 	<div class="lit-room__words">
 		<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered inner blocks. ?>
-		<p class="lit-room__hint" data-hint>Kliknij lampę i zobacz, co zmienia w pokoju.</p>
 	</div>
+	<div class="lit-room__lamps" role="group" aria-label="Lampy w pokoju">
 	<?php foreach ( $klosz_lamps as $klosz_slug => $klosz_lamp ) : ?>
 		<button class="lit-room__lamp" type="button" data-lamp="<?php echo esc_attr( $klosz_slug ); ?>" aria-pressed="false" hidden><span><?php echo esc_html( $klosz_lamp['name'] ); ?></span></button>
 	<?php endforeach; ?>
+	</div>
+	<p class="lit-room__hint" data-hint aria-live="polite">Kliknij lampę i zobacz, co zmienia w pokoju.</p>
 	<div class="lit-room__dials">
 		<div class="lit-room__warmth">
 			<p><label for="lit-room-warmth">Barwa światła</label><output for="lit-room-warmth" data-warmth-output>2700 K, jak żarówka</output></p>
-			<input id="lit-room-warmth" type="range" min="2200" max="4000" step="100" value="2700" data-warmth>
+			<input id="lit-room-warmth" type="range" min="2200" max="4000" step="100" value="2700" autocomplete="off" data-warmth>
 		</div>
 		<button class="lit-room__all" type="button" data-all>Zapal wszystkie</button>
 		<a class="lit-room__go wp-element-button" href="<?php echo esc_url( $klosz_go ); ?>"><?php echo esc_html( $attributes['buttonText'] ); ?></a>

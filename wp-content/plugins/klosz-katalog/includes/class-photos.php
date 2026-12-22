@@ -31,13 +31,22 @@ final class Photos {
 	 * @param int|WP_Post|null $post     Post.
 	 */
 	private function use_first_photo_of_the_text( int|false $photo_id, int|WP_Post|null $post ): int|false {
+		// In the dashboard the owner has to see that the main photo is still missing.
+		if ( is_admin() || wp_is_serving_rest_request() ) {
+			return $photo_id;
+		}
+
 		$post = get_post( $post );
 
 		if ( $photo_id || ! $post || ! in_array( $post->post_type, array( Lamps::POST_TYPE, Projects::POST_TYPE ), true ) ) {
 			return $photo_id;
 		}
 
-		return preg_match( '/<!-- wp:image \{[^}]*"id":(\d+)/', $post->post_content, $found ) ? (int) $found[1] : $photo_id;
+		if ( ! preg_match( '/<!-- wp:image (\{.*?\}) -->/', $post->post_content, $image ) ) {
+			return $photo_id;
+		}
+
+		return json_decode( $image[1], true )['id'] ?? $photo_id;
 	}
 
 	/**

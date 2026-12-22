@@ -64,7 +64,12 @@ final class Catalogue_Headings {
 		$tag->set_attribute( 'data-wp-interactive', 'klosz/lamp-filters' );
 		$tag->set_attribute( 'data-wp-router-region', 'klosz/heading' );
 
-		return preg_replace( '/>[^<]*</', '>' . esc_html( self::heading() ) . '<', $tag->get_updated_html(), 1 );
+		return preg_replace_callback(
+			'/>[^<]*</',
+			static fn (): string => '>' . esc_html( self::heading() ) . '<',
+			$tag->get_updated_html(),
+			1
+		);
 	}
 
 	/**
@@ -81,7 +86,7 @@ final class Catalogue_Headings {
 		/* translators: %d: number of lamps. */
 		$text = $count ? sprintf( _n( '%d lamp', '%d lamps', $count, 'klosz-katalog' ), $count ) : '';
 
-		return sprintf( '<p class="wp-block-query-total" role="status">%s</p>', esc_html( $text ) );
+		return sprintf( '<p class="wp-block-query-total">%s</p>', esc_html( $text ) );
 	}
 
 	/**

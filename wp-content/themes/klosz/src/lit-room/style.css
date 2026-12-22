@@ -5,7 +5,7 @@
 
 	position: relative;
 	display: grid;
-	grid-template-rows: auto 1fr auto;
+	grid-template-rows: auto auto 1fr auto;
 	min-height: clamp(32rem, 100svh, max(68rem, 40vw));
 	overflow: hidden;
 }
@@ -87,12 +87,28 @@
 }
 
 .lit-room__hint {
+	position: relative;
+	z-index: 1;
+	grid-row: 2;
 	min-height: 1.6em;
-	margin-top: 0.75rem !important;
+	margin: 0.75rem 0 0;
+	padding-inline: var(--side);
 	color: var(--wp--preset--color--glow);
 }
 
+/* The paragraph is as wide as the room; only its link should catch clicks. */
+.lit-room__hint,
+.lit-room__words {
+	pointer-events: none;
+}
+
+.lit-room__hint > a,
+.lit-room__words > * {
+	pointer-events: auto;
+}
+
 /* Nothing to click until the lamps answer. */
+.wp-block-klosz-lit-room:not(.is-live) .lit-room__lamps,
 .wp-block-klosz-lit-room:not(.is-live) .lit-room__hint,
 .wp-block-klosz-lit-room:not(.is-live) .lit-room__warmth,
 .wp-block-klosz-lit-room:not(.is-live) .lit-room__all {
@@ -100,9 +116,15 @@
 }
 
 /* Over the words: a lamp must answer even under a line of text. */
-.lit-room__lamp {
+.lit-room__lamps {
 	position: absolute;
 	z-index: 2;
+	top: 0;
+	left: 0;
+}
+
+.lit-room__lamp {
+	position: absolute;
 	padding: 0;
 	border: 0;
 	border-radius: 0.75rem;
@@ -147,7 +169,7 @@
 .lit-room__dials {
 	position: relative;
 	z-index: 3;
-	grid-row: 3;
+	grid-row: 4;
 	display: flex;
 	align-items: end;
 	gap: 1rem 2.5rem;
@@ -250,10 +272,6 @@
 		padding-top: 5.75rem;
 	}
 
-	.lit-room__words > .lit-room__hint {
-		max-width: none;
-	}
-
 	.lit-room__words > :is(h1, h2) {
 		font-size: clamp(1.625rem, 8.5vh, 3.25rem);
 	}
@@ -276,7 +294,7 @@
 		padding-top: 4.75rem;
 	}
 
-	.lit-room__words > p:not(.lit-room__hint) {
+	.lit-room__words > p {
 		display: none;
 	}
 }
@@ -285,7 +303,7 @@
 @media (max-aspect-ratio: 4 / 5) {
 
 	.wp-block-klosz-lit-room {
-		grid-template-rows: minmax(19rem, 1fr) auto auto;
+		grid-template-rows: minmax(19rem, 1fr) auto auto auto;
 		min-height: clamp(36rem, 100svh, 80rem);
 	}
 
@@ -319,7 +337,8 @@
 	}
 
 	.lit-room__hint {
-		margin-top: 0.25rem !important;
+		grid-row: 3;
+		margin-top: 0.25rem;
 	}
 
 	.lit-room__dials {
