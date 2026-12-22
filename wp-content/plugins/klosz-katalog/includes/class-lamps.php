@@ -51,6 +51,22 @@ final class Lamps {
 	}
 
 	/**
+	 * All published lamps in the owner's order, with their fields and kinds loaded.
+	 *
+	 * @return array<\WP_Post>
+	 */
+	public static function all(): array {
+		return get_posts(
+			array(
+				'post_type' => self::POST_TYPE,
+				'nopaging'  => true,
+				'orderby'   => 'menu_order title',
+				'order'     => 'ASC',
+			)
+		);
+	}
+
+	/**
 	 * Tells the owner what the first box is for.
 	 *
 	 * @param string   $placeholder WordPress's own placeholder.

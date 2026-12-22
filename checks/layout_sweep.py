@@ -26,6 +26,8 @@ PAGES = {
     "realizacja-ostatnia": "/realizacje/kacik-do-czytania/",
     "pracownia": "/pracownia/",
     "kontakt": "/kontakt/",
+    "kontakt-lampa": "/kontakt/?lampa=kopula-60",
+    "kontakt-wyslane": "/kontakt/?wyslane=1",
     "prywatnosc": "/polityka-prywatnosci/",
     "szukaj": "/?s=lampa",
     "nie-ma": "/nie-ma-takiej-strony/",

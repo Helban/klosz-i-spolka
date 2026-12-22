@@ -3,7 +3,7 @@
 Website of a fictional lamp maker: a block theme and a plugin with a catalogue the owner runs from
 the dashboard. A portfolio piece by [helban.dev](https://helban.dev); the company does not exist.
 
-Status: runs locally; the enquiry form and the public deployment are still to come.
+Status: runs locally; the public deployment is still to come.
 
 ## Run it locally
 
@@ -24,10 +24,12 @@ Needs Docker, Node 22.22.2+ or 24.15+, and Composer.
 | `wp-content/themes/klosz` | presentation: `theme.json`, templates, patterns, one CSS file per block |
 | `wp-content/themes/klosz/src/lit-room` | the room on the front page: WebGL that adds up light layers |
 | `wp-content/plugins/klosz-katalog/includes` | lamps, projects, their fields, the catalogue query |
+| `wp-content/plugins/klosz-katalog/includes/enquiries` | the enquiry form: receiving, keeping, mailing, deleting |
 | `wp-content/plugins/klosz-katalog/src` | blocks and the editor panels; `build/` is generated |
 | `content` | seed content: texts in `content.json`, photos, import script |
 | `design` | the rendered pictures and the scripts that make them |
-| `tests` | PHPUnit integration tests |
+| `tests/integration` | PHPUnit tests inside WordPress |
+| `tests/browser` | Playwright tests: a visitor's and the owner's way through the site |
 | `checks` | opens every page in fourteen window sizes and reports broken layout |
 
 ## Check it
@@ -35,6 +37,7 @@ Needs Docker, Node 22.22.2+ or 24.15+, and Composer.
     npm run lint && composer lint
     npm run env:test && composer test
     npm run test:js
+    npm run test:browser       # on the env:test site; first time: npx playwright install chromium-headless-shell
     python3 checks/layout_sweep.py http://localhost:8894 /tmp/sweep      # needs playwright
 
 ## Business rules and traps
@@ -55,6 +58,15 @@ Needs Docker, Node 22.22.2+ or 24.15+, and Composer.
 - Account names are kept out of the sitemap, author pages and the public REST API (`Account_Names`).
 - The room on the front page shows six particular lamps. `inc/room-lamps.php` ties them to the
   catalogue by slug; a lamp the owner deletes keeps a plain description there and loses its link.
+- An enquiry is saved first and mailed second, so a broken mail server loses nothing; the list in the
+  dashboard says which e-mails failed. The visitor gets no copy: a form that mails any address typed
+  into it is a tool for spammers.
+- The form works without scripts and redirects after sending. A robot that fills the hidden field is
+  thanked and ignored. One connection can send ten enquiries an hour.
+- Where the e-mails go and after how many days enquiries are deleted: Settings > General. The seed sets
+  7 days, because the demo is open to everybody and its privacy page promises that.
+- A lamp's button gets its address from the block binding `klosz/enquiry-address`: the page that
+  holds the form, with the lamp chosen.
 - The menu is an ordinary navigation the owner edits; the header shows the newest one.
 - Description, canonical address, link preview and product data come from `Page_Meta`. It stays quiet
   when Yoast or Rank Math is active.

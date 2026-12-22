@@ -1,0 +1,61 @@
+const { execFileSync } = require( 'node:child_process' );
+const path = require( 'node:path' );
+
+const { request } = require( '@playwright/test' );
+
+/**
+ * Turns the test site into the site the seed describes, in Polish.
+ */
+const seedSite = () => {
+	const steps = [
+		'wp language core install pl_PL',
+		'wp site switch-language pl_PL || true',
+		'wp plugin activate klosz-katalog',
+		'wp theme activate klosz',
+		"wp rewrite structure '/%postname%/' --hard",
+		'wp eval-file project/content/seed.php --user=admin',
+		// The editor greets a new user with a window that covers everything.
+		`wp user meta update admin wp_persisted_preferences '{"core/edit-post":{"welcomeGuide":false},"_modified":"2026-01-01T00:00:00.000Z"}' --format=json`,
+		// Enquiries of earlier runs, and the limit they count towards.
+		'wp post delete $(wp post list --post_type=klosz_enquiry --post_status=any,klosz_waiting,klosz_answered --format=ids) --force || true',
+		'wp transient delete --all',
+	];
+	execFileSync(
+		'npx',
+		[
+			'--no',
+			'wp-env',
+			'run',
+			'cli',
+			'--config=.wp-env.test.json',
+			'bash',
+			'-ec',
+			steps.join( '\n' ),
+		],
+		{ cwd: path.resolve( __dirname, '../..' ), stdio: 'pipe' }
+	);
+};
+
+/**
+ * Signs the owner in once; tests that need the dashboard start with this session.
+ *
+ * @param {string} site        Address of the test site.
+ * @param {string} sessionFile Where to keep the session.
+ */
+const signIn = async ( site, sessionFile ) => {
+	const browser = await request.newContext( { baseURL: site } );
+	await browser.get( '/wp-login.php' );
+	const dashboard = await browser.post( '/wp-login.php', {
+		form: { log: 'admin', pwd: 'password', redirect_to: '/wp-admin/' },
+	} );
+	if ( ! dashboard.url().includes( '/wp-admin/' ) ) {
+		throw new Error( `Could not sign in, stopped at ${ dashboard.url() }` );
+	}
+	await browser.storageState( { path: sessionFile } );
+	await browser.dispose();
+};
+
+module.exports = async ( { projects: [ { use } ], metadata } ) => {
+	seedSite();
+	await signIn( use.baseURL, metadata.ownerSession );
+};

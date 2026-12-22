@@ -1,0 +1,117 @@
+.wp-block-klosz-enquiry-form form {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+	gap: 1.5rem;
+}
+
+.wp-block-klosz-enquiry-form p,
+.wp-block-klosz-enquiry-form h2 {
+	margin: 0;
+}
+
+.wp-block-klosz-enquiry-form h2 {
+	font-size: clamp(1.375rem, 2.6vw, 2rem);
+}
+
+.wp-block-klosz-enquiry-form > :is(h2, p) + p {
+	margin-block-start: 1rem;
+}
+
+.wp-block-klosz-enquiry-form form > :not(.enquiry-form__field),
+.enquiry-form__field.is-wide,
+.enquiry-form__field:has(select) {
+	grid-column: 1 / -1;
+}
+
+.enquiry-form__field label {
+	display: block;
+	margin-block-end: 0.4rem;
+}
+
+.enquiry-form__field :is(input, select, textarea) {
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+	min-height: 3rem;
+	padding: 0.6rem 0.9rem;
+	border: 1px solid var(--wp--preset--color--mist);
+	border-radius: 4px;
+	background: var(--wp--preset--color--dusk);
+	color: inherit;
+	font: inherit;
+}
+
+.enquiry-form__field textarea {
+	resize: vertical;
+}
+
+.enquiry-form__field select {
+	appearance: none;
+	padding-inline-end: 2.5rem;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23ffd9a0' stroke-width='1.5'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") right 1rem center no-repeat var(--wp--preset--color--dusk);
+}
+
+.enquiry-form__field :is(input, select, textarea):hover {
+	border-color: var(--wp--preset--color--white);
+}
+
+.enquiry-form__field :is(input, select, textarea):focus-visible {
+	outline-offset: 1px;
+}
+
+.enquiry-form__field [aria-invalid="true"] {
+	border-color: var(--wp--preset--color--glow);
+	border-width: 2px;
+}
+
+.enquiry-form__error {
+	color: var(--wp--preset--color--glow);
+}
+
+.enquiry-form__field .enquiry-form__error {
+	display: block;
+	margin-block-start: 0.4rem;
+}
+
+.enquiry-form__lamp {
+	display: flex;
+	align-items: center;
+	gap: 1.25rem;
+}
+
+.enquiry-form__lamp img {
+	flex: none;
+	width: 6rem;
+	height: auto;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+}
+
+.enquiry-form__lamp strong {
+	display: block;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 300;
+}
+
+.enquiry-form__lamp a {
+	display: block;
+	width: fit-content;
+	padding-block: 0.4rem;
+}
+
+/* Off the screen, not display: none, which robots know to skip. */
+.enquiry-form__trap {
+	position: absolute;
+	left: -200vw;
+}
+
+.enquiry-form__send button {
+	border: 0;
+	cursor: pointer;
+}
+
+.enquiry-form__note {
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--mist);
+}

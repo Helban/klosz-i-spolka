@@ -343,6 +343,33 @@ a {
 	line-height: 1.2;
 }
 
+/* The form, and beside it the other ways to reach the workshop. */
+.contact {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+	gap: 3rem clamp(2rem, 8vw, 8rem);
+	align-items: start;
+	margin-block-start: 2.5rem;
+}
+
+.contact > *,
+.contact-facts > * {
+	margin: 0;
+}
+
+.contact-facts {
+	display: grid;
+	gap: 2rem;
+}
+
+.contact-facts h2 {
+	margin: 0;
+}
+
+.contact-facts p {
+	margin-block: 0.5rem 0;
+}
+
 /* The page ends with the light on. */
 .lights-on {
 	background: var(--wp--preset--color--glow);
@@ -511,6 +538,10 @@ a {
 
 	.wide-photo img {
 		aspect-ratio: 4 / 3;
+	}
+
+	.contact {
+		grid-template-columns: minmax(0, 1fr);
 	}
 
 	.linked-photos {

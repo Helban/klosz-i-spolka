@@ -25,16 +25,7 @@ final class Offered_Choices {
 	 * @param Lamp_Filters $filters The visitor's present choice.
 	 */
 	public function __construct( private readonly Lamp_Filters $filters ) {
-		// Whole posts, not only IDs: then WordPress loads all fields and kinds in two more queries.
-		$this->lamp_ids = wp_list_pluck(
-			get_posts(
-				array(
-					'post_type' => Lamps::POST_TYPE,
-					'nopaging'  => true,
-				)
-			),
-			'ID'
-		);
+		$this->lamp_ids = wp_list_pluck( Lamps::all(), 'ID' );
 	}
 
 	/**

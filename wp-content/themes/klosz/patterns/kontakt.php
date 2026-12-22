@@ -8,40 +8,44 @@
  */
 
 ?>
-<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"80rem"}} -->
-<div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"lead","fontSize":"large"} -->
-<p class="lead has-large-font-size">Napisz, co chcesz oświetlić, i dołącz zdjęcie miejsca. Odpisujemy w ciągu jednego dnia roboczego.</p>
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"0","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"80rem"}} -->
+<div class="wp-block-group alignfull" style="padding-top:0;padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"lead","fontSize":"large"} -->
+<p class="lead has-large-font-size">Napisz, jakie to miejsce i czego w nim szukasz. Odpisujemy w ciągu jednego dnia roboczego.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:group {"className":"facts","layout":{"type":"default"}} -->
-<div class="wp-block-group facts"><!-- wp:group {"layout":{"type":"default"}} -->
+<!-- wp:group {"className":"contact","layout":{"type":"default"}} -->
+<div class="wp-block-group contact"><!-- wp:klosz/enquiry-form {"thanks": "Strona jest pokazowa, więc nikt nie odpisze. Zapytanie leży teraz w panelu WordPressa i po 7 dniach samo zniknie.", "note": "Strona jest pokazowa: zapytanie trafi do panelu WordPressa i po 7 dniach zniknie."} /-->
+
+<!-- wp:group {"className":"contact-facts","layout":{"type":"default"}} -->
+<div class="wp-block-group contact-facts"><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:heading {"fontSize":"large"} -->
-<h2 class="wp-block-heading has-large-font-size">Napisz</h2>
+<h2 class="wp-block-heading has-large-font-size">E-mail</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><a href="mailto:pracownia@kloszispolka.example">pracownia@kloszispolka.example</a></p>
+<p><a href="mailto:pracownia@kloszispolka.example">pracownia@kloszispolka.example</a><br>Tu wyślij zdjęcie miejsca, jeśli masz je pod ręką.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:heading {"fontSize":"large"} -->
-<h2 class="wp-block-heading has-large-font-size">Zadzwoń</h2>
+<h2 class="wp-block-heading has-large-font-size">Telefon</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>000 000 000<br>To strona pokazowa, więc numer jest zmyślony.</p>
+<p>000 000 000<br>Numer jest zmyślony, tak jak cała firma.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:heading {"fontSize":"large"} -->
-<h2 class="wp-block-heading has-large-font-size">Przyjdź</h2>
+<h2 class="wp-block-heading has-large-font-size">Pracownia</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>ul. Zmierzchowa 7, 90-000 Łódź<br>Od poniedziałku do piątku, 9–16. Napisz dzień wcześniej.</p>
+<p>ul. Zmierzchowa 7, 90-000 Łódź<br>Od poniedziałku do piątku, 9–16. Daj znać dzień wcześniej.</p>
 <!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

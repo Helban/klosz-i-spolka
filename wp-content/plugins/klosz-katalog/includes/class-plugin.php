@@ -25,10 +25,14 @@ final class Plugin {
 	public function register(): void {
 		$lamps    = new Lamps();
 		$projects = new Projects();
+		$inbox    = new Enquiries\Inbox();
 
 		add_action( 'init', $this->load_translations( ... ), 1 );
 		add_action( 'init', $lamps->register( ... ) );
 		add_action( 'init', $projects->register( ... ) );
+		add_action( 'init', $inbox->register( ... ) );
+		add_action( 'init', ( new Enquiries\Contact_Page() )->register( ... ) );
+		add_action( 'init', ( new Enquiries\Personal_Data() )->register( ... ) );
 		add_action( 'init', $this->register_blocks( ... ) );
 		add_action( 'admin_notices', $this->warn_about_missing_build( ... ) );
 		add_action( 'enqueue_block_editor_assets', $this->enqueue_editor_panels( ... ) );
@@ -39,6 +43,11 @@ final class Plugin {
 		( new Photos() )->register();
 		( new Account_Names() )->register();
 		( new Lamp_Columns() )->register();
+		( new Enquiries\Form() )->register();
+		( new Enquiries\Settings() )->register();
+		( new Enquiries\Inbox_List() )->register();
+		( new Enquiries\Enquiry_Screen() )->register();
+		( new Enquiries\Enquiry_Actions() )->register();
 
 		register_activation_hook(
 			$this->plugin_file,
@@ -48,7 +57,13 @@ final class Plugin {
 				flush_rewrite_rules();
 			}
 		);
-		register_deactivation_hook( $this->plugin_file, 'flush_rewrite_rules' );
+		register_deactivation_hook(
+			$this->plugin_file,
+			static function (): void {
+				flush_rewrite_rules();
+				wp_clear_scheduled_hook( Enquiries\Personal_Data::DAILY_JOB );
+			}
+		);
 	}
 
 	/**

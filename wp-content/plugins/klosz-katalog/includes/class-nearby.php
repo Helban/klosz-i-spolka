@@ -47,15 +47,7 @@ final class Nearby {
 	 */
 	public function lamps(): array {
 		$kinds  = wp_get_object_terms( $this->lamp_id, Lamps::KIND, array( 'fields' => 'ids' ) );
-		$others = get_posts(
-			array(
-				'post_type'      => Lamps::POST_TYPE,
-				'posts_per_page' => 100,
-				'orderby'        => 'menu_order title',
-				'order'          => 'ASC',
-			)
-		);
-		$others = array_filter( $others, fn ( WP_Post $lamp ): bool => $lamp->ID !== $this->lamp_id );
+		$others = array_filter( Lamps::all(), fn ( WP_Post $lamp ): bool => $lamp->ID !== $this->lamp_id );
 		$alike  = array();
 		$rest   = array();
 

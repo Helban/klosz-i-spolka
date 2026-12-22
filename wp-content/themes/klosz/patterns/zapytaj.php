@@ -14,7 +14,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"fontSize":"large"} -->
-<p class="has-large-font-size">Napisz, jakie to miejsce i jak wysoko jest sufit. Wystarczy zdjęcie z telefonu, a podpowiemy lampę i barwę.</p>
+<p class="has-large-font-size">Napisz, jakie to miejsce i jak wysoko jest sufit. Podpowiemy lampę i barwę światła.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

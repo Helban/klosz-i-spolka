@@ -22,6 +22,22 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
+<h2 class="wp-block-heading">Formularz zapytania</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Imię, adres e-mail, telefon i treść zapytania zapisują się w panelu tej strony. Służą tylko do pokazania, jak działa formularz: nikomu ich nie przekazuję i nikt na nie nie odpisuje. Po 7 dniach kasują się same.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Chcesz, żeby twoje zapytanie zniknęło wcześniej? Napisz na <a href="mailto:contact@helban.dev">contact@helban.dev</a> z adresu podanego w formularzu.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Przez godzinę po wysłaniu strona pamięta zaszyfrowany skrót adresu IP. Dzięki temu jedna osoba nie zasypie panelu setkami zapytań.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
 <h2 class="wp-block-heading">Co zapisuje serwer</h2>
 <!-- /wp:heading -->
 

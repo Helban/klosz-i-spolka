@@ -14,11 +14,12 @@
 		"env:stop": "wp-env stop",
 		"env:test": "wp-env start --config=.wp-env.test.json",
 		"lint": "npm run lint:js && npm run lint:css",
-		"lint:js": "wp-scripts lint-js wp-content --no-error-on-unmatched-pattern",
+		"lint:js": "wp-scripts lint-js wp-content tests --no-error-on-unmatched-pattern",
 		"lint:css": "wp-scripts lint-style \"wp-content/**/*.css\" --allow-empty-input",
 		"i18n:extract": "wp-env run cli --env-cwd=wp-content/plugins/klosz-katalog wp i18n make-pot . languages/klosz-katalog.pot --exclude=src --domain=klosz-katalog",
 		"i18n:compile": "wp-env run cli --env-cwd=wp-content/plugins/klosz-katalog/languages bash -c \"wp i18n make-mo . && wp i18n make-json . --no-purge\"",
-		"test:js": "wp-scripts test-unit-js"
+		"test:js": "wp-scripts test-unit-js",
+		"test:browser": "playwright test --config=tests/browser/playwright.config.js"
 	},
 	"devDependencies": {
 		"@wordpress/env": "12.4.1",

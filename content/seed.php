@@ -12,6 +12,7 @@
 namespace Klosz\Seed;
 
 use RuntimeException;
+use Klosz\Enquiries\Settings;
 use Klosz\Lamps;
 use Klosz\Projects;
 use WP_Block_Patterns_Registry;
@@ -292,7 +293,12 @@ save_entry(
 	)
 );
 
+// The demo is open to everybody, so what strangers type into its form does not stay for long.
+update_option( Settings::DAYS, 7 );
 update_option( 'blogname', 'Klosz i Spółka' );
+update_option( 'date_format', 'j F Y' );
+update_option( 'time_format', 'H:i' );
+update_option( 'timezone_string', 'Europe/Warsaw' );
 update_option( 'blogdescription', $klosz_content['tagline'] );
 update_option( 'klosz_share_photo', save_photo( __DIR__ . '/photos/udostepnianie.jpg', 'Pokój wieczorem, zapalone lampy' ) );
 update_option( 'site_icon', save_photo( __DIR__ . '/photos/ikona.png', 'Lampa Kopuła, znak firmy Klosz i Spółka' ) );

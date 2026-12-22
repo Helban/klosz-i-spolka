@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "klosz/enquiry-form",
+	"title": "Enquiry form",
+	"category": "theme",
+	"icon": "email",
+	"description": "A visitor writes, you get an e-mail and find the enquiry in the dashboard.",
+	"textdomain": "klosz-katalog",
+	"attributes": {
+		"thanks": {
+			"type": "string",
+			"default": ""
+		},
+		"note": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

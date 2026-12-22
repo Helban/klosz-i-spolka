@@ -37,6 +37,12 @@ class Test_Translations extends WP_UnitTestCase {
 			escapeshellarg( $fresh_template )
 		);
 		exec( $command, $output, $exit_code ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_exec -- Fixed command, test only.
+
+		// The command downloads a schema from wordpress.org each time.
+		if ( str_contains( implode( "\n", $output ), 'Failed to get url' ) ) {
+			$this->markTestSkipped( 'wp i18n make-pot could not reach wordpress.org.' );
+		}
+
 		$this->assertSame( 0, $exit_code, implode( "\n", $output ) );
 
 		$in_code    = $this->strings_in( $fresh_template );
