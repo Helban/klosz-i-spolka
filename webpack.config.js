@@ -1,0 +1,20 @@
+const path = require( 'path' );
+const [
+	scriptConfig,
+	moduleConfig,
+] = require( '@wordpress/scripts/config/webpack.config' );
+
+// The editor panels belong to no block, so wp-scripts does not find them on its own.
+module.exports = [
+	{
+		...scriptConfig,
+		entry: () => ( {
+			...scriptConfig.entry(),
+			'editor/index': path.resolve(
+				__dirname,
+				'wp-content/plugins/klosz-katalog/src/editor/index.js'
+			),
+		} ),
+	},
+	moduleConfig,
+];

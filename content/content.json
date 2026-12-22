@@ -1,0 +1,75 @@
+{
+	"kinds": { "wiszace": "Wiszące", "stojace": "Stojące", "stolowe": "Stołowe", "kinkiety": "Kinkiety" },
+	"lamps": [
+		{
+			"slug": "kopula-60", "name": "Kopuła 60", "kind": "wiszace", "power": 18, "diameter": 60, "height": 29, "price": 1290, "colours": [ 2700, 3000 ],
+			"material": "Stal malowana proszkowo, mosiężny rant",
+			"photo": "Szeroka ciemna lampa wisząca, pod nią jasna plama światła na ścianie",
+			"excerpt": "Szeroki klosz nad stół. Świeci tylko w dół, więc nie razi osób, które przy nim siedzą.",
+			"text": [ "Klosz wyoblamy z jednego krążka blachy, dlatego nie ma na nim żadnego łączenia. Z zewnątrz jest ciemny i matowy, w środku jasny, żeby odbijał jak najwięcej światła na blat.", "Nad stół dla czterech osób wystarczy jedna. Najlepiej wygląda zawieszona 60–70 cm nad blatem." ]
+		},
+		{
+			"slug": "kopula-40", "name": "Kopuła 40", "kind": "wiszace", "power": 12, "diameter": 40, "height": 20, "price": 890, "colours": [ 2700, 3000, 4000 ],
+			"material": "Stal malowana proszkowo, mosiężny rant",
+			"photo": "Mniejsza ciemna lampa wisząca oświetlająca ścianę pod sobą",
+			"excerpt": "Mniejsza siostra Kopuły 60, nad mały stół albo w rzędzie nad wyspą.",
+			"text": [ "Ten sam kształt i to samo wykończenie co w Kopule 60. Nad wyspą kuchenną dajemy zwykle dwie lub trzy, co 70 cm." ]
+		},
+		{
+			"slug": "kula-25", "name": "Kula 25", "kind": "wiszace", "power": 9, "diameter": 25, "height": 31, "price": 640, "colours": [ 2200, 2700 ],
+			"material": "Szkło opalowe, mosiądz",
+			"photo": "Świecąca biała kula z mosiężną oprawką",
+			"excerpt": "Szklana kula, która świeci równo na wszystkie strony.",
+			"text": [ "Szkło jest dmuchane i mleczne na wylot, więc nie widać w nim źródła światła. Oprawkę toczymy z mosiądzu i zostawiamy bez lakieru, z czasem ściemnieje." ]
+		},
+		{
+			"slug": "kula-40", "name": "Kula 40", "kind": "wiszace", "power": 22, "diameter": 40, "height": 49, "price": 1180, "colours": [ 2700, 3000 ],
+			"material": "Szkło opalowe, mosiądz",
+			"photo": "Duża świecąca kula z mosiężną oprawką",
+			"excerpt": "Duża kula do wysokich wnętrz i klatek schodowych.",
+			"text": [ "Rozświetla cały pokój, nie tylko miejsce pod sobą. Do pomieszczeń wyższych niż 3 metry robimy przewód na wymiar." ]
+		},
+		{
+			"slug": "stozek-16", "name": "Stożek 16", "kind": "wiszace", "power": 5, "diameter": 16, "height": 24, "price": 320, "colours": [ 2700, 3000, 4000 ],
+			"material": "Mosiądz szczotkowany",
+			"photo": "Trzy mosiężne stożki zawieszone na różnych wysokościach",
+			"excerpt": "Wąski strumień światła na blat, ladę albo obraz. Wieszany pojedynczo i w grupach.",
+			"text": [ "Cena dotyczy jednej sztuki. Grupę trzech lub pięciu montujemy na wspólnej podsufitce, a długość każdego przewodu ustalamy osobno." ]
+		},
+		{
+			"slug": "zuraw-150", "name": "Żuraw 150", "kind": "stojace", "power": 7, "diameter": 23, "height": 162, "price": 1450, "colours": [ 2700, 3000 ],
+			"material": "Stal malowana proszkowo, mosiądz",
+			"photo": "Smukła lampa stojąca z małym kloszem na poziomym ramieniu",
+			"excerpt": "Lampa do czytania: ramię sięga nad fotel, a podstawa zostaje z boku.",
+			"text": [ "Ramię obraca się o 360 stopni, a klosz można pochylić. Podstawa waży 6 kg, więc lampa stoi pewnie nawet z ramieniem wysuniętym do końca." ]
+		},
+		{
+			"slug": "grzyb-35", "name": "Grzyb 35", "kind": "stolowe", "power": 8, "diameter": 35, "height": 37, "price": 780, "colours": [ 2200, 2700 ],
+			"material": "Szkło opalowe, mosiądz",
+			"photo": "Lampa stołowa z białym kloszem w kształcie kapelusza i mosiężną nóżką",
+			"excerpt": "Miękkie światło na komodę albo stolik nocny.",
+			"text": [ "Klosz przepuszcza światło górą i dołem, dlatego lampa rozjaśnia też blat, na którym stoi. Ściemniacz jest na przewodzie." ]
+		},
+		{
+			"slug": "tarcza-30", "name": "Tarcza 30", "kind": "kinkiety", "power": 11, "diameter": 30, "height": 30, "price": 590, "colours": [ 2700, 3000 ],
+			"material": "Mosiądz szczotkowany",
+			"photo": "Okrągły kinkiet, zza którego światło rozchodzi się po ścianie",
+			"excerpt": "Krążek, który chowa źródło światła i zostawia na ścianie poświatę.",
+			"text": [ "Świeci w stronę ściany, więc nie razi nawet na wysokości oczu. Sprawdza się w korytarzu i przy łóżku." ]
+		}
+	],
+	"projects": [
+		{
+			"slug": "salon-wieczorem", "name": "Salon, w którym nie ma jednej lampy na środku", "place": "Łódź", "year": 2026, "lamps": [ "kopula-60", "kula-25", "stozek-16", "grzyb-35", "tarcza-30", "zuraw-150" ],
+			"photo": "Salon wieczorem: skórzany fotel, okrągły stół i komoda, każde miejsce z własną lampą",
+			"excerpt": "Sześć lamp zamiast jednej. Każda ma swoje miejsce i osobny włącznik.",
+			"text": [ "Właściciele chcieli zgasić światło na środku sufitu i nie siedzieć po ciemku. Podzieliliśmy pokój na miejsca: stół, fotel do czytania, komodę i przejście, a każde dostało własną lampę.", "Wieczorem świecą zwykle dwie albo trzy naraz." ]
+		},
+		{
+			"slug": "kacik-do-czytania", "name": "Kącik do czytania przy ścianie bez gniazdka", "place": "Pabianice", "year": 2025, "lamps": [ "zuraw-150", "tarcza-30" ],
+			"photo": "Fotel oświetlony lampą do czytania, w tle kinkiet z poświatą",
+			"excerpt": "Lampa stojąca z długim przewodem i kinkiet, który świeci na ścianę.",
+			"text": [ "Najbliższe gniazdko było trzy metry od fotela. Żuraw dostał dłuższy przewód w oplocie, poprowadzony przy listwie, a kinkiet zastąpił starą lampę sufitową." ]
+		}
+	]
+}

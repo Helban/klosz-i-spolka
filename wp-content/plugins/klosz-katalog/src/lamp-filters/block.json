@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "klosz/lamp-filters",
+	"title": "Lamp filters",
+	"category": "theme",
+	"icon": "filter",
+	"description": "Lets visitors narrow the catalogue by kind, power, colour of light and diameter.",
+	"textdomain": "klosz-katalog",
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"align": [ "wide", "full" ],
+		"interactivity": true
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

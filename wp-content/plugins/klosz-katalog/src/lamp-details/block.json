@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "klosz/lamp-details",
+	"title": "Lamp details",
+	"category": "theme",
+	"icon": "lightbulb",
+	"description": "Shows the numbers typed into the lamp's panel.",
+	"textdomain": "klosz-katalog",
+	"attributes": {
+		"display": {
+			"type": "string",
+			"enum": [ "table", "summary", "price" ],
+			"default": "table"
+		}
+	},
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"html": false,
+		"interactivity": { "clientNavigation": true },
+		"color": { "background": false },
+		"typography": { "fontSize": true },
+		"spacing": { "margin": true }
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

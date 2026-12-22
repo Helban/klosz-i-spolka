@@ -8,3 +8,6 @@ artifacts/
 .env*
 *.log
 .DS_Store
+wp-content/plugins/*/languages/*.mo
+wp-content/plugins/*/languages/*.json
+wp-content/plugins/*/languages/*.php

@@ -24,6 +24,9 @@
 			<property name="lineLimit" value="140"/>
 			<property name="absoluteLineLimit" value="0"/>
 		</properties>
+		<!-- Templates hold markup; breaking an escaped attribute over lines hides more than it helps. -->
+		<exclude-pattern>*/render.php</exclude-pattern>
+		<exclude-pattern>/tests/*</exclude-pattern>
 	</rule>
 
 	<rule ref="WordPress.WP.I18n">
@@ -42,6 +45,14 @@
 				<element value="Klosz"/>
 			</property>
 		</properties>
+	</rule>
+
+	<!-- PHPUnit finds test files by the test- prefix and nothing else loads them. -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound">
+		<exclude-pattern>/tests/*</exclude-pattern>
 	</rule>
 
 	<!-- Test method names state the behaviour under test; a docblock would only repeat them. -->

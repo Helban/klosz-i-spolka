@@ -1,0 +1,366 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: klosz-katalog\n"
+"Language: pl_PL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"X-Domain: klosz-katalog\n"
+
+#. Plugin Name of the plugin
+#: klosz-katalog.php
+msgid "Klosz i Spółka: katalog"
+msgstr "Klosz i Spółka: katalog"
+
+#. Description of the plugin
+#: klosz-katalog.php
+msgid "Lamps and finished projects the owner adds in the dashboard, with a filtered catalogue. Works with any theme."
+msgstr "Lampy i realizacje, które właściciel dodaje w kokpicie, oraz katalog z filtrami. Działa z każdym motywem."
+
+#. Author of the plugin
+#: klosz-katalog.php
+msgid "Adam Kramarczyk"
+msgstr "Adam Kramarczyk"
+
+#. Author URI of the plugin
+#: klosz-katalog.php
+msgid "https://helban.dev"
+msgstr "https://helban.dev"
+
+#. translators: %s: colour temperature in kelvins.
+#. translators: %s: colour temperatures in kelvins, separated by commas.
+#: build/lamp-filters/render.php:20
+#: includes/class-lamp-data.php:85
+#, php-format
+msgid "%s K"
+msgstr "%s K"
+
+#. translators: %d: power in watts.
+#: build/lamp-filters/render.php:24
+#: includes/class-lamp-data.php:56
+msgid "Power"
+msgstr "Moc"
+
+#: build/lamp-filters/render.php:25
+#: includes/class-lamp-data.php:57
+#: build/editor/index.js:1
+msgid "Colour of light"
+msgstr "Barwa światła"
+
+#. translators: %d: length in centimetres.
+#: build/lamp-filters/render.php:26
+#: includes/class-lamp-data.php:59
+msgid "Diameter"
+msgstr "Średnica"
+
+#: build/lamp-filters/render.php:39
+msgid "Kind"
+msgstr "Rodzaj"
+
+#: build/lamp-filters/render.php:40
+msgid "All"
+msgstr "Wszystkie"
+
+#: build/lamp-filters/render.php:56
+msgid "any"
+msgstr "dowolna"
+
+#: build/lamp-filters/render.php:65
+#: build/lamp-details/index.js:1
+msgid "Show"
+msgstr "Pokaż"
+
+#: build/lamp-filters/render.php:67
+msgid "Clear filters"
+msgstr "Wyczyść filtry"
+
+#: includes/class-lamp-columns.php:38
+msgid "Photo"
+msgstr "Zdjęcie"
+
+#: includes/class-lamp-columns.php:44
+#: build/lamp-details/index.js:1
+msgid "Power and size"
+msgstr "Moc i wymiar"
+
+#. translators: %d: power in watts.
+#: includes/class-lamp-data.php:35
+#: includes/class-lamp-data.php:56
+#, php-format
+msgid "%d W"
+msgstr "%d W"
+
+#. translators: %d: diameter in centimetres.
+#: includes/class-lamp-data.php:37
+#, php-format
+msgid "%d cm across"
+msgstr "średnica %d cm"
+
+#. translators: %d: length in centimetres.
+#: includes/class-lamp-data.php:59
+#: includes/class-lamp-data.php:61
+#, php-format
+msgid "%d cm"
+msgstr "%d cm"
+
+#. translators: %d: length in centimetres.
+#: includes/class-lamp-data.php:61
+msgid "Height"
+msgstr "Wysokość"
+
+#: includes/class-lamp-data.php:62
+#: build/editor/index.js:1
+msgid "Material"
+msgstr "Materiał"
+
+#. translators: %s: price in zlotys.
+#: includes/class-lamp-data.php:74
+#, php-format
+msgid "from PLN %s"
+msgstr "od %s zł"
+
+#: includes/class-lamp-filters.php:128
+msgid "up to 10 W"
+msgstr "do 10 W"
+
+#: includes/class-lamp-filters.php:129
+msgid "11 to 20 W"
+msgstr "11–20 W"
+
+#: includes/class-lamp-filters.php:130
+msgid "over 20 W"
+msgstr "ponad 20 W"
+
+#: includes/class-lamp-filters.php:141
+msgid "up to 20 cm"
+msgstr "do 20 cm"
+
+#: includes/class-lamp-filters.php:142
+msgid "21 to 40 cm"
+msgstr "21–40 cm"
+
+#: includes/class-lamp-filters.php:143
+msgid "over 40 cm"
+msgstr "ponad 40 cm"
+
+#: includes/class-lamps.php:51
+msgid "Name of the lamp"
+msgstr "Nazwa lampy"
+
+#: includes/class-lamps.php:62
+msgid "Lamps"
+msgstr "Lampy"
+
+#: includes/class-lamps.php:63
+msgid "Lamp"
+msgstr "Lampa"
+
+#: includes/class-lamps.php:64
+#: includes/class-lamps.php:65
+msgid "Add lamp"
+msgstr "Dodaj lampę"
+
+#: includes/class-lamps.php:66
+msgid "Edit lamp"
+msgstr "Edytuj lampę"
+
+#: includes/class-lamps.php:67
+msgid "New lamp"
+msgstr "Nowa lampa"
+
+#: includes/class-lamps.php:68
+msgid "View lamp"
+msgstr "Zobacz lampę"
+
+#: includes/class-lamps.php:69
+msgid "View catalogue"
+msgstr "Zobacz katalog"
+
+#: includes/class-lamps.php:70
+msgid "Search lamps"
+msgstr "Szukaj lamp"
+
+#: includes/class-lamps.php:71
+msgid "No lamps yet."
+msgstr "Nie ma jeszcze żadnej lampy."
+
+#: includes/class-lamps.php:72
+msgid "All lamps"
+msgstr "Wszystkie lampy"
+
+#: includes/class-lamps.php:73
+msgid "Photo of the lamp"
+msgstr "Zdjęcie lampy"
+
+#: includes/class-lamps.php:74
+#: includes/class-projects.php:44
+msgid "Choose a photo"
+msgstr "Wybierz zdjęcie"
+
+#: includes/class-lamps.php:75
+msgid "Remove the photo"
+msgstr "Usuń zdjęcie"
+
+#: includes/class-lamps.php:89
+msgid "What the lamp is made of and where it works best."
+msgstr "Z czego jest lampa i gdzie sprawdza się najlepiej."
+
+#: includes/class-lamps.php:105
+msgid "Kinds of lamps"
+msgstr "Rodzaje lamp"
+
+#: includes/class-lamps.php:106
+msgid "Kind of lamp"
+msgstr "Rodzaj lampy"
+
+#: includes/class-lamps.php:107
+msgid "Add a kind"
+msgstr "Dodaj rodzaj"
+
+#: includes/class-lamps.php:108
+msgid "Edit the kind"
+msgstr "Edytuj rodzaj"
+
+#: includes/class-lamps.php:109
+msgid "Search kinds"
+msgstr "Szukaj rodzajów"
+
+#: includes/class-projects.php:33
+msgid "Projects"
+msgstr "Realizacje"
+
+#: includes/class-projects.php:34
+msgid "Project"
+msgstr "Realizacja"
+
+#: includes/class-projects.php:35
+#: includes/class-projects.php:36
+msgid "Add project"
+msgstr "Dodaj realizację"
+
+#: includes/class-projects.php:37
+msgid "Edit project"
+msgstr "Edytuj realizację"
+
+#: includes/class-projects.php:38
+msgid "View project"
+msgstr "Zobacz realizację"
+
+#: includes/class-projects.php:39
+msgid "View projects"
+msgstr "Zobacz realizacje"
+
+#: includes/class-projects.php:40
+msgid "Search projects"
+msgstr "Szukaj realizacji"
+
+#: includes/class-projects.php:41
+msgid "No projects yet."
+msgstr "Nie ma jeszcze żadnej realizacji."
+
+#: includes/class-projects.php:42
+msgid "All projects"
+msgstr "Wszystkie realizacje"
+
+#: includes/class-projects.php:43
+msgid "Main photo"
+msgstr "Główne zdjęcie"
+
+#: includes/class-projects.php:58
+msgid "What the customer needed and what you made."
+msgstr "Czego potrzebował klient i co powstało."
+
+#: build/editor/index.js:1
+msgid "2200 K, like a candle"
+msgstr "2200 K, jak świeca"
+
+#: build/editor/index.js:1
+msgid "2700 K, like a bulb"
+msgstr "2700 K, jak żarówka"
+
+#: build/editor/index.js:1
+msgid "3000 K, like a halogen"
+msgstr "3000 K, jak halogen"
+
+#: build/editor/index.js:1
+msgid "4000 K, for work"
+msgstr "4000 K, do pracy"
+
+#: build/editor/index.js:1
+msgid "Lamp details"
+msgstr "Dane lampy"
+
+#: build/editor/index.js:1
+msgid "Power (W)"
+msgstr "Moc (W)"
+
+#: build/editor/index.js:1
+msgid "Diameter (cm)"
+msgstr "Średnica (cm)"
+
+#: build/editor/index.js:1
+msgid "Height (cm)"
+msgstr "Wysokość (cm)"
+
+#: build/editor/index.js:1
+msgid "Price from (PLN)"
+msgstr "Cena od (zł)"
+
+#: build/editor/index.js:1
+msgid "Leave empty to hide the price."
+msgstr "Puste pole ukrywa cenę."
+
+#: build/editor/index.js:1
+msgid "Lamps used"
+msgstr "Użyte lampy"
+
+#: build/editor/index.js:1
+msgid "Project details"
+msgstr "Dane realizacji"
+
+#: build/editor/index.js:1
+msgid "Place"
+msgstr "Miejsce"
+
+#: build/editor/index.js:1
+msgid "Year"
+msgstr "Rok"
+
+#: build/lamp-details/index.js:1
+msgid "All details"
+msgstr "Wszystkie dane"
+
+#: build/lamp-details/index.js:1
+msgid "Price"
+msgstr "Cena"
+
+#: build/lamp-details/block.json
+msgctxt "block title"
+msgid "Lamp details"
+msgstr "Dane lampy"
+
+#: build/lamp-details/block.json
+msgctxt "block description"
+msgid "Shows the numbers typed into the lamp's panel."
+msgstr "Pokazuje dane wpisane w panelu lampy."
+
+#: build/lamp-filters/block.json
+msgctxt "block title"
+msgid "Lamp filters"
+msgstr "Filtry lamp"
+
+#: build/lamp-filters/block.json
+msgctxt "block description"
+msgid "Lets visitors narrow the catalogue by kind, power, colour of light and diameter."
+msgstr "Pozwala zawęzić katalog po rodzaju, mocy, barwie światła i średnicy."
+
+#: build/project-lamps/block.json
+msgctxt "block title"
+msgid "Lamps used in a project"
+msgstr "Lampy użyte w realizacji"
+
+#: build/project-lamps/block.json
+msgctxt "block description"
+msgid "Links to the lamps chosen in the project's panel."
+msgstr "Odnośniki do lamp wybranych w panelu realizacji."

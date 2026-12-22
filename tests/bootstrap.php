@@ -27,3 +27,4 @@ tests_add_filter( 'stylesheet', static fn (): string => 'klosz' );
 tests_add_filter( 'template', static fn (): string => 'klosz' );
 
 require_once $klosz_tests_dir . '/includes/bootstrap.php';
+require_once __DIR__ . '/integration/class-catalogue-test-case.php';

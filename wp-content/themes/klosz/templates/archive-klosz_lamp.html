@@ -1,0 +1,35 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"constrained","contentSize":"76rem"}} -->
+<main class="wp-block-group"><!-- wp:query-title {"type":"archive","showPrefix":false} /-->
+
+<!-- wp:klosz/lamp-filters /-->
+
+<!-- wp:query {"queryId":1,"query":{"inherit":true},"enhancedPagination":true} -->
+<div class="wp-block-query"><!-- wp:query-total /-->
+
+<!-- wp:post-template {"layout":{"type":"grid","minimumColumnWidth":"16rem"}} -->
+<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/5"} /-->
+
+<!-- wp:post-title {"isLink":true,"level":2} /-->
+
+<!-- wp:klosz/lamp-details {"display":"summary"} /-->
+
+<!-- wp:klosz/lamp-details {"display":"price"} /-->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination -->
+<!-- wp:query-pagination-previous /-->
+
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>Nie ma lampy, która spełnia wszystkie warunki naraz. Zdejmij jeden z filtrów.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

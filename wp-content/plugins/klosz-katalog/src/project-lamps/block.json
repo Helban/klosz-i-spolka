@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "klosz/project-lamps",
+	"title": "Lamps used in a project",
+	"category": "theme",
+	"icon": "lightbulb",
+	"description": "Links to the lamps chosen in the project's panel.",
+	"textdomain": "klosz-katalog",
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"html": false,
+		"interactivity": { "clientNavigation": true },
+		"spacing": { "margin": true }
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}
