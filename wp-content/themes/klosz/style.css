@@ -12,15 +12,27 @@
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  */
 
-/* From the window's edge to the text column, for sections that bleed. */
-:root {
+/*
+ * From the window's edge to the text column, for sections that bleed.
+ * On body, because that is where WordPress sets the padding it reads.
+ */
+body {
 	--gutter: var(--wp--style--root--padding-left, 1.25rem);
 	--column-edge: calc((100vw - 80rem) / 2);
 	--page-edge: max(var(--gutter), var(--column-edge));
 }
 
+/* The footer stays at the bottom of short pages. */
 .wp-site-blocks {
+	display: flex;
+	flex-direction: column;
+	min-height: 100svh;
 	overflow-x: clip;
+}
+
+.wp-site-blocks > main {
+	flex: 1;
+	width: 100%;
 }
 
 :focus-visible {
@@ -94,6 +106,7 @@ p {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 0;
+	padding-bottom: var(--wp--preset--spacing--50);
 }
 
 .colours > * {
@@ -110,8 +123,9 @@ p {
 	padding: 1.25rem clamp(1rem, 2.5vw, 2.5rem) 0 0;
 }
 
+/* In line with the text column, but never at the cost of the text itself. */
 .colours > :first-child .words {
-	padding-left: var(--page-edge);
+	padding-left: min(var(--page-edge), 40%);
 }
 
 .colours > * + * .words {
@@ -239,4 +253,9 @@ p {
 	.colours > * .words {
 		padding-inline: var(--wp--style--root--padding-left);
 	}
+}
+
+.wp-block-post-terms a {
+	display: inline-block;
+	padding-block: 0.25rem;
 }
