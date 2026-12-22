@@ -22,7 +22,18 @@ module.exports = defineConfig( {
 		trace: 'retain-on-failure',
 	},
 	projects: [
-		{ name: 'behaviour', testIgnore: 'layout.spec.js', use: CHROMIUM },
+		{
+			name: 'behaviour',
+			testIgnore: [ 'layout.spec.js', 'new-lamp.spec.js' ],
+			use: CHROMIUM,
+		},
+		{
+			// Alone at the end: the other tests count the lamps in the catalogue.
+			name: 'new lamp',
+			testMatch: 'new-lamp.spec.js',
+			dependencies: [ 'behaviour' ],
+			use: CHROMIUM,
+		},
 		{ name: 'layout', testMatch: 'layout.spec.js', use: CHROMIUM },
 	],
 } );

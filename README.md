@@ -8,6 +8,10 @@ gets it; enquiries disappear after seven days.
 
 ![Front page: a room at dusk in which the visitor switches lamps on and off](wp-content/themes/klosz/screenshot.png)
 
+PageSpeed Insights, 22 December 2026: 100 in all four categories, measured cold on six pages for phones
+and four for desktops. Google's machine has no graphics card, so on the front page it gets a picture of
+the lit room; a phone that paints the room itself loads 175 kB of light layers after that picture.
+
 ## Run it locally
 
 Needs Docker, Node 22.22.2+ or 24.15+, and Composer. On a server: PHP 8.1+ with mbstring, WordPress 7.0+.
