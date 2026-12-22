@@ -47,7 +47,7 @@ The last two commands turn on both languages and fill the site with the demo's l
 | `content` | seed content: texts in `content.json` (English under `en`), photos, scripts that set up languages and import it all |
 | `wp-content/mu-plugins` | only for the public demo: mail to the made-up company never leaves, browsers load nothing from other servers |
 | `tests/integration` | PHPUnit tests inside WordPress |
-| `tests/browser` | Playwright tests: a visitor's and the owner's way through the site, and every page in fourteen window sizes |
+| `tests/browser` | Playwright tests: a visitor's and the owner's way through the site, and every page in sixteen window sizes |
 
 ## Check it
 
@@ -130,6 +130,8 @@ things out; the plugin and the theme add those this site needs.
 - Polylang's cookie is switched off (`PLL_COOKIE`): the address says which language a page is in, and the
   privacy page promises no cookies.
 - Prices stay in zlotys in both languages.
+- A photo added in one language appears in the other with the same description until somebody translates it: the plus
+  in the EN column of Media.
 - The plugin and the theme also work without Polylang, on a site with one language (the seed does need it).
   Switching Polylang off
   here would put both versions of every lamp into one catalogue.
@@ -159,7 +161,7 @@ Then on the server:
 
 1. Install WordPress under its final `https` address: the script that fills the demo writes full addresses of photos.
 2. `wp language core install en_GB`, `wp language core install pl_PL --activate`,
-   `wp plugin install polylang --activate`, `wp language plugin install polylang pl_PL` and
+   `wp plugin install polylang --version=3.9.3 --activate`, `wp language plugin install polylang pl_PL` and
    `wp rewrite structure '/%postname%/'`. On Apache add WordPress's standard `.htaccess`.
 3. Upload `wp-content/themes/klosz` and `wp-content/plugins/klosz-katalog` without their `src`
    directories, then activate both. A theme or plugin uploaded without `build/` says so in the dashboard.
