@@ -9,6 +9,9 @@ namespace Klosz;
 
 /**
  * Arguments for register_post_meta(), so every field is checked the same way.
+ *
+ * No auth_callback on purpose: for keys without a leading underscore WordPress already asks
+ * whether the user may edit the post.
  */
 final class Fields {
 
@@ -25,7 +28,6 @@ final class Fields {
 			'single'            => true,
 			'default'           => 0,
 			'sanitize_callback' => static fn ( $number ): int => min( absint( $number ), self::LARGEST_NUMBER ),
-			'auth_callback'     => self::owner_may_edit( ... ),
 			'show_in_rest'      => array(
 				'schema' => array(
 					'minimum' => 0,
@@ -46,19 +48,7 @@ final class Fields {
 			'single'            => true,
 			'default'           => '',
 			'sanitize_callback' => 'sanitize_text_field',
-			'auth_callback'     => self::owner_may_edit( ... ),
 			'show_in_rest'      => true,
 		);
-	}
-
-	/**
-	 * Only somebody who may edit the post may change its fields.
-	 *
-	 * @param bool   $allowed  Unused: WordPress's own guess.
-	 * @param string $meta_key Unused: the rule is the same for every field.
-	 * @param int    $post_id  Post the field belongs to.
-	 */
-	public static function owner_may_edit( bool $allowed, string $meta_key, int $post_id ): bool {
-		return current_user_can( 'edit_post', $post_id );
 	}
 }

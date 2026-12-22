@@ -135,7 +135,6 @@ final class Lamps {
 				'type'              => 'integer',
 				'single'            => false,
 				'sanitize_callback' => 'absint',
-				'auth_callback'     => Fields::owner_may_edit( ... ),
 				'show_in_rest'      => array( 'schema' => array( 'enum' => self::COLOURS ) ),
 			)
 		);
