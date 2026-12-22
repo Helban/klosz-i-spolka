@@ -1,10 +1,49 @@
 {
-	"tagline": "Lampy z blachy, mosiądzu i szkła",
+	"tagline": {
+		"pl": "Lampy z blachy, mosiądzu i szkła",
+		"en": "Lamps made of sheet metal, brass and glass"
+	},
 	"kinds": [
-		{ "slug": "wiszace", "name": "Wiszące", "heading": "Lampy wiszące" },
-		{ "slug": "stojace", "name": "Stojące", "heading": "Lampy stojące" },
-		{ "slug": "stolowe", "name": "Stołowe", "heading": "Lampy stołowe" },
-		{ "slug": "kinkiety", "name": "Kinkiety", "heading": "Kinkiety" }
+		{
+			"slug": "wiszace",
+			"name": "Wiszące",
+			"heading": "Lampy wiszące",
+			"en": {
+				"slug": "pendant",
+				"name": "Pendant",
+				"heading": "Pendant lamps"
+			}
+		},
+		{
+			"slug": "stojace",
+			"name": "Stojące",
+			"heading": "Lampy stojące",
+			"en": {
+				"slug": "floor",
+				"name": "Floor",
+				"heading": "Floor lamps"
+			}
+		},
+		{
+			"slug": "stolowe",
+			"name": "Stołowe",
+			"heading": "Lampy stołowe",
+			"en": {
+				"slug": "table",
+				"name": "Table",
+				"heading": "Table lamps"
+			}
+		},
+		{
+			"slug": "kinkiety",
+			"name": "Kinkiety",
+			"heading": "Kinkiety",
+			"en": {
+				"slug": "wall",
+				"name": "Wall",
+				"heading": "Wall lamps"
+			}
+		}
 	],
 	"lamps": [
 		{
@@ -16,7 +55,10 @@
 			"height": 29,
 			"cord": 150,
 			"price": 1290,
-			"colours": [ 2700, 3000 ],
+			"colours": [
+				2700,
+				3000
+			],
 			"source": "Wymienna żarówka LED, E27",
 			"material": "Stal malowana proszkowo, mosiężny rant",
 			"lead": "3 tygodnie",
@@ -26,7 +68,21 @@
 				"Klosz wyoblamy z jednego krążka blachy, dlatego nie ma na nim żadnego łączenia. Z zewnątrz jest ciemnozielony i matowy, w środku biały, żeby odbijał jak najwięcej światła na blat.",
 				"Nad stół dla czterech osób wystarczy jedna Kopuła. Najlepiej wygląda zawieszona 60–70 cm nad blatem."
 			],
-			"second_photo": "Kopuła 60 nad okrągłym stołem, barwa 2700 K"
+			"second_photo": "Kopuła 60 nad okrągłym stołem, barwa 2700 K",
+			"en": {
+				"slug": "dome-60",
+				"name": "Dome 60",
+				"source": "Replaceable LED bulb, E27",
+				"material": "Powder-coated steel, brass rim",
+				"lead": "3 weeks",
+				"photo": "Wide dark green pendant lamp, a bright pool of light on the wall below it",
+				"excerpt": "A wide shade to hang over a table. It only lights downwards, so it doesn't dazzle anyone sitting there.",
+				"text": [
+					"We spin the shade from one disc of sheet metal, so there is no seam anywhere on it. Outside it is dark green and matt. Inside it is white, to throw as much light as it can onto the tabletop.",
+					"For a table for four, one Dome is enough. It looks best 60 to 70 cm above the top."
+				],
+				"second_photo": "Dome 60 over a round table, light at 2700 K"
+			}
 		},
 		{
 			"slug": "kula-25",
@@ -37,7 +93,10 @@
 			"height": 31,
 			"cord": 150,
 			"price": 640,
-			"colours": [ 2200, 2700 ],
+			"colours": [
+				2200,
+				2700
+			],
 			"source": "Wymienna żarówka LED, E27",
 			"material": "Szkło opalowe, mosiądz",
 			"lead": "3 tygodnie",
@@ -46,7 +105,20 @@
 			"text": [
 				"Szkło jest dmuchane i mleczne, więc nie widać w nim żarówki. Oprawkę toczymy z mosiądzu i zostawiamy bez lakieru, z czasem ściemnieje."
 			],
-			"second_photo": "Kula 25 nad komodą, barwa 2700 K"
+			"second_photo": "Kula 25 nad komodą, barwa 2700 K",
+			"en": {
+				"slug": "globe-25",
+				"name": "Globe 25",
+				"source": "Replaceable LED bulb, E27",
+				"material": "Opal glass, brass",
+				"lead": "3 weeks",
+				"photo": "Glowing white globe with a brass fitting",
+				"excerpt": "A glass globe that shines evenly in every direction.",
+				"text": [
+					"The glass is blown and milky, so you can't see the bulb inside. We turn the fitting from brass and leave it unlacquered. It darkens with time."
+				],
+				"second_photo": "Globe 25 over a chest of drawers, light at 2700 K"
+			}
 		},
 		{
 			"slug": "zuraw-160",
@@ -57,7 +129,10 @@
 			"height": 162,
 			"cord": 200,
 			"price": 1450,
-			"colours": [ 2700, 3000 ],
+			"colours": [
+				2700,
+				3000
+			],
 			"source": "Wymienna żarówka LED, GU10",
 			"material": "Stal malowana proszkowo, mosiądz",
 			"lead": "4 tygodnie",
@@ -66,7 +141,20 @@
 			"text": [
 				"Ramię sięga 40 cm od słupka i obraca się wokół niego, a klosz można pochylić. Podstawa waży 6 kg, więc lampa stoi pewnie nawet z ramieniem wysuniętym do końca."
 			],
-			"second_photo": "Żuraw 160 przy fotelu, barwa 2700 K"
+			"second_photo": "Żuraw 160 przy fotelu, barwa 2700 K",
+			"en": {
+				"slug": "crane-160",
+				"name": "Crane 160",
+				"source": "Replaceable LED bulb, GU10",
+				"material": "Powder-coated steel, brass",
+				"lead": "4 weeks",
+				"photo": "Slim floor lamp with a small shade on a horizontal arm",
+				"excerpt": "A reading lamp: the arm reaches over the armchair and the base stays beside it.",
+				"text": [
+					"The arm reaches 40 cm from the post and swings around it, and the shade tilts. The base weighs 6 kg, so the lamp stays steady even with the arm fully extended."
+				],
+				"second_photo": "Crane 160 by an armchair, light at 2700 K"
+			}
 		},
 		{
 			"slug": "grzyb-35",
@@ -77,7 +165,11 @@
 			"height": 37,
 			"cord": 180,
 			"price": 780,
-			"colours": [ 2200, 2700, 4000 ],
+			"colours": [
+				2200,
+				2700,
+				4000
+			],
 			"source": "Wymienna żarówka LED, E27",
 			"material": "Szkło opalowe, mosiądz",
 			"lead": "3 tygodnie",
@@ -86,7 +178,20 @@
 			"text": [
 				"Klosz przepuszcza światło górą i dołem, dlatego lampa rozjaśnia też blat, na którym stoi. Ściemniacz jest na przewodzie."
 			],
-			"second_photo": "Grzyb 35 na komodzie, barwa 2700 K"
+			"second_photo": "Grzyb 35 na komodzie, barwa 2700 K",
+			"en": {
+				"slug": "mushroom-35",
+				"name": "Mushroom 35",
+				"source": "Replaceable LED bulb, E27",
+				"material": "Opal glass, brass",
+				"lead": "3 weeks",
+				"photo": "Table lamp with a white mushroom-shaped shade and a brass stem",
+				"excerpt": "Soft light for a chest of drawers or a bedside table.",
+				"text": [
+					"Light passes through the top and the bottom of the shade, so the lamp also brightens the surface it stands on. The dimmer is on the cord."
+				],
+				"second_photo": "Mushroom 35 on a chest of drawers, light at 2700 K"
+			}
 		},
 		{
 			"slug": "tarcza-30",
@@ -96,7 +201,10 @@
 			"diameter": 30,
 			"height": 30,
 			"price": 590,
-			"colours": [ 2700, 3000 ],
+			"colours": [
+				2700,
+				3000
+			],
 			"source": "Taśma LED, wymieniamy w pracowni",
 			"material": "Mosiądz szczotkowany",
 			"lead": "2 tygodnie",
@@ -105,7 +213,20 @@
 			"text": [
 				"Odstaje od ściany 6 cm i świeci w jej stronę, więc nie razi nawet na wysokości oczu. Sprawdza się w korytarzu i przy łóżku."
 			],
-			"second_photo": "Tarcza 30 na ścianie jadalni, barwa 2700 K"
+			"second_photo": "Tarcza 30 na ścianie jadalni, barwa 2700 K",
+			"en": {
+				"slug": "disc-30",
+				"name": "Disc 30",
+				"source": "LED strip, we replace it in the workshop",
+				"material": "Brushed brass",
+				"lead": "2 weeks",
+				"photo": "Round wall lamp, light spreading over the wall from behind it",
+				"excerpt": "A brass disc with light spilling over the wall from behind it.",
+				"text": [
+					"It stands 6 cm off the wall and shines towards it, so it doesn't dazzle even at eye level. It works well in a hallway or beside a bed."
+				],
+				"second_photo": "Disc 30 on a dining room wall, light at 2700 K"
+			}
 		},
 		{
 			"slug": "stozek-16",
@@ -116,7 +237,11 @@
 			"height": 24,
 			"cord": 150,
 			"price": 320,
-			"colours": [ 2700, 3000, 4000 ],
+			"colours": [
+				2700,
+				3000,
+				4000
+			],
 			"source": "Wymienna żarówka LED, GU10",
 			"material": "Mosiądz szczotkowany",
 			"lead": "2 tygodnie",
@@ -125,7 +250,20 @@
 			"text": [
 				"Cena dotyczy jednej sztuki. Trzy albo pięć stożków montujemy na wspólnej podsufitce, a długość każdego przewodu ustalamy osobno."
 			],
-			"second_photo": "Dwa Stożki 16 nad komodą, barwa 2700 K"
+			"second_photo": "Dwa Stożki 16 nad komodą, barwa 2700 K",
+			"en": {
+				"slug": "cone-16",
+				"name": "Cone 16",
+				"source": "Replaceable LED bulb, GU10",
+				"material": "Brushed brass",
+				"lead": "2 weeks",
+				"photo": "Three brass cones hanging at different heights",
+				"excerpt": "A small lamp for a worktop, a counter or a side table. It hangs alone or in a group.",
+				"text": [
+					"The price is for one lamp. We mount three or five cones on a shared ceiling plate and set the length of each cord separately."
+				],
+				"second_photo": "Two Cone 16 lamps over a chest of drawers, light at 2700 K"
+			}
 		},
 		{
 			"slug": "kopula-40",
@@ -136,7 +274,11 @@
 			"height": 20,
 			"cord": 150,
 			"price": 890,
-			"colours": [ 2700, 3000, 4000 ],
+			"colours": [
+				2700,
+				3000,
+				4000
+			],
 			"source": "Wymienna żarówka LED, E27",
 			"material": "Stal malowana proszkowo, mosiężny rant",
 			"lead": "3 tygodnie",
@@ -144,7 +286,19 @@
 			"excerpt": "Mniejsza wersja Kopuły 60, nad mały stół albo w rzędzie nad wyspę.",
 			"text": [
 				"Ten sam kształt i to samo wykończenie co w Kopule 60. Nad wyspą kuchenną wieszamy zwykle dwie lub trzy, co 70 cm."
-			]
+			],
+			"en": {
+				"slug": "dome-40",
+				"name": "Dome 40",
+				"source": "Replaceable LED bulb, E27",
+				"material": "Powder-coated steel, brass rim",
+				"lead": "3 weeks",
+				"photo": "Three smaller dark green pendant lamps in a row over a worktop",
+				"excerpt": "A smaller Dome 60, for a small table or in a row over a kitchen island.",
+				"text": [
+					"The same shape and finish as the Dome 60. Over a kitchen island we usually hang two or three, 70 cm apart."
+				]
+			}
 		},
 		{
 			"slug": "kula-40",
@@ -155,7 +309,10 @@
 			"height": 49,
 			"cord": 300,
 			"price": 1180,
-			"colours": [ 2700, 3000 ],
+			"colours": [
+				2700,
+				3000
+			],
 			"source": "Wymienna żarówka LED, E27",
 			"material": "Szkło opalowe, mosiądz",
 			"lead": "4 tygodnie",
@@ -163,7 +320,19 @@
 			"excerpt": "Duża kula do wysokich wnętrz i klatek schodowych.",
 			"text": [
 				"Rozświetla całe pomieszczenie, od podłogi po sufit. Gdy sufit jest wyżej niż 3 metry, robimy przewód na wymiar."
-			]
+			],
+			"en": {
+				"slug": "globe-40",
+				"name": "Globe 40",
+				"source": "Replaceable LED bulb, E27",
+				"material": "Opal glass, brass",
+				"lead": "4 weeks",
+				"photo": "Large glowing globe with a brass fitting in a staircase",
+				"excerpt": "A large globe for high rooms and staircases.",
+				"text": [
+					"It lights the whole room, from floor to ceiling. If the ceiling is higher than 3 metres, we make the cord to measure."
+				]
+			}
 		}
 	],
 	"projects": [
@@ -173,7 +342,9 @@
 			"place": "Łódź",
 			"year": 2026,
 			"date": "2026-10-14 10:00:00",
-			"lamps": [ "kopula-60" ],
+			"lamps": [
+				"kopula-60"
+			],
 			"photo": "Jadalnia z długim stołem, nad nim trzy szerokie lampy w jednym rzędzie",
 			"excerpt": "Jedna lampa oświetlała środek stołu, a końce zostawały w cieniu. Trzy Kopuły 60 oświetlają cały blat.",
 			"text": [
@@ -181,9 +352,35 @@
 				"Zawiesiliśmy trzy Kopuły 60 w jednym rzędzie, co 125 cm, na wspólnym obwodzie ze ściemniaczem. Ściany zostały ciemne, więc wieczorem widać głównie stół i ludzi."
 			],
 			"gallery": [
-				{ "file": "stol-od-konca", "alt": "Długi stół widziany od końca, trzy lampy w jednej linii" },
-				{ "file": "stol-z-bliska", "alt": "Klosze trzech lamp widziane z miejsca przy stole" }
-			]
+				{
+					"file": "stol-od-konca",
+					"alt": "Długi stół widziany od końca, trzy lampy w jednej linii"
+				},
+				{
+					"file": "stol-z-bliska",
+					"alt": "Klosze trzech lamp widziane z miejsca przy stole"
+				}
+			],
+			"en": {
+				"slug": "table-for-ten",
+				"name": "Three lamps over a table for ten",
+				"photo": "Dining room with a long table, three wide lamps in a row above it",
+				"excerpt": "One lamp lit the middle of the table and left the ends in shadow. Three Dome 60 lamps light all of it.",
+				"text": [
+					"The table is four metres long. A single lamp used to hang over it, so people at the ends ate almost in the dark.",
+					"We hung three Dome 60 lamps in one row, 125 cm apart, on a shared circuit with a dimmer. The walls stayed dark, so in the evening you mostly see the table and the people."
+				],
+				"gallery": [
+					{
+						"file": "stol-od-konca",
+						"alt": "The long table seen from its end, three lamps in one line"
+					},
+					{
+						"file": "stol-z-bliska",
+						"alt": "The shades of the three lamps seen from a seat at the table"
+					}
+				]
+			}
 		},
 		{
 			"slug": "klatka-schodowa",
@@ -191,7 +388,10 @@
 			"place": "Zgierz",
 			"year": 2026,
 			"date": "2026-04-22 10:00:00",
-			"lamps": [ "kula-40", "kula-25" ],
+			"lamps": [
+				"kula-40",
+				"kula-25"
+			],
 			"photo": "Wysoka klatka schodowa, nad schodami wiszą świecące kule na różnych wysokościach",
 			"excerpt": "Dwa piętra bez okna. Kule wiszą na różnych wysokościach i oświetlają każdy stopień.",
 			"text": [
@@ -199,9 +399,35 @@
 				"Zawiesiliśmy trzy Kule 40 i dwie Kule 25, każdą na innej wysokości. Przewody mają od dwóch do czterech metrów. Długość każdego ustaliliśmy na miejscu, przy zapalonych lampach."
 			],
 			"gallery": [
-				{ "file": "klatka-z-gory", "alt": "Kule widziane z góry schodów" },
-				{ "file": "klatka-z-dolu", "alt": "Pięć szklanych kul widzianych z dołu schodów" }
-			]
+				{
+					"file": "klatka-z-gory",
+					"alt": "Kule widziane z góry schodów"
+				},
+				{
+					"file": "klatka-z-dolu",
+					"alt": "Pięć szklanych kul widzianych z dołu schodów"
+				}
+			],
+			"en": {
+				"slug": "staircase",
+				"name": "Five globes in a staircase",
+				"photo": "High staircase, glowing globes hanging above the steps at different heights",
+				"excerpt": "Two floors without a window. The globes hang at different heights and light every step.",
+				"text": [
+					"The staircase is six and a half metres high and has no window. There was a bulb at the bottom, and the top was dark.",
+					"We hung three Globe 40 lamps and two Globe 25 lamps, each at a different height. The cords are two to four metres long. We settled the length of each one on site, with the lamps lit."
+				],
+				"gallery": [
+					{
+						"file": "klatka-z-gory",
+						"alt": "The globes seen from the top of the stairs"
+					},
+					{
+						"file": "klatka-z-dolu",
+						"alt": "Five glass globes seen from the bottom of the stairs"
+					}
+				]
+			}
 		},
 		{
 			"slug": "kacik-do-czytania",
@@ -209,7 +435,10 @@
 			"place": "Pabianice",
 			"year": 2025,
 			"date": "2025-11-18 10:00:00",
-			"lamps": [ "zuraw-160", "tarcza-30" ],
+			"lamps": [
+				"zuraw-160",
+				"tarcza-30"
+			],
 			"photo": "Fotel pod lampą do czytania, obok na ścianie okrągły kinkiet z poświatą",
 			"excerpt": "Lampa stojąca z długim przewodem i kinkiet, który świeci na ścianę.",
 			"text": [
@@ -217,27 +446,137 @@
 				"Z drugiej strony fotela wisi Tarcza. Zastąpiła lampę sufitową, która świeciła prosto w oczy."
 			],
 			"gallery": [
-				{ "file": "kacik-lampa", "alt": "Klosz lampy do czytania nad oparciem fotela, obok mosiężny kinkiet" },
-				{ "file": "kacik-z-bliska", "alt": "Fotel z bliska, nad nim klosz lampy do czytania" }
-			]
+				{
+					"file": "kacik-lampa",
+					"alt": "Klosz lampy do czytania nad oparciem fotela, obok mosiężny kinkiet"
+				},
+				{
+					"file": "kacik-z-bliska",
+					"alt": "Fotel z bliska, nad nim klosz lampy do czytania"
+				}
+			],
+			"en": {
+				"slug": "reading-corner",
+				"name": "A reading corner by a wall without a socket",
+				"photo": "Armchair under a reading lamp, a round wall lamp glowing beside it",
+				"excerpt": "A floor lamp with a long cord, and a wall lamp that shines at the wall.",
+				"text": [
+					"The nearest socket was three metres from the armchair. We gave the Crane a longer braided cord and ran it along the skirting board.",
+					"On the other side of the armchair hangs a Disc. It replaced a ceiling lamp that shone straight into people's eyes."
+				],
+				"gallery": [
+					{
+						"file": "kacik-lampa",
+						"alt": "Shade of the reading lamp above the back of the armchair, a brass wall lamp beside it"
+					},
+					{
+						"file": "kacik-z-bliska",
+						"alt": "The armchair up close, the shade of the reading lamp above it"
+					}
+				]
+			}
 		}
 	],
 	"pages": [
 		{
 			"slug": "start",
 			"name": "Strona główna",
-			"patterns": [ "pokoj", "wybrane-lampy", "trzy-barwy", "ostatnia-realizacja", "klosz", "zapytaj" ],
-			"front": true
+			"patterns": [
+				"pokoj",
+				"wybrane-lampy",
+				"trzy-barwy",
+				"ostatnia-realizacja",
+				"klosz",
+				"zapytaj"
+			],
+			"front": true,
+			"en": {
+				"slug": "home",
+				"name": "Home"
+			}
 		},
-		{ "slug": "pracownia", "name": "Pracownia", "patterns": [ "pracownia", "zapytaj" ] },
-		{ "slug": "kontakt",
-			"excerpt": "Opisz miejsce, które chcesz oświetlić, i wyślij zapytanie do pracowni. To strona pokazowa: firma jest zmyślona.", "name": "Kontakt", "patterns": [ "kontakt" ] },
-		{ "slug": "polityka-prywatnosci", "name": "Polityka prywatności", "patterns": [ "prywatnosc" ], "privacy": true }
+		{
+			"slug": "pracownia",
+			"name": "Pracownia",
+			"patterns": [
+				"pracownia",
+				"zapytaj"
+			],
+			"en": {
+				"slug": "workshop",
+				"name": "Workshop"
+			}
+		},
+		{
+			"slug": "kontakt",
+			"excerpt": "Opisz miejsce, które chcesz oświetlić, i wyślij zapytanie do pracowni. To strona pokazowa: firma jest zmyślona.",
+			"name": "Kontakt",
+			"patterns": [
+				"kontakt"
+			],
+			"en": {
+				"slug": "contact",
+				"name": "Contact",
+				"excerpt": "Describe the place you want to light and send an enquiry to the workshop. This is a demo site: the company is made up."
+			}
+		},
+		{
+			"slug": "polityka-prywatnosci",
+			"name": "Polityka prywatności",
+			"patterns": [
+				"prywatnosc"
+			],
+			"privacy": true,
+			"en": {
+				"slug": "privacy",
+				"name": "Privacy policy"
+			}
+		}
 	],
-	"menu": [
-		{ "label": "Lampy", "url": "/lampy/" },
-		{ "label": "Realizacje", "url": "/realizacje/" },
-		{ "label": "Pracownia", "url": "/pracownia/" },
-		{ "label": "Kontakt", "url": "/kontakt/" }
-	]
+	"menu": {
+		"pl": {
+			"slug": "menu-glowne",
+			"name": "Menu główne",
+			"links": [
+				{
+					"label": "Lampy",
+					"url": "/lampy/"
+				},
+				{
+					"label": "Realizacje",
+					"url": "/realizacje/"
+				},
+				{
+					"label": "Pracownia",
+					"url": "/pracownia/"
+				},
+				{
+					"label": "Kontakt",
+					"url": "/kontakt/"
+				}
+			]
+		},
+		"en": {
+			"slug": "main-menu",
+			"name": "Main menu (English)",
+			"links": [
+				{
+					"label": "Lamps",
+					"url": "/en/lamps/"
+				},
+				{
+					"label": "Projects",
+					"url": "/en/projects/"
+				},
+				{
+					"label": "Workshop",
+					"url": "/en/workshop/"
+				},
+				{
+					"label": "Contact",
+					"url": "/en/contact/"
+				}
+			]
+		}
+	}
 }
