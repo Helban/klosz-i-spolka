@@ -37,6 +37,8 @@ final class Plugin {
 		add_action( 'admin_notices', $this->warn_about_missing_build( ... ) );
 		add_action( 'enqueue_block_editor_assets', $this->enqueue_editor_panels( ... ) );
 
+		( new Languages() )->register();
+		( new Addresses() )->register();
 		( new Catalogue() )->register();
 		( new Catalogue_Headings() )->register();
 		( new Page_Meta() )->register();
@@ -72,7 +74,7 @@ final class Plugin {
 	}
 
 	/**
-	 * Loads the Polish interface; the source strings are English.
+	 * Loads the translations; the source strings are English.
 	 */
 	private function load_translations(): void {
 		load_plugin_textdomain( 'klosz-katalog', false, dirname( plugin_basename( $this->plugin_file ) ) . '/languages' );

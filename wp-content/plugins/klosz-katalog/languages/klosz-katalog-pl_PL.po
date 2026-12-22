@@ -111,7 +111,7 @@ msgid "Diameter"
 msgstr "Średnica"
 
 #: build/lamp-filters/render.php:49
-msgid "Kind"
+msgid "Type"
 msgstr "Rodzaj"
 
 #: build/lamp-filters/render.php:50

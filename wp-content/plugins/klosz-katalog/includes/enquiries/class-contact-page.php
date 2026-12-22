@@ -7,6 +7,8 @@
 
 namespace Klosz\Enquiries;
 
+use Klosz\Addresses;
+use Klosz\Languages;
 use WP_Block;
 
 /**
@@ -37,7 +39,9 @@ final class Contact_Page {
 	 * Whether the visitor is on the page with the form.
 	 */
 	public static function is_shown(): bool {
-		return is_page( (int) get_option( self::PAGE ) ) && 0 !== (int) get_option( self::PAGE );
+		$page_id = (int) get_option( self::PAGE );
+
+		return 0 !== $page_id && is_page( Languages::versions_of( $page_id ) );
 	}
 
 	/**
@@ -84,6 +88,6 @@ final class Contact_Page {
 			return null;
 		}
 
-		return add_query_arg( Form::LAMP_PARAMETER, $lamp->post_name, get_permalink( $page_id ) );
+		return add_query_arg( Addresses::parameter( Form::ABOUT ), $lamp->post_name, get_permalink( Languages::in_current( $page_id ) ) );
 	}
 }

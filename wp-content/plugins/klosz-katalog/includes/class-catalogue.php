@@ -30,7 +30,7 @@ final class Catalogue {
 	 */
 	public static function current_filters(): Lamp_Filters {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- A read-only, shareable catalogue address.
-		$parameters = wp_unslash( $_GET );
+		$parameters = Addresses::read( wp_unslash( $_GET ) );
 
 		if ( is_tax( Lamps::KIND ) ) {
 			$parameters[ Lamp_Filters::KIND ] = get_queried_object()->slug;
@@ -62,7 +62,7 @@ final class Catalogue {
 
 		// The page of a kind is already limited to it.
 		if ( $is_archive ) {
-			$query->set( 'tax_query', $filters->tax_query() );
+			$query->set( 'tax_query', array( ...array_filter( (array) $query->get( 'tax_query' ) ), ...$filters->tax_query() ) );
 		}
 
 		$query->set( 'meta_query', $filters->meta_query() );

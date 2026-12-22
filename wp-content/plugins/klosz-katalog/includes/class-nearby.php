@@ -35,7 +35,10 @@ final class Nearby {
 				'post_type'      => Projects::POST_TYPE,
 				'posts_per_page' => self::MOST_PROJECTS,
 				'meta_key'       => Projects::LAMP, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Tens of projects.
-				'meta_value'     => $this->lamp_id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- As above.
+				// A project may still name the other version of a lamp translated after it.
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- As above.
+				'meta_value'     => Languages::versions_of( $this->lamp_id ),
+				'meta_compare'   => 'IN',
 			)
 		);
 	}

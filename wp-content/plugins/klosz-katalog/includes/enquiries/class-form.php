@@ -7,7 +7,9 @@
 
 namespace Klosz\Enquiries;
 
+use Klosz\Addresses;
 use Klosz\Lamps;
+use Klosz\Languages;
 
 /**
  * A plain form: it works without scripts, and the redirect after sending keeps a reload from
@@ -18,8 +20,11 @@ use Klosz\Lamps;
  */
 final class Form {
 
-	public const LAMP_PARAMETER = 'lampa';
-	public const SENT_PARAMETER = 'wyslane';
+	/**
+	 * Words after the question mark in the address of the page with the form.
+	 */
+	public const ABOUT = 'lampa';
+	public const SENT  = 'wyslane';
 
 	/**
 	 * A field people do not see and spam robots fill in.
@@ -69,7 +74,7 @@ final class Form {
 	 */
 	public static function is_sent(): bool {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only chooses which text to show.
-		return isset( $_GET[ self::SENT_PARAMETER ] );
+		return isset( Addresses::read( wp_unslash( $_GET ) )[ self::SENT ] );
 	}
 
 	/**
@@ -83,7 +88,7 @@ final class Form {
 
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Enquiry::from_form() cleans every field.
 		if ( $this->accept( wp_unslash( $_POST['enquiry'] ) ) ) {
-			wp_safe_redirect( add_query_arg( self::SENT_PARAMETER, 1, get_permalink() ), 303 );
+			wp_safe_redirect( add_query_arg( Addresses::parameter( self::SENT ), 1, get_permalink() ), 303 );
 			exit;
 		}
 		// phpcs:enable
@@ -173,9 +178,9 @@ final class Form {
 	private static function lamp_from_address(): int {
 		// Only chooses a published lamp, and is sanitized on the next line.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		$slug = wp_unslash( $_GET[ self::LAMP_PARAMETER ] ?? '' );
+		$slug = Addresses::read( wp_unslash( $_GET ) )[ self::ABOUT ] ?? '';
 		$lamp = is_string( $slug ) && '' !== $slug ? get_page_by_path( sanitize_title( $slug ), OBJECT, Lamps::POST_TYPE ) : null;
 
-		return $lamp ? Enquiry::lamp_to_ask_about( $lamp->ID ) : 0;
+		return $lamp ? Enquiry::lamp_to_ask_about( Languages::in_current( $lamp->ID ) ) : 0;
 	}
 }

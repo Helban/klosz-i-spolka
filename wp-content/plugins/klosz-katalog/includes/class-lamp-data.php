@@ -124,8 +124,8 @@ final class Lamp_Data {
 	/**
 	 * A numeric field ready to print, or '' when it was left empty.
 	 *
-	 * Thousands are split with a no-break space rather than by number_format_i18n(): the Polish
-	 * language pack leaves its thousands separator as a comma, and "1,290" reads as 1.29 there.
+	 * Not by number_format_i18n(): the Polish language pack leaves its thousands separator as a
+	 * comma, and "1,290" reads as 1.29 there. Polish splits thousands with a no-break space.
 	 *
 	 * @param string $field Meta key.
 	 */
@@ -136,9 +136,10 @@ final class Lamp_Data {
 			return '';
 		}
 
-		$decimals     = floor( $number ) === $number ? 0 : 1;
-		$decimal_mark = $GLOBALS['wp_locale']->number_format['decimal_point'];
+		$decimals  = floor( $number ) === $number ? 0 : 1;
+		$marks     = $GLOBALS['wp_locale']->number_format;
+		$thousands = str_starts_with( get_locale(), 'pl' ) ? "\u{00A0}" : $marks['thousands_sep'];
 
-		return number_format( $number, $decimals, $decimal_mark, "\u{00A0}" );
+		return number_format( $number, $decimals, $marks['decimal_point'], $thousands );
 	}
 }

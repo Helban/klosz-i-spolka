@@ -12,7 +12,7 @@ namespace Klosz;
 defined( 'ABSPATH' ) || exit;
 
 $klosz_project_id = (int) ( $block->context['postId'] ?? get_the_ID() );
-$klosz_lamp_ids   = Fields::repeated( $klosz_project_id, Projects::LAMP );
+$klosz_lamp_ids   = array_unique( array_map( Languages::in_current( ... ), Fields::repeated( $klosz_project_id, Projects::LAMP ) ) );
 
 if ( ! $klosz_lamp_ids || post_password_required( $klosz_project_id ) ) {
 	return;

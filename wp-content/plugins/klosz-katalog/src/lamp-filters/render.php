@@ -46,12 +46,12 @@ $klosz_selects = array(
 		data-wp-on--submit="actions.submit"
 	>
 		<fieldset class="lamp-filters__kinds">
-			<legend><?php esc_html_e( 'Kind', 'klosz-katalog' ); ?></legend>
+			<legend><?php esc_html_e( 'Type', 'klosz-katalog' ); ?></legend>
 			<?php foreach ( array( '' => __( 'All', 'klosz-katalog' ) ) + $klosz_kinds as $klosz_slug => $klosz_name ) : ?>
 				<label>
 					<input
 						type="radio"
-						name="<?php echo esc_attr( Lamp_Filters::KIND ); ?>"
+						name="<?php echo esc_attr( Addresses::parameter( Lamp_Filters::KIND ) ); ?>"
 						value="<?php echo esc_attr( $klosz_slug ); ?>"
 						<?php checked( $klosz_filters->kind, $klosz_slug ); ?>
 						<?php disabled( '' !== $klosz_slug && $klosz_slug !== $klosz_filters->kind && $klosz_offered->is_dead_end( Lamp_Filters::KIND, $klosz_slug ) ); ?>
@@ -63,11 +63,11 @@ $klosz_selects = array(
 		<?php foreach ( $klosz_selects as list( $klosz_name, $klosz_label, $klosz_choices, $klosz_chosen ) ) : ?>
 			<label class="lamp-filters__choice">
 				<span><?php echo esc_html( $klosz_label ); ?></span>
-				<select name="<?php echo esc_attr( $klosz_name ); ?>">
+				<select name="<?php echo esc_attr( Addresses::parameter( $klosz_name ) ); ?>">
 					<option value=""><?php esc_html_e( 'any', 'klosz-katalog' ); ?></option>
 					<?php foreach ( $klosz_choices as $klosz_key => $klosz_text ) : ?>
 						<option
-							value="<?php echo esc_attr( $klosz_key ); ?>"
+							value="<?php echo esc_attr( Addresses::choice( (string) $klosz_key ) ); ?>"
 							<?php selected( $klosz_chosen, (string) $klosz_key ); ?>
 							<?php disabled( (string) $klosz_key !== $klosz_chosen && $klosz_offered->is_dead_end( $klosz_name, (string) $klosz_key ) ); ?>
 						>

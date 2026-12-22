@@ -20,12 +20,17 @@ final class Notification {
 	 * @return bool Whether the server took the message.
 	 */
 	public static function send( Enquiry $enquiry, int $enquiry_id ): bool {
-		return wp_mail(
-			Settings::recipient(),
-			self::subject( $enquiry ),
-			self::text( $enquiry, $enquiry_id ),
-			array( self::reply_to( $enquiry ) )
-		);
+		// The owner reads it in the site's own language, whichever version the visitor wrote from.
+		$owners_language = (string) get_option( 'WPLANG' );
+		$is_switched     = switch_to_locale( '' === $owners_language ? 'en_US' : $owners_language );
+		$subject         = self::subject( $enquiry );
+		$text            = self::text( $enquiry, $enquiry_id );
+
+		if ( $is_switched ) {
+			restore_previous_locale();
+		}
+
+		return wp_mail( Settings::recipient(), $subject, $text, array( self::reply_to( $enquiry ) ) );
 	}
 
 	/**
