@@ -210,14 +210,14 @@
 			"year": 2025,
 			"date": "2025-11-18 10:00:00",
 			"lamps": [ "zuraw-160", "tarcza-30" ],
-			"photo": "Niebieski fotel oświetlony lampą do czytania, obok kinkiet z poświatą",
+			"photo": "Fotel pod lampą do czytania, obok na ścianie okrągły kinkiet z poświatą",
 			"excerpt": "Lampa stojąca z długim przewodem i kinkiet, który świeci na ścianę.",
 			"text": [
 				"Najbliższe gniazdko było trzy metry od fotela. Żuraw dostał dłuższy przewód w oplocie, poprowadzony przy listwie.",
 				"Z drugiej strony fotela wisi Tarcza. Zastąpiła lampę sufitową, która świeciła prosto w oczy."
 			],
 			"gallery": [
-				{ "file": "kacik-lampa", "alt": "Klosz lampy do czytania, w głębi okrągły kinkiet" },
+				{ "file": "kacik-lampa", "alt": "Klosz lampy do czytania nad oparciem fotela, obok mosiężny kinkiet" },
 				{ "file": "kacik-z-bliska", "alt": "Fotel z bliska, nad nim klosz lampy do czytania" }
 			]
 		}
