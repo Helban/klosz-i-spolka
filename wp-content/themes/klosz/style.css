@@ -32,7 +32,6 @@ body {
 
 .wp-site-blocks > main {
 	flex: 1;
-	width: 100%;
 }
 
 :focus-visible {

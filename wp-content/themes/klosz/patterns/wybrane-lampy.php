@@ -20,7 +20,7 @@
 <!-- /wp:group -->
 
 <!-- wp:query {"queryId":11,"query":{"perPage":4,"postType":"klosz_lamp","order":"asc","orderBy":"menu_order","inherit":false}} -->
-<div class="wp-block-query"><!-- wp:post-template {"className":"lamps"} -->
+<div class="wp-block-query"><!-- wp:post-template {"className":"lamps is-one-row"} -->
 <!-- wp:post-featured-image {"aspectRatio":"4/5"} /-->
 
 <!-- wp:post-title {"isLink":true,"level":3} /-->

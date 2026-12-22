@@ -5,6 +5,13 @@
 	gap: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 2vw, 1.75rem);
 }
 
+@media (min-width: 48rem) {
+
+	.lamps.is-one-row {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
 .lamps > li {
 	position: relative;
 	margin: 0;
