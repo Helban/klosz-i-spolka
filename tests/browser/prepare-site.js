@@ -8,8 +8,7 @@ const { request } = require( '@playwright/test' );
  */
 const seedSite = () => {
 	const steps = [
-		'wp language core install pl_PL',
-		'wp site switch-language pl_PL || true',
+		'wp language core install pl_PL --activate',
 		'wp plugin activate klosz-katalog',
 		'wp theme activate klosz',
 		"wp rewrite structure '/%postname%/' --hard",

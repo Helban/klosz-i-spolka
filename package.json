@@ -18,10 +18,12 @@
 		"lint:css": "wp-scripts lint-style \"wp-content/**/*.css\" --allow-empty-input",
 		"i18n:extract": "wp-env run cli --env-cwd=wp-content/plugins/klosz-katalog wp i18n make-pot . languages/klosz-katalog.pot --exclude=src --domain=klosz-katalog",
 		"i18n:compile": "wp-env run cli --env-cwd=wp-content/plugins/klosz-katalog/languages bash -c \"wp i18n make-mo . && wp i18n make-json . --no-purge\"",
-		"test:js": "wp-scripts test-unit-js",
-		"test:browser": "playwright test --config=tests/browser/playwright.config.js"
+		"test:js": "wp-scripts test-unit-js --dir=wp-content",
+		"test:browser": "playwright test --config=tests/browser/playwright.config.js --project=behaviour",
+		"test:layout": "playwright test --config=tests/browser/playwright.config.js --project=layout"
 	},
 	"devDependencies": {
+		"@playwright/test": "1.66.1",
 		"@wordpress/env": "12.4.1",
 		"@wordpress/scripts": "38.0.1",
 		"vite": "8.4.5",

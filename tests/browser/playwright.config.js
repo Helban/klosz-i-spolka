@@ -2,6 +2,14 @@ const { defineConfig, devices } = require( '@playwright/test' );
 
 const { OWNER_SESSION } = require( './owner-session' );
 
+const CHROMIUM = {
+	...devices[ 'Desktop Chrome' ],
+	launchOptions: {
+		// Without a graphics card the room on the front page has nothing to paint with.
+		args: [ '--use-angle=swiftshader', '--enable-unsafe-swiftshader' ],
+	},
+};
+
 module.exports = defineConfig( {
 	testDir: __dirname,
 	globalSetup: require.resolve( './prepare-site' ),
@@ -14,18 +22,7 @@ module.exports = defineConfig( {
 		trace: 'retain-on-failure',
 	},
 	projects: [
-		{
-			name: 'chromium',
-			use: {
-				...devices[ 'Desktop Chrome' ],
-				launchOptions: {
-					// Without a graphics card the room on the front page has nothing to paint with.
-					args: [
-						'--use-angle=swiftshader',
-						'--enable-unsafe-swiftshader',
-					],
-				},
-			},
-		},
+		{ name: 'behaviour', testIgnore: 'layout.spec.js', use: CHROMIUM },
+		{ name: 'layout', testMatch: 'layout.spec.js', use: CHROMIUM },
 	],
 } );
