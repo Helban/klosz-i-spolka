@@ -1,0 +1,5 @@
+/* The editor shows the lit room and lets the words be typed on it. */
+.wp-block-klosz-lit-room.is-in-editor {
+	min-height: 36rem;
+	background: url(../../assets/room/wide/lit.webp) 60% 62% / cover;
+}

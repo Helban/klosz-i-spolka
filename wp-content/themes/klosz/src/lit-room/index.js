@@ -8,6 +8,7 @@ import { registerBlockType } from '@wordpress/blocks';
 import { PanelBody, TextControl } from '@wordpress/components';
 
 import metadata from './block.json';
+import './editor.css';
 import './style.css';
 
 const TEMPLATE = [

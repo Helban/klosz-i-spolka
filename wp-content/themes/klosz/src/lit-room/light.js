@@ -21,7 +21,8 @@ void main() {
 	gl_Position = vec4( corner, 0.0, 1.0 );
 }`;
 
-// AgX tone curve (Troy Sobotka), polynomial fit by Benjamin Wrensch.
+// AgX tone curve (Troy Sobotka); polynomial fit (c) 2024 Missing Deadlines (Benjamin Wrensch), MIT,
+// see THIRD-PARTY.md.
 const FRAGMENT = `
 precision highp float;
 varying vec2 uv;
@@ -86,6 +87,18 @@ const compile = ( gl, kind, source ) => {
 	return shader;
 };
 
+const link = ( gl, shaders ) => {
+	const program = gl.createProgram();
+	shaders.forEach( ( shader ) => gl.attachShader( program, shader ) );
+	gl.linkProgram( program );
+	if ( ! gl.getProgramParameter( program, gl.LINK_STATUS ) ) {
+		throw new Error( gl.getProgramInfoLog( program ) );
+	}
+	// The program keeps what it needs of them.
+	shaders.forEach( ( shader ) => gl.deleteShader( shader ) );
+	return program;
+};
+
 /**
  * Prepares the canvas.
  *
@@ -93,10 +106,10 @@ const compile = ( gl, kind, source ) => {
  * @return {Object} The context with the uniforms the painter sets.
  */
 export const createPainter = ( gl ) => {
-	const program = gl.createProgram();
-	gl.attachShader( program, compile( gl, gl.VERTEX_SHADER, VERTEX ) );
-	gl.attachShader( program, compile( gl, gl.FRAGMENT_SHADER, FRAGMENT ) );
-	gl.linkProgram( program );
+	const program = link( gl, [
+		compile( gl, gl.VERTEX_SHADER, VERTEX ),
+		compile( gl, gl.FRAGMENT_SHADER, FRAGMENT ),
+	] );
 	gl.useProgram( program );
 	gl.bindBuffer( gl.ARRAY_BUFFER, gl.createBuffer() );
 	gl.bufferData(

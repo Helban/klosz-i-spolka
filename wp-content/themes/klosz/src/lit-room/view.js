@@ -11,7 +11,7 @@ const CANVAS_SETTINGS = {
 
 const room = document.querySelector( '[data-lit-room]' );
 const canvas = room.querySelector( 'canvas' );
-const { scenes, texts, catalogue } = JSON.parse(
+const { version, scenes, texts, catalogue } = JSON.parse(
 	room.querySelector( 'script[type="application/json"]' ).textContent
 );
 const buttons = new Map(
@@ -35,7 +35,10 @@ const placeButtons = ( boxOf ) => {
 	}
 };
 
-const stage = new Stage( canvas, room.dataset.litRoom, scenes, placeButtons );
+const layerAddress = ( scene, layer ) =>
+	`${ room.dataset.litRoom }/${ scene }/${ layer }.avif?ver=${ version }`;
+
+const stage = new Stage( canvas, layerAddress, scenes, placeButtons );
 let welcome = [];
 
 const switchLamp = ( name, on ) => {
@@ -176,7 +179,13 @@ const surviveContextLoss = () => {
 const startOnProcessor = () => {
 	let waking = null;
 	const wake = () => {
-		waking ??= paintWith( canvas.getContext( 'webgl', CANVAS_SETTINGS ) );
+		waking ??= paintWith(
+			canvas.getContext( 'webgl', CANVAS_SETTINGS )
+		).catch( ( error ) => {
+			// The next click tries again.
+			waking = null;
+			throw error;
+		} );
 		return waking;
 	};
 	stage.useProcessorOnly();
@@ -189,7 +198,14 @@ const startOnProcessor = () => {
 	listen( wake );
 };
 
-const start = async () => {
+const hasSlowWebgl = () => {
+	const gl = document.createElement( 'canvas' ).getContext( 'webgl' );
+	// Browsers keep only a few contexts alive.
+	gl?.getExtension( 'WEBGL_lose_context' )?.loseContext();
+	return Boolean( gl );
+};
+
+const chooseStart = async () => {
 	const gl = canvas.getContext( 'webgl', {
 		...CANVAS_SETTINGS,
 		failIfMajorPerformanceCaveat: true,
@@ -199,16 +215,23 @@ const start = async () => {
 		await paintWith( gl );
 		listen( async () => {} );
 		lightUp();
-	} else if ( document.createElement( 'canvas' ).getContext( 'webgl' ) ) {
+	} else if ( hasSlowWebgl() ) {
 		startOnProcessor();
 	} else {
 		showStillPicture();
 	}
 };
 
-// The still picture is the page's largest paint; the layers wait for it and for nothing else.
-room.querySelector( 'img' )
-	.decode()
-	.catch( () => {} )
-	.then( start )
-	.catch( showStillPicture );
+const start = async () => {
+	// The still picture is the page's largest paint; the layers wait for it and for nothing else.
+	// Without it the canvas can still show the room.
+	await room.querySelector( 'img' ).decode().catch( window.reportError );
+	try {
+		await chooseStart();
+	} catch ( error ) {
+		window.reportError( error );
+		await showStillPicture();
+	}
+};
+
+start();

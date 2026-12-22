@@ -10,7 +10,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$klosz_room  = get_theme_file_uri( 'assets/room' );
+$klosz_room = get_theme_file_uri( 'assets/room' );
+// A layer kept by the browser must never meet the brightness numbers of a newer one.
+$klosz_ver   = wp_get_theme()->get( 'Version' );
 $klosz_lamps = klosz_room_lamps();
 $klosz_texts = array(
 	'allOff'   => 'Zgaś wszystkie',
@@ -37,6 +39,7 @@ $klosz_texts = array(
 	),
 );
 $klosz_setup = array(
+	'version'   => $klosz_ver,
 	'scenes'    => wp_json_file_decode( get_theme_file_path( 'assets/room/room.json' ), array( 'associative' => true ) ),
 	'texts'     => $klosz_texts,
 	'catalogue' => $klosz_lamps,
@@ -49,10 +52,10 @@ $klosz_alt   = 'Pokój o zmierzchu: skórzany fotel z lampą do czytania, okrąg
 		<?php foreach ( array( 'dusk', 'lit' ) as $klosz_poster ) : ?>
 			<picture class="is-<?php echo esc_attr( $klosz_poster ); ?>">
 				<?php foreach ( array( 'avif', 'webp' ) as $klosz_format ) : ?>
-					<source media="(max-aspect-ratio: 4/5)" type="image/<?php echo esc_attr( $klosz_format ); ?>" srcset="<?php echo esc_url( "{$klosz_room}/phone/{$klosz_poster}.{$klosz_format}" ); ?>">
-					<source type="image/<?php echo esc_attr( $klosz_format ); ?>" srcset="<?php echo esc_url( "{$klosz_room}/wide/{$klosz_poster}.{$klosz_format}" ); ?>">
+					<source media="(max-aspect-ratio: 4/5)" type="image/<?php echo esc_attr( $klosz_format ); ?>" srcset="<?php echo esc_url( "{$klosz_room}/phone/{$klosz_poster}.{$klosz_format}?ver={$klosz_ver}" ); ?>">
+					<source type="image/<?php echo esc_attr( $klosz_format ); ?>" srcset="<?php echo esc_url( "{$klosz_room}/wide/{$klosz_poster}.{$klosz_format}?ver={$klosz_ver}" ); ?>">
 				<?php endforeach; ?>
-				<img src="<?php echo esc_url( "{$klosz_room}/wide/{$klosz_poster}.webp" ); ?>" width="2200" height="1238" decoding="async"
+				<img src="<?php echo esc_url( "{$klosz_room}/wide/{$klosz_poster}.webp?ver={$klosz_ver}" ); ?>" width="2200" height="1238" decoding="async"
 					<?php if ( 'dusk' === $klosz_poster ) : ?>
 						fetchpriority="high" alt="<?php echo esc_attr( $klosz_alt ); ?>"
 					<?php else : ?>

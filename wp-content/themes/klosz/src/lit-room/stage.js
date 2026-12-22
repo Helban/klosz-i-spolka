@@ -45,13 +45,13 @@ export class Stage {
 	 * Binds the room to its canvas.
 	 *
 	 * @param {HTMLCanvasElement}                              canvas       Canvas to paint on.
-	 * @param {string}                                         address      Directory with the light layers.
+	 * @param {(scene: string, layer: string) => string}       layerAddress Where a light layer is.
 	 * @param {Object}                                         scenes       Contents of room.json.
 	 * @param {(boxOf: (name: string) => Object|null) => void} placeButtons Puts the buttons over the lamps.
 	 */
-	constructor( canvas, address, scenes, placeButtons ) {
+	constructor( canvas, layerAddress, scenes, placeButtons ) {
 		this.canvas = canvas;
-		this.address = address;
+		this.layerAddress = layerAddress;
 		this.scenes = scenes;
 		this.placeButtons = placeButtons;
 		new window.ResizeObserver( () => this.fit() ).observe( canvas );
@@ -169,7 +169,7 @@ export class Stage {
 	#loadLayers( name ) {
 		return Promise.all(
 			LAYERS.map( ( layer ) =>
-				loadPicture( `${ this.address }/${ name }/${ layer }.avif` )
+				loadPicture( this.layerAddress( name, layer ) )
 			)
 		);
 	}

@@ -255,12 +255,6 @@
 	margin-left: auto;
 }
 
-/* The editor shows the same picture and lets the words be typed on it. */
-.wp-block-klosz-lit-room.is-in-editor {
-	min-height: 36rem;
-	background: url(../../assets/room/wide/lit.webp) 60% 62% / cover;
-}
-
 /* Short windows: laptops with scaling, phones on their side. */
 @media (min-aspect-ratio: 4 / 5) and (max-height: 46rem) {
 

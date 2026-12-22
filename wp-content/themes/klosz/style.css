@@ -94,13 +94,13 @@ a {
 }
 
 /* On the front page the header lies on the picture of the room. */
-.home .wp-site-blocks > header {
+.home .wp-site-blocks:has(.wp-block-klosz-lit-room) > header {
 	position: absolute;
 	z-index: 4;
 	inset: 0 0 auto;
 }
 
-.admin-bar.home .wp-site-blocks > header {
+.admin-bar.home .wp-site-blocks:has(.wp-block-klosz-lit-room) > header {
 	top: var(--wp-admin--admin-bar--height, 32px);
 }
 
