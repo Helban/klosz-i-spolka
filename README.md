@@ -28,11 +28,14 @@ Needs Docker, Node 22.22.2+ or 24.15+, and Composer.
 | `content` | seed content: texts in `content.json`, photos, import script |
 | `design` | the rendered pictures and the scripts that make them |
 | `tests` | PHPUnit integration tests |
+| `checks` | opens every page in fourteen window sizes and reports broken layout |
 
 ## Check it
 
     npm run lint && composer lint
     npm run env:test && composer test
+    npm run test:js
+    python3 checks/layout_sweep.py http://localhost:8894 /tmp/sweep      # needs playwright
 
 ## Business rules and traps
 
@@ -45,11 +48,35 @@ Needs Docker, Node 22.22.2+ or 24.15+, and Composer.
 - Filters are a plain GET form. `view.js` only replaces the list without a page load.
 - Lamps are ordered by "Position in the catalogue" (WordPress's `menu_order`), then by name. A new lamp
   has 0, so it starts at the top; the seed numbers its lamps 10, 20, 30.
-- Each kind has an indexable page (`/rodzaj-lamp/wiszace/`) with the same catalogue.
+- Each kind has an indexable page (`/rodzaj-lamp/wiszace/`) with the same catalogue. The kind's
+  description is that page's heading ("Lampy wiszące"); its name is the short label in the filters.
+- Filters that would find nothing are disabled, so a visitor cannot click into an empty list.
+- The room on the front page shows six particular lamps. `inc/room-lamps.php` ties them to the
+  catalogue by slug; a lamp the owner deletes keeps a plain description there and loses its link.
+- The menu is an ordinary navigation the owner edits; the header shows the newest one.
+- Description, canonical address, link preview and product data come from `Page_Meta`. It stays quiet
+  when Yoast or Rank Math is active.
 - Power and sizes keep one decimal; ranges in the filters meet without a gap (10 W is "up to 10").
 - Numbers are printed by `Lamp_Data`, not `number_format_i18n()`: the Polish pack would print 1,290.
 - Interface strings are English in the code, Polish in `languages/`. After changing one:
   `npm run build`, `npm run i18n:extract`, edit the `.po`, `npm run i18n:compile`. A test extracts the
   strings from the code again and compares them with the `.po` both ways.
 
+## The room on the front page
+
+`design/render/interior.py` renders the room seven times, each time with one light on. The block adds
+the layers up in linear light on a WebGL canvas, so a switch is a weight and a colour of light is a
+tint. Without a graphics card the visitor gets a picture of the lit room and painting starts with the
+first click; without WebGL or scripts the picture stays.
+
+The layers are AVIF files stored as RGB, not YUV: browsers round YUV differently and dark walls
+turned pink in steps. Each holds the cube root of light divided by its peak (`room.json`).
+
 ## Deploy
+
+    npm ci && npm run build && npm run i18n:compile
+
+Upload `wp-content/themes/klosz` and `wp-content/plugins/klosz-katalog` without their `src`
+directories, activate both, then save Settings > Permalinks once. The server has to send `.avif` as
+`image/avif` (Apache: `AddType image/avif .avif`). A theme uploaded without `build/` says so in the
+dashboard.
