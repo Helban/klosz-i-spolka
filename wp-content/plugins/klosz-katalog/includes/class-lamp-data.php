@@ -44,14 +44,14 @@ final class Lamp_Data {
 		return array_filter(
 			array(
 				/* translators: %s: power in watts. */
-				__( 'Power', 'klosz-katalog' )     => $power ? sprintf( __( '%s W', 'klosz-katalog' ), $power ) : '',
+				__( 'Power', 'klosz-katalog' )           => $power ? sprintf( __( '%s W', 'klosz-katalog' ), $power ) : '',
 				__( 'Colour of light', 'klosz-katalog' ) => $this->colours(),
-				__( 'Light source', 'klosz-katalog' ) => $this->text( Lamps::SOURCE ),
-				__( 'Diameter', 'klosz-katalog' )  => $this->length( Lamps::DIAMETER ),
-				__( 'Height', 'klosz-katalog' )    => $this->length( Lamps::HEIGHT ),
-				__( 'Cord', 'klosz-katalog' )      => $this->length( Lamps::CORD ),
-				__( 'Material', 'klosz-katalog' )  => $this->text( Lamps::MATERIAL ),
-				__( 'Lead time', 'klosz-katalog' ) => $this->text( Lamps::LEAD ),
+				__( 'Light source', 'klosz-katalog' )    => $this->text( Lamps::SOURCE ),
+				__( 'Diameter', 'klosz-katalog' )        => $this->length( Lamps::DIAMETER ),
+				__( 'Height', 'klosz-katalog' )          => $this->length( Lamps::HEIGHT ),
+				__( 'Cord', 'klosz-katalog' )            => $this->length( Lamps::CORD ),
+				__( 'Material', 'klosz-katalog' )        => $this->text( Lamps::MATERIAL ),
+				__( 'Lead time', 'klosz-katalog' )       => $this->text( Lamps::LEAD ),
 			)
 		);
 	}

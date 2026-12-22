@@ -22,10 +22,7 @@ const Edit = ( props ) => (
 						},
 						{
 							value: 'summary',
-							label: __(
-								'Power and size',
-								'klosz-katalog'
-							),
+							label: __( 'Power and size', 'klosz-katalog' ),
 						},
 						{
 							value: 'price',

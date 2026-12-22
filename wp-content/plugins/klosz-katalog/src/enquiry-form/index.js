@@ -36,10 +36,7 @@ const Edit = ( { attributes, setAttributes } ) => (
 					onChange={ ( intro ) => setAttributes( { intro } ) }
 				/>
 				<TextareaControl
-					label={ __(
-						'Text under the button',
-						'klosz-katalog'
-					) }
+					label={ __( 'Text under the button', 'klosz-katalog' ) }
 					help={ __(
 						'For example: what happens with the data.',
 						'klosz-katalog'
@@ -56,9 +53,7 @@ const Edit = ( { attributes, setAttributes } ) => (
 				skipBlockSupportAttributes
 			/>
 		</Disabled>
-		<h2>
-			{ __( 'After sending the visitor sees:', 'klosz-katalog' ) }
-		</h2>
+		<h2>{ __( 'After sending the visitor sees:', 'klosz-katalog' ) }</h2>
 		<InnerBlocks template={ TEMPLATE } />
 	</div>
 );

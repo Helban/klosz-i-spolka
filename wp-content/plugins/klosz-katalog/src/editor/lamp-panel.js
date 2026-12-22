@@ -87,10 +87,7 @@ const describeTexts = () => [
 	{
 		name: 'klosz_light_source',
 		label: __( 'Light source', 'klosz-katalog' ),
-		help: __(
-			'For example: replaceable LED bulb, E27.',
-			'klosz-katalog'
-		),
+		help: __( 'For example: replaceable LED bulb, E27.', 'klosz-katalog' ),
 	},
 	{
 		name: 'klosz_material',
@@ -123,10 +120,7 @@ const LampFields = () => {
 			{ numberField( {
 				name: 'klosz_price_from',
 				label: __( 'Price from (PLN)', 'klosz-katalog' ),
-				help: __(
-					'Leave empty to hide the price.',
-					'klosz-katalog'
-				),
+				help: __( 'Leave empty to hide the price.', 'klosz-katalog' ),
 				step: 1,
 			} ) }
 			{ numberField( {

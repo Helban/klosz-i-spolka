@@ -356,7 +356,7 @@ a {
 /* The form, and beside it the other ways to reach the workshop. */
 .contact {
 	display: grid;
-	grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+	grid-template-columns: minmax(0, 7fr) minmax(17.5rem, 4fr);
 	gap: 3rem clamp(2rem, 8vw, 8rem);
 	align-items: start;
 }

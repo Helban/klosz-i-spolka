@@ -15,6 +15,7 @@ Needs Docker, Node 22.22.2+ or 24.15+, and Composer.
     npm run env:start          # http://localhost:8894, admin / password
     npm run i18n:compile       # Polish interface
     npx wp-env run cli wp language core install pl_PL --activate
+    npx wp-env run cli wp rewrite structure '/%postname%/' --hard
     npx wp-env run cli wp eval-file wp-content/site-content/seed.php --user=admin
 
 ## Directories
