@@ -1,7 +1,7 @@
 /**
  * Theme Name:        Klosz i Spółka
  * Description:       Block theme of a lamp maker, dark until you light it.
- * Version:           0.2.0
+ * Version:           0.3.0
  * Author:            Adam Kramarczyk
  * Author URI:        https://helban.dev
  * Text Domain:       klosz
@@ -12,14 +12,19 @@
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  */
 
-/*
- * From the window's edge to the text column, for sections that bleed.
- * On body, because that is where WordPress sets the padding it reads.
- */
+html {
+	color-scheme: dark;
+
+	/* Without it every page without a scrollbar sits a few pixels to the right. */
+	scrollbar-gutter: stable;
+}
+
+/* On body, because that is where WordPress sets the padding it reads. */
 body {
 	--gutter: var(--wp--style--root--padding-left, 1.25rem);
-	--column-edge: calc((100vw - 80rem) / 2);
-	--page-edge: max(var(--gutter), var(--column-edge));
+	--column: 80rem;
+	--measure: 42rem;
+	--line: rgb(255 255 255 / 0.16);
 }
 
 /* The footer stays at the bottom of short pages. */
@@ -43,13 +48,22 @@ h1,
 h2,
 h3 {
 	text-wrap: balance;
+	overflow-wrap: break-word;
 }
 
 p {
 	text-wrap: pretty;
 }
 
-.wp-site-blocks > * + * {
+/* An address or an e-mail must not run off a phone with enlarged text. */
+a {
+	overflow-wrap: anywhere;
+}
+
+/* Sections touch, each with its own padding. The last selector: editor. */
+.wp-site-blocks > * + *,
+.wp-site-blocks .wp-block-post-content > .alignfull,
+.editor-styles-wrapper .is-root-container > .alignfull {
 	margin-block-start: 0;
 }
 
@@ -57,7 +71,7 @@ p {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 2rem;
+	gap: 1rem 2rem;
 	padding-block: 1.25rem;
 }
 
@@ -67,8 +81,9 @@ p {
 
 .site-header .wp-block-site-title a {
 	font-family: var(--wp--preset--font-family--display);
-	font-size: 1.25rem;
+	font-size: min(1.25rem, 6.5vw);
 	font-weight: 400;
+	white-space: nowrap;
 	color: var(--wp--preset--color--white);
 	text-decoration: none;
 }
@@ -76,7 +91,7 @@ p {
 /* On the front page the header lies on the picture of the room. */
 .home .wp-site-blocks > header {
 	position: absolute;
-	z-index: 3;
+	z-index: 4;
 	inset: 0 0 auto;
 }
 
@@ -92,6 +107,10 @@ p {
 	color: var(--wp--preset--color--mist);
 }
 
+.wp-block-query > .lead {
+	max-width: var(--measure);
+}
+
 .section-head {
 	display: flex;
 	flex-wrap: wrap;
@@ -100,35 +119,79 @@ p {
 	gap: 0.75rem 2rem;
 }
 
+.section-head > * {
+	margin-block: 0;
+}
+
+/*
+ * Text starts at the same edge as the title and stops at a readable width;
+ * photos and galleries between paragraphs may use the whole column. Padding,
+ * because WordPress centres everything here with !important margins. The post
+ * editor has its own, narrower column and needs none of this.
+ */
+.wp-site-blocks .wp-block-post-content > :is(p, h2, h3, h4, ul, ol, blockquote),
+.wp-site-blocks .wp-block-post-content > :is(.wp-block-table, .wp-block-buttons),
+.is-layout-constrained > .has-large-font-size {
+	box-sizing: border-box;
+	padding-inline-end: max(0px, min(100%, var(--column)) - var(--measure));
+}
+
+.wp-block-post-content > :is(h2, h3) {
+	margin-block: 3rem 0;
+}
+
+.wp-block-post-content > h2 {
+	font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+}
+
+.wp-block-post-content > :is(h2, h3) + * {
+	margin-block-start: 1rem;
+}
+
+.wp-block-quote {
+	margin-inline: 0;
+	font-size: var(--wp--preset--font-size--large);
+	color: var(--wp--preset--color--glow);
+}
+
+.wp-block-quote cite {
+	display: block;
+	margin-top: 0.75rem;
+	font-size: var(--wp--preset--font-size--medium);
+	font-style: normal;
+	color: var(--wp--preset--color--mist);
+}
+
 /* Three photos of one lamp, edge to edge, so only the light differs. */
 .colours {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 0;
-	padding-bottom: var(--wp--preset--spacing--50);
 }
 
-.colours > * {
+/* Room between a section's heading and what it introduces. */
+.colours,
+.facts,
+.section-head + * {
+	margin-block-start: 2.25rem;
+}
+
+.colours > *,
+.colours figure {
 	margin: 0;
 }
 
 .colours img {
+	display: block;
 	width: 100%;
+	height: auto;
 	aspect-ratio: 4 / 5;
 	object-fit: cover;
 }
 
 .colours .words {
-	padding: 1.25rem clamp(1rem, 2.5vw, 2.5rem) 0 0;
-}
-
-/* In line with the text column, but never at the cost of the text itself. */
-.colours > :first-child .words {
-	padding-left: min(var(--page-edge), 40%);
-}
-
-.colours > * + * .words {
-	padding-left: clamp(1rem, 2.5vw, 2.5rem);
+	margin: 0;
+	padding: 1.25rem 2rem 0 0;
 }
 
 .colours h3 {
@@ -136,35 +199,152 @@ p {
 }
 
 .colours p {
-	margin-top: 0.5rem;
+	margin-block: 0.5rem 0;
 	color: var(--wp--preset--color--mist);
 }
 
+/* The photo runs to the window's edge, the words keep to the text column. */
 .workshop {
+	--half: calc(var(--column) / 2);
+
 	display: grid;
-	grid-template-columns: 7fr 5fr;
-	gap: clamp(1.5rem, 4vw, 4rem);
-	align-items: end;
+	grid-template-columns:
+		minmax(var(--gutter), 1fr)
+		repeat(2, minmax(0, var(--half)))
+		minmax(var(--gutter), 1fr);
+	align-items: center;
+	padding-block: var(--wp--preset--spacing--50);
 }
 
 .workshop > * {
 	margin: 0;
 }
 
-.workshop .wide-photo {
-	grid-column: 1 / -1;
-	margin-inline: calc(-1 * var(--page-edge)) 0;
+.workshop > .wp-block-image {
+	grid-column: 1 / 3;
 }
 
-.workshop img {
+.workshop > .words {
+	grid-column: 3;
+	padding-inline-start: clamp(1.5rem, 5vw, 5rem);
+}
+
+.workshop.is-reversed > .words {
+	grid-area: 1 / 2;
+	padding-inline: 0 clamp(1.5rem, 5vw, 5rem);
+}
+
+.workshop.is-reversed > .wp-block-image {
+	grid-column: 3 / 5;
+}
+
+.workshop img,
+.wide-photo img {
+	display: block;
 	width: 100%;
+	height: auto;
+	aspect-ratio: 8 / 5;
 	object-fit: cover;
+}
+
+.wide-photo img {
+	aspect-ratio: 21 / 9;
+	max-height: 80svh;
+}
+
+.facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+	gap: 2.5rem clamp(2rem, 5vw, 5rem);
+}
+
+.facts > * {
+	margin: 0;
+}
+
+/* Four never leave one alone in the second row. */
+@media (min-width: 48rem) {
+
+	.facts:has(> :nth-child(4):last-child) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 75rem) {
+
+	.facts:has(> :nth-child(4):last-child) {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		column-gap: 2.5rem;
+	}
+}
+
+.facts h3 {
+	margin: 0;
+}
+
+.facts :is(h3, p) + p {
+	margin-block-start: 0.75rem;
+}
+
+/* Lamps used in a project, projects with a lamp, other lamps. */
+.linked-photos {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+	gap: 2rem clamp(1rem, 2vw, 1.75rem);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.linked-photos.is-wide {
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+}
+
+.linked-photos a {
+	display: grid;
+	gap: 0.75rem;
+	color: inherit;
+	text-decoration: none;
+}
+
+.linked-photos a:hover {
+	color: var(--wp--preset--color--glow);
+}
+
+.linked-photos img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+}
+
+.linked-photos.is-wide img {
+	aspect-ratio: 3 / 2;
+}
+
+.linked-photos.is-wide > :only-child {
+	grid-column: 1 / -1;
+}
+
+.linked-photos.is-wide > :only-child a {
+	grid-template-columns: 1.6fr 1fr;
+	gap: clamp(1.5rem, 5vw, 5rem);
+	align-items: end;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: clamp(1.25rem, 2.6vw, 2.25rem);
+	font-weight: 300;
+	line-height: 1.2;
 }
 
 /* The page ends with the light on. */
 .lights-on {
 	background: var(--wp--preset--color--glow);
 	color: var(--wp--preset--color--night);
+}
+
+.lights-on :focus-visible {
+	outline-color: var(--wp--preset--color--night);
 }
 
 .lights-on .wp-element-button {
@@ -178,22 +358,32 @@ p {
 
 .site-footer {
 	display: grid;
-	grid-template-columns: 2fr 1fr 1fr;
+	grid-template-columns: 4fr 5fr 3fr;
 	gap: 2rem;
 	padding-block: 3.5rem 2.5rem;
 	color: var(--wp--preset--color--mist);
 }
 
-.site-footer > * {
-	margin: 0;
-}
-
+.site-footer > *,
 .site-footer p {
 	margin: 0;
 }
 
 .site-footer a {
 	color: var(--wp--preset--color--white);
+}
+
+.site-footer a:hover {
+	color: var(--wp--preset--color--glow);
+}
+
+.site-footer .links a {
+	display: inline-block;
+	padding-block: 0.2rem;
+}
+
+.site-footer .links {
+	columns: 2;
 }
 
 .site-footer .credit {
@@ -204,57 +394,189 @@ p {
 .lamp-page {
 	display: grid;
 	grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-	gap: clamp(2rem, 6vw, 6rem);
+	gap: clamp(1.5rem, 5vw, 6rem);
 	align-items: start;
-	padding-block: clamp(1rem, 3vw, 2rem) var(--wp--preset--spacing--60);
+	padding-block: clamp(1rem, 3vw, 2rem) var(--wp--preset--spacing--50);
 }
 
 .lamp-page > * {
 	margin: 0;
 }
 
-.lamp-page .photo {
+.lamp-page > .photo {
 	position: sticky;
 	top: 1.5rem;
+
+	/* The whole lamp stays in view while the text beside it scrolls. */
+	max-height: calc(100svh - 3rem);
+	overflow: hidden;
 }
 
 .lamp-page h1 {
 	margin-block: 0.75rem 0.5rem;
+	font-size: clamp(1.75rem, 4.2vw, 3.5rem);
 }
 
-@media (max-width: 60rem) {
+/* A name longer than two words would push the price off the screen. */
+.lamp-page h1.is-long {
+	font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+	hyphens: auto;
+}
+
+.trail {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 0.5rem;
+}
+
+.trail > * {
+	margin: 0;
+}
+
+.trail > * + *::before {
+	content: "/";
+	margin-inline-end: 0.5rem;
+	color: var(--wp--preset--color--mist);
+}
+
+.trail a {
+	display: inline-block;
+	padding-block: 0.6rem;
+}
+
+.lamp-page .wp-block-post-content img {
+	width: 100%;
+	height: auto;
+}
+
+.wp-block-image figcaption {
+	margin-block: 0.75rem 0;
+	font-size: var(--wp--preset--font-size--small);
+	text-align: start;
+	color: var(--wp--preset--color--mist);
+}
+
+.project-opening > .wp-block-post-featured-image {
+	margin-block-end: var(--wp--preset--spacing--40);
+}
+
+.project-opening h1 {
+	margin-block: 0.5rem 0;
+}
+
+.project-opening img {
+	max-height: 80svh;
+}
+
+.project-end {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 1rem 3rem;
+	padding-block: 1.5rem var(--wp--preset--spacing--60);
+}
+
+.project-end > * {
+	margin: 0;
+}
+
+.project-end a {
+	display: inline-block;
+	padding-block: 0.6rem;
+}
+
+@media (max-width: 47.99rem) {
+
+	.workshop,
+	.workshop.is-reversed {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2rem;
+	}
+
+	.workshop > .wp-block-image,
+	.workshop.is-reversed > .wp-block-image {
+		grid-area: 1 / 1;
+	}
+
+	.workshop > .words,
+	.workshop.is-reversed > .words {
+		grid-area: 2 / 1;
+		padding-inline: var(--gutter);
+	}
+
+	.wide-photo img {
+		aspect-ratio: 4 / 3;
+	}
+
+	.linked-photos {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 1rem;
+	}
+
+	.linked-photos.is-wide,
+	.linked-photos.is-wide > :only-child a {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.linked-photos.is-wide > :only-child a {
+		gap: 1rem;
+	}
+
+	.site-footer {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* The photos stay side by side, otherwise there is nothing to compare. */
+	.colours > * {
+		display: contents;
+	}
+
+	.colours figure {
+		grid-row: 1;
+	}
+
+	.colours .words {
+		grid-column: 1 / -1;
+		padding: 1.5rem 0 0;
+	}
+}
+
+@media (max-width: 43.99rem) {
 
 	.lamp-page {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.lamp-page .photo {
+	.lamp-page > .photo {
 		position: static;
+		max-height: 70svh;
+	}
+
+	.lamp-page h1 {
+		margin-block-start: 0.25rem;
 	}
 }
 
-@media (max-width: 47.99rem) {
+@media print {
 
-	.colours,
-	.workshop,
-	.site-footer {
-		grid-template-columns: minmax(0, 1fr);
+	html {
+		color-scheme: light;
 	}
 
-	.colours {
-		gap: 2.5rem;
+	body {
+		background: none;
+		color: #000;
 	}
 
-	.colours img {
-		aspect-ratio: 5 / 4;
+	.site-header nav,
+	.lit-room__dials,
+	.lit-room__lamp,
+	.wp-block-klosz-lamp-filters,
+	.wp-block-buttons {
+		display: none !important;
 	}
 
-	.colours > * .words {
-		padding-inline: var(--wp--style--root--padding-left);
+	:is(a, p, dt, dd, span, h1, h2, h3) {
+		color: #000 !important;
 	}
-}
-
-.wp-block-post-terms a {
-	display: inline-block;
-	padding-block: 0.25rem;
 }

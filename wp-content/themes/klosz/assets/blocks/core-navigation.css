@@ -1,6 +1,5 @@
 .site-header .wp-block-navigation {
-	--navigation-gap: 2rem;
-	gap: var(--navigation-gap);
+	gap: 0 clamp(1.25rem, 3vw, 2rem);
 }
 
 .site-header .wp-block-navigation a {
@@ -9,9 +8,32 @@
 	text-decoration: none;
 }
 
-.site-header .wp-block-navigation a:is(:hover, [aria-current="page"]) {
+.site-header .wp-block-navigation a:is(:hover, [aria-current]) {
 	text-decoration: underline 1px;
 	text-underline-offset: 0.35em;
+}
+
+.site-header .wp-block-navigation a[aria-current] {
+	color: var(--wp--preset--color--glow);
+}
+
+.wp-block-navigation__responsive-container-open,
+.wp-block-navigation__responsive-container-close {
+	display: grid;
+	place-items: center;
+	min-width: 2.75rem;
+	min-height: 2.75rem;
+}
+
+.wp-block-navigation__responsive-container-open:not(.always-shown) {
+	margin-inline-end: -0.6rem;
+}
+
+@media (min-width: 600px) {
+
+	.wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: none;
+	}
 }
 
 /* Core paints the open menu black on white with a stronger selector. */
@@ -22,7 +44,6 @@
 }
 
 .site-header .wp-block-navigation__responsive-container.is-menu-open a {
-	color: var(--wp--preset--color--white);
 	font-family: var(--wp--preset--font-family--display);
 	font-size: 1.625rem;
 	font-weight: 300;

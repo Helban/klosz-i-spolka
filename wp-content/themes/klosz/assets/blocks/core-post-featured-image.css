@@ -1,4 +1,12 @@
 .wp-block-post-featured-image img {
+	display: block;
 	width: 100%;
 	background: var(--wp--preset--color--dusk);
+}
+
+.wp-block-post-featured-image.is-missing {
+	display: grid;
+	place-items: center;
+	background: var(--wp--preset--color--dusk);
+	color: var(--wp--preset--color--mist);
 }

@@ -1,0 +1,14 @@
+/*
+ * Pages, posts and projects are edited in the width they are read in: the title
+ * and the text start at one edge, sections and galleries take the whole column.
+ */
+:is(.post-type-page, .post-type-post, .post-type-klosz_project)
+.editor-visual-editor__post-title-wrapper > .wp-block-post-title {
+	max-width: var(--column) !important;
+}
+
+:is(.post-type-page, .post-type-post, .post-type-klosz_project)
+.is-root-container > :is(p, h2, h3, h4, ul, ol, blockquote, .wp-block-table) {
+	box-sizing: border-box;
+	padding-inline-end: max(0px, min(100%, var(--column)) - var(--measure));
+}

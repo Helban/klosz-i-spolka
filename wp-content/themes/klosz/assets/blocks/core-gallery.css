@@ -1,0 +1,7 @@
+/* Two photos side by side on a phone are too small to see anything. */
+@media (max-width: 47.99rem) {
+
+	.wp-block-gallery.has-nested-images.columns-2 > figure.wp-block-image:not(#individual-image) {
+		width: 100%;
+	}
+}

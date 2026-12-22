@@ -99,6 +99,13 @@
 			}
 		}
 	},
+	"customTemplates": [
+		{ "name": "single-klosz_lamp", "title": "Strona lampy", "postTypes": [ "klosz_lamp" ] },
+		{ "name": "single-klosz_project", "title": "Strona realizacji", "postTypes": [ "klosz_project" ] },
+		{ "name": "archive-klosz_lamp", "title": "Katalog lamp", "postTypes": [] },
+		{ "name": "archive-klosz_project", "title": "Lista realizacji", "postTypes": [] },
+		{ "name": "taxonomy-klosz_lamp_kind", "title": "Lampy jednego rodzaju", "postTypes": [] }
+	],
 	"templateParts": [
 		{ "area": "header", "name": "header", "title": "Nagłówek" },
 		{ "area": "footer", "name": "footer", "title": "Stopka" },

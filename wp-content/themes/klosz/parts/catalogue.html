@@ -1,4 +1,4 @@
-<!-- wp:group {"className": "page-top", "layout": {"type": "default"}} -->
+<!-- wp:group {"className":"page-top","layout":{"type":"default"}} -->
 <div class="wp-block-group page-top"><!-- wp:query-title {"type":"archive","showPrefix":false} /--></div>
 <!-- /wp:group -->
 
@@ -8,7 +8,7 @@
 <div class="wp-block-query"><!-- wp:query-total /-->
 
 <!-- wp:post-template {"className":"lamps"} -->
-<!-- wp:post-featured-image {"aspectRatio":"4/5"} /-->
+<!-- wp:post-featured-image {"aspectRatio":"4/5","sizeSlug":"klosz-lamp"} /-->
 
 <!-- wp:post-title {"isLink":true} /-->
 
@@ -17,15 +17,23 @@
 <!-- wp:klosz/lamp-details {"display":"price"} /-->
 <!-- /wp:post-template -->
 
-<!-- wp:query-pagination -->
+<!-- wp:query-pagination {"paginationArrow":"none"} -->
 <!-- wp:query-pagination-previous /-->
+
+<!-- wp:query-pagination-numbers /-->
 
 <!-- wp:query-pagination-next /-->
 <!-- /wp:query-pagination -->
 
 <!-- wp:query-no-results -->
-<!-- wp:paragraph {"fontSize": "large"} -->
-<p class="has-large-font-size">Nie ma lampy, która spełnia wszystkie warunki naraz. Zdejmij jeden z filtrów albo napisz, czego szukasz: robimy też na zamówienie.</p>
+<!-- wp:paragraph {"className":"lead","fontSize":"large"} -->
+<p class="lead has-large-font-size">Nie mamy teraz takiej lampy. Zmień filtry albo napisz, czego szukasz. Robimy też lampy na zamówienie.</p>
 <!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/kontakt/">Napisz do pracowni</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
 <!-- /wp:query-no-results --></div>
 <!-- /wp:query -->

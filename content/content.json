@@ -1,10 +1,11 @@
 {
-	"kinds": {
-		"wiszace": "Wiszące",
-		"stojace": "Stojące",
-		"stolowe": "Stołowe",
-		"kinkiety": "Kinkiety"
-	},
+	"tagline": "Lampy z blachy, mosiądzu i szkła",
+	"kinds": [
+		{ "slug": "wiszace", "name": "Wiszące", "heading": "Lampy wiszące" },
+		{ "slug": "stojace", "name": "Stojące", "heading": "Lampy stojące" },
+		{ "slug": "stolowe", "name": "Stołowe", "heading": "Lampy stołowe" },
+		{ "slug": "kinkiety", "name": "Kinkiety", "heading": "Kinkiety" }
+	],
 	"lamps": [
 		{
 			"slug": "kopula-60",
@@ -13,18 +14,19 @@
 			"power": 18,
 			"diameter": 60,
 			"height": 29,
+			"cord": 150,
 			"price": 1290,
-			"colours": [
-				2700,
-				3000
-			],
+			"colours": [ 2700, 3000 ],
+			"source": "Wymienna żarówka LED, E27",
 			"material": "Stal malowana proszkowo, mosiężny rant",
-			"photo": "Szeroka ciemna lampa wisząca, pod nią jasna plama światła na ścianie",
+			"lead": "3 tygodnie",
+			"photo": "Szeroka ciemnozielona lampa wisząca, pod nią jasna plama światła na ścianie",
 			"excerpt": "Szeroki klosz nad stół. Świeci tylko w dół, więc nie razi osób, które przy nim siedzą.",
 			"text": [
-				"Klosz wyoblamy z jednego krążka blachy, dlatego nie ma na nim żadnego łączenia. Z zewnątrz jest ciemny i matowy, w środku jasny, żeby odbijał jak najwięcej światła na blat.",
+				"Klosz wyoblamy z jednego krążka blachy, dlatego nie ma na nim żadnego łączenia. Z zewnątrz jest ciemnozielony i matowy, w środku biały, żeby odbijał jak najwięcej światła na blat.",
 				"Nad stół dla czterech osób wystarczy jedna. Najlepiej wygląda zawieszona 60–70 cm nad blatem."
-			]
+			],
+			"second_photo": "Kopuła 60 nad okrągłym stołem, barwa 2700 K"
 		},
 		{
 			"slug": "kula-25",
@@ -33,36 +35,38 @@
 			"power": 9,
 			"diameter": 25,
 			"height": 31,
+			"cord": 150,
 			"price": 640,
-			"colours": [
-				2200,
-				2700
-			],
+			"colours": [ 2200, 2700 ],
+			"source": "Wymienna żarówka LED, E27",
 			"material": "Szkło opalowe, mosiądz",
+			"lead": "3 tygodnie",
 			"photo": "Świecąca biała kula z mosiężną oprawką",
 			"excerpt": "Szklana kula, która świeci równo na wszystkie strony.",
 			"text": [
-				"Szkło jest dmuchane i mleczne na wylot, więc nie widać w nim źródła światła. Oprawkę toczymy z mosiądzu i zostawiamy bez lakieru, z czasem ściemnieje."
-			]
+				"Szkło jest dmuchane i mleczne, więc nie widać w nim żarówki. Oprawkę toczymy z mosiądzu i zostawiamy bez lakieru, z czasem ściemnieje."
+			],
+			"second_photo": "Kula 25 nad komodą, barwa 2700 K"
 		},
 		{
-			"slug": "zuraw-150",
-			"name": "Żuraw 150",
+			"slug": "zuraw-160",
+			"name": "Żuraw 160",
 			"kind": "stojace",
 			"power": 7,
 			"diameter": 23,
 			"height": 162,
+			"cord": 200,
 			"price": 1450,
-			"colours": [
-				2700,
-				3000
-			],
+			"colours": [ 2700, 3000 ],
+			"source": "Wymienna żarówka LED, GU10",
 			"material": "Stal malowana proszkowo, mosiądz",
+			"lead": "4 tygodnie",
 			"photo": "Smukła lampa stojąca z małym kloszem na poziomym ramieniu",
 			"excerpt": "Lampa do czytania: ramię sięga nad fotel, a podstawa zostaje z boku.",
 			"text": [
-				"Ramię obraca się o 360 stopni, a klosz można pochylić. Podstawa waży 6 kg, więc lampa stoi pewnie nawet z ramieniem wysuniętym do końca."
-			]
+				"Ramię obraca się wokół słupka, a klosz można pochylić. Podstawa waży 6 kg, więc lampa stoi pewnie nawet z ramieniem wysuniętym do końca."
+			],
+			"second_photo": "Żuraw 160 przy fotelu, barwa 2700 K"
 		},
 		{
 			"slug": "grzyb-35",
@@ -71,17 +75,18 @@
 			"power": 8,
 			"diameter": 35,
 			"height": 37,
+			"cord": 180,
 			"price": 780,
-			"colours": [
-				2200,
-				2700
-			],
+			"colours": [ 2200, 2700, 4000 ],
+			"source": "Wymienna żarówka LED, E27",
 			"material": "Szkło opalowe, mosiądz",
+			"lead": "3 tygodnie",
 			"photo": "Lampa stołowa z białym kloszem w kształcie kapelusza i mosiężną nóżką",
 			"excerpt": "Miękkie światło na komodę albo stolik nocny.",
 			"text": [
 				"Klosz przepuszcza światło górą i dołem, dlatego lampa rozjaśnia też blat, na którym stoi. Ściemniacz jest na przewodzie."
-			]
+			],
+			"second_photo": "Grzyb 35 na komodzie, barwa 2700 K"
 		},
 		{
 			"slug": "tarcza-30",
@@ -91,16 +96,16 @@
 			"diameter": 30,
 			"height": 30,
 			"price": 590,
-			"colours": [
-				2700,
-				3000
-			],
+			"colours": [ 2700, 3000 ],
+			"source": "Taśma LED, wymieniamy w pracowni",
 			"material": "Mosiądz szczotkowany",
+			"lead": "2 tygodnie",
 			"photo": "Okrągły kinkiet, zza którego światło rozchodzi się po ścianie",
-			"excerpt": "Krążek, który chowa źródło światła i zostawia na ścianie poświatę.",
+			"excerpt": "Mosiężny krążek, zza którego światło rozlewa się po ścianie.",
 			"text": [
 				"Świeci w stronę ściany, więc nie razi nawet na wysokości oczu. Sprawdza się w korytarzu i przy łóżku."
-			]
+			],
+			"second_photo": "Tarcza 30 na ścianie jadalni, barwa 2700 K"
 		},
 		{
 			"slug": "stozek-16",
@@ -109,18 +114,18 @@
 			"power": 5,
 			"diameter": 16,
 			"height": 24,
+			"cord": 150,
 			"price": 320,
-			"colours": [
-				2700,
-				3000,
-				4000
-			],
+			"colours": [ 2700, 3000, 4000 ],
+			"source": "Wymienna żarówka LED, GU10",
 			"material": "Mosiądz szczotkowany",
+			"lead": "2 tygodnie",
 			"photo": "Trzy mosiężne stożki zawieszone na różnych wysokościach",
-			"excerpt": "Wąski strumień światła na blat, ladę albo obraz. Wieszany pojedynczo i w grupach.",
+			"excerpt": "Mała lampa nad blat, ladę albo stolik. Wisi sama albo w grupie.",
 			"text": [
-				"Cena dotyczy jednej sztuki. Grupę trzech lub pięciu montujemy na wspólnej podsufitce, a długość każdego przewodu ustalamy osobno."
-			]
+				"Cena dotyczy jednej sztuki. Trzy albo pięć stożków montujemy na wspólnej podsufitce, a długość każdego przewodu ustalamy osobno."
+			],
+			"second_photo": "Dwa Stożki 16 nad komodą, barwa 2700 K"
 		},
 		{
 			"slug": "kopula-40",
@@ -129,17 +134,16 @@
 			"power": 12,
 			"diameter": 40,
 			"height": 20,
+			"cord": 150,
 			"price": 890,
-			"colours": [
-				2700,
-				3000,
-				4000
-			],
+			"colours": [ 2700, 3000, 4000 ],
+			"source": "Wymienna żarówka LED, E27",
 			"material": "Stal malowana proszkowo, mosiężny rant",
-			"photo": "Mniejsza ciemna lampa wisząca oświetlająca ścianę pod sobą",
-			"excerpt": "Mniejsza siostra Kopuły 60, nad mały stół albo w rzędzie nad wyspą.",
+			"lead": "3 tygodnie",
+			"photo": "Trzy mniejsze ciemnozielone lampy wiszące w rzędzie nad blatem",
+			"excerpt": "Mniejsza wersja Kopuły 60, nad mały stół albo w rzędzie nad wyspę.",
 			"text": [
-				"Ten sam kształt i to samo wykończenie co w Kopule 60. Nad wyspą kuchenną dajemy zwykle dwie lub trzy, co 70 cm."
+				"Ten sam kształt i to samo wykończenie co w Kopule 60. Nad wyspą kuchenną wieszamy zwykle dwie lub trzy, co 70 cm."
 			]
 		},
 		{
@@ -149,38 +153,54 @@
 			"power": 22,
 			"diameter": 40,
 			"height": 49,
+			"cord": 300,
 			"price": 1180,
-			"colours": [
-				2700,
-				3000
-			],
+			"colours": [ 2700, 3000 ],
+			"source": "Wymienna żarówka LED, E27",
 			"material": "Szkło opalowe, mosiądz",
-			"photo": "Duża świecąca kula z mosiężną oprawką",
+			"lead": "4 tygodnie",
+			"photo": "Duża świecąca kula z mosiężną oprawką na klatce schodowej",
 			"excerpt": "Duża kula do wysokich wnętrz i klatek schodowych.",
 			"text": [
-				"Rozświetla cały pokój, nie tylko miejsce pod sobą. Do pomieszczeń wyższych niż 3 metry robimy przewód na wymiar."
+				"Rozświetla całe pomieszczenie, nie tylko miejsce pod sobą. Gdy sufit jest wyżej niż 3 metry, robimy przewód na wymiar."
 			]
 		}
 	],
 	"projects": [
 		{
-			"slug": "salon-wieczorem",
-			"name": "Salon, w którym nie ma jednej lampy na środku",
+			"slug": "stol-dla-dziesieciu",
+			"name": "Trzy lampy nad stołem na dziesięć osób",
 			"place": "Łódź",
 			"year": 2026,
-			"lamps": [
-				"kopula-60",
-				"kula-25",
-				"stozek-16",
-				"grzyb-35",
-				"tarcza-30",
-				"zuraw-150"
-			],
-			"photo": "Salon wieczorem: skórzany fotel, okrągły stół i komoda, każde miejsce z własną lampą",
-			"excerpt": "Sześć lamp zamiast jednej. Każda ma swoje miejsce i osobny włącznik.",
+			"date": "2026-10-14 10:00:00",
+			"lamps": [ "kopula-60" ],
+			"photo": "Jadalnia z długim stołem, nad nim trzy szerokie lampy w jednym rzędzie",
+			"excerpt": "Jedna lampa oświetlała środek stołu, a końce zostawały w cieniu. Trzy Kopuły 60 objęły cały blat.",
 			"text": [
-				"Właściciele chcieli zgasić światło na środku sufitu i nie siedzieć po ciemku. Podzieliliśmy pokój na miejsca: stół, fotel do czytania, komodę i przejście, a każde dostało własną lampę.",
-				"Wieczorem świecą zwykle dwie albo trzy naraz."
+				"Stół ma cztery metry. Poprzednia lampa wisiała pośrodku i przy końcach jadło się prawie po ciemku.",
+				"Zawiesiliśmy trzy Kopuły 60 w jednym rzędzie, co 125 cm, na wspólnym obwodzie ze ściemniaczem. Ściany zostały ciemne, więc wieczorem widać głównie stół i ludzi."
+			],
+			"gallery": [
+				{ "file": "stol-od-konca", "alt": "Długi stół widziany od końca, trzy lampy w jednej linii" },
+				{ "file": "stol-z-bliska", "alt": "Klosze trzech lamp widziane z miejsca przy stole" }
+			]
+		},
+		{
+			"slug": "klatka-schodowa",
+			"name": "Pięć kul na klatce schodowej",
+			"place": "Zgierz",
+			"year": 2026,
+			"date": "2026-04-22 10:00:00",
+			"lamps": [ "kula-40", "kula-25" ],
+			"photo": "Wysoka klatka schodowa, nad schodami wiszą świecące kule na różnych wysokościach",
+			"excerpt": "Dwa piętra bez okna. Kule wiszą na różnych wysokościach i świecą na każdy stopień.",
+			"text": [
+				"Klatka ma sześć i pół metra wysokości i żadnego okna. Na dole paliła się żarówka, u góry było ciemno.",
+				"Zawiesiliśmy trzy Kule 40 i dwie Kule 25, każdą na innej wysokości. Przewody mają od dwóch do czterech metrów i każdy dostał długość na miejscu, kiedy było widać, jak pada światło."
+			],
+			"gallery": [
+				{ "file": "klatka-z-gory", "alt": "Kule widziane z góry schodów" },
+				{ "file": "klatka-z-dolu", "alt": "Pięć szklanych kul widzianych z dołu schodów" }
 			]
 		},
 		{
@@ -188,14 +208,17 @@
 			"name": "Kącik do czytania przy ścianie bez gniazdka",
 			"place": "Pabianice",
 			"year": 2025,
-			"lamps": [
-				"zuraw-150",
-				"tarcza-30"
-			],
-			"photo": "Fotel oświetlony lampą do czytania, w tle kinkiet z poświatą",
+			"date": "2025-11-18 10:00:00",
+			"lamps": [ "zuraw-160", "tarcza-30" ],
+			"photo": "Niebieski fotel oświetlony lampą do czytania, obok kinkiet z poświatą",
 			"excerpt": "Lampa stojąca z długim przewodem i kinkiet, który świeci na ścianę.",
 			"text": [
-				"Najbliższe gniazdko było trzy metry od fotela. Żuraw dostał dłuższy przewód w oplocie, poprowadzony przy listwie, a kinkiet zastąpił starą lampę sufitową."
+				"Najbliższe gniazdko było trzy metry od fotela. Żuraw dostał dłuższy przewód w oplocie, poprowadzony przy listwie.",
+				"Z drugiej strony fotela wisi Tarcza. Zastąpiła lampę sufitową, która świeciła prosto w oczy."
+			],
+			"gallery": [
+				{ "file": "kacik-lampa", "alt": "Klosz lampy do czytania, w głębi okrągły kinkiet" },
+				{ "file": "kacik-z-bliska", "alt": "Fotel z bliska, nad nim klosz lampy do czytania" }
 			]
 		}
 	],
@@ -203,33 +226,17 @@
 		{
 			"slug": "start",
 			"name": "Strona główna",
-			"patterns": [
-				"pokoj",
-				"wybrane-lampy",
-				"trzy-barwy",
-				"ostatnia-realizacja",
-				"jak-powstaja",
-				"zapytaj"
-			],
+			"patterns": [ "pokoj", "wybrane-lampy", "trzy-barwy", "ostatnia-realizacja", "klosz", "zapytaj" ],
 			"front": true
 		},
-		{
-			"slug": "pracownia",
-			"name": "Pracownia",
-			"patterns": [
-				"jak-powstaja",
-				"trzy-barwy",
-				"zapytaj"
-			]
-		},
-		{
-			"slug": "kontakt",
-			"name": "Kontakt",
-			"patterns": [],
-			"text": [
-				"Napisz, co chcesz oświetlić. Odpisujemy w jeden dzień roboczy.",
-				"<a href=\"mailto:pracownia@kloszispolka.example\">pracownia@kloszispolka.example</a>"
-			]
-		}
+		{ "slug": "pracownia", "name": "Pracownia", "patterns": [ "pracownia", "zapytaj" ] },
+		{ "slug": "kontakt", "name": "Kontakt", "patterns": [ "kontakt" ] },
+		{ "slug": "polityka-prywatnosci", "name": "Polityka prywatności", "patterns": [ "prywatnosc" ], "privacy": true }
+	],
+	"menu": [
+		{ "label": "Lampy", "url": "/lampy/" },
+		{ "label": "Realizacje", "url": "/realizacje/" },
+		{ "label": "Pracownia", "url": "/pracownia/" },
+		{ "label": "Kontakt", "url": "/kontakt/" }
 	]
 }

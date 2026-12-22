@@ -1,11 +1,17 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName": "main", "layout": {"type": "constrained", "contentSize": "80rem"}} -->
-<main class="wp-block-group"><!-- wp:group {"className": "lamp-page", "layout": {"type": "default"}} -->
+<!-- wp:group {"tagName":"main","layout":{"type":"constrained","contentSize":"80rem"}} -->
+<main class="wp-block-group"><!-- wp:group {"className":"lamp-page","layout":{"type":"default"}} -->
 <div class="wp-block-group lamp-page"><!-- wp:post-featured-image {"aspectRatio":"4/5","className":"photo"} /-->
 
-<!-- wp:group {"layout": {"type": "default"}} -->
-<div class="wp-block-group"><!-- wp:post-terms {"term":"klosz_lamp_kind"} /-->
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:group {"className":"trail","layout":{"type":"default"}} -->
+<div class="wp-block-group trail"><!-- wp:paragraph -->
+<p><a href="/lampy/">Lampy</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:post-terms {"term":"klosz_lamp_kind"} /--></div>
+<!-- /wp:group -->
 
 <!-- wp:post-title {"level":1} /-->
 
@@ -13,17 +19,19 @@
 
 <!-- wp:post-excerpt {"fontSize":"large"} /-->
 
-<!-- wp:post-content /-->
-
-<!-- wp:klosz/lamp-details /-->
-
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
 <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/kontakt/">Zapytaj o tę lampę</a></div>
 <!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:klosz/lamp-details /-->
+
+<!-- wp:post-content /--></div>
 <!-- /wp:group --></div>
-<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:klosz/more-lamps /--></main>
 <!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

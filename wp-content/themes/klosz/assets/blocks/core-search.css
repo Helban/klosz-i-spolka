@@ -1,0 +1,9 @@
+.wp-block-search .wp-block-search__input {
+	min-height: 3rem;
+	padding-inline: 1rem;
+	border: 1px solid var(--wp--preset--color--mist);
+	border-radius: 4px;
+	background: var(--wp--preset--color--dusk);
+	color: inherit;
+	font: inherit;
+}

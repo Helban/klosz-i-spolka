@@ -1,0 +1,7 @@
+.wp-block-klosz-more-lamps {
+	padding-block-end: var(--wp--preset--spacing--60);
+}
+
+.wp-block-klosz-more-lamps section + section {
+	margin-block-start: var(--wp--preset--spacing--50);
+}

@@ -3,27 +3,32 @@
 }
 
 .wp-block-klosz-lamp-details.is-table {
-	margin-block: 2rem;
+	margin-block: 2.5rem;
+	border-bottom: 1px solid var(--line);
 }
 
+/* The value drops under its label when enlarged text leaves no room. */
 .wp-block-klosz-lamp-details.is-table > div {
-	display: grid;
-	grid-template-columns: 9.5rem minmax(0, 1fr);
-	gap: 1rem;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1rem;
 	padding-block: 0.7rem;
-	border-top: 1px solid rgb(255 255 255 / 0.16);
+	border-top: 1px solid var(--line);
 }
 
 .wp-block-klosz-lamp-details dt {
+	flex: 0 0 9.75rem;
 	color: var(--wp--preset--color--mist);
 }
 
 .wp-block-klosz-lamp-details dd {
+	flex: 1 1 9rem;
+	min-width: 0;
 	margin: 0;
 }
 
 .lamp-page .wp-block-klosz-lamp-details.is-price {
-	margin-block: 0 1.75rem;
+	margin-block: 0 1.25rem;
 	font-size: var(--wp--preset--font-size--large);
 	color: var(--wp--preset--color--glow);
 }

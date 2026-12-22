@@ -5,11 +5,12 @@
 	gap: 1.25rem 2.25rem;
 	padding-bottom: 1.5rem;
 	margin-bottom: 1.25rem;
-	border-bottom: 1px solid rgb(255 255 255 / 0.16);
+	border-bottom: 1px solid var(--line);
 }
 
 .wp-block-klosz-lamp-filters fieldset {
 	display: flex;
+	flex: 1 0 100%;
 	flex-wrap: wrap;
 	gap: 0.25rem 1.5rem;
 	min-width: 0;
@@ -24,6 +25,10 @@
 	height: 1px;
 	overflow: hidden;
 	clip-path: inset(50%);
+}
+
+.wp-block-klosz-lamp-filters label {
+	position: relative;
 }
 
 .wp-block-klosz-lamp-filters input {
@@ -52,14 +57,22 @@
 	outline-offset: 4px;
 }
 
-.lamp-filters__choice span {
+/* Nothing would be found. */
+.lamp-filters__kinds input:disabled + span {
+	color: var(--wp--preset--color--mist);
+	opacity: 0.65;
+	cursor: default;
+}
+
+.lamp-filters__choice > span {
 	display: block;
+	margin-block-end: 0.25rem;
 	font-size: var(--wp--preset--font-size--small);
 	color: var(--wp--preset--color--mist);
 }
 
 .wp-block-klosz-lamp-filters select {
-	min-width: 8.5rem;
+	min-width: 9.5rem;
 	min-height: 2.75rem;
 	padding: 0.25rem 1.75rem 0.25rem 0;
 	border: 0;
@@ -69,12 +82,31 @@
 	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23ffd9a0' stroke-width='1.5'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") right 0.25rem center no-repeat;
 	color: inherit;
 	font: inherit;
+	text-overflow: ellipsis;
 	cursor: pointer;
+}
+
+.wp-block-klosz-lamp-filters select:hover {
+	border-color: var(--wp--preset--color--glow);
+}
+
+.wp-block-klosz-lamp-filters select:focus-visible {
+	outline-offset: 2px;
+}
+
+/* A list that narrows the choice shows it like the chosen kind does. */
+.wp-block-klosz-lamp-filters select:has(option:not([value=""]):checked) {
+	border-bottom: 2px solid var(--wp--preset--color--glow);
+	color: var(--wp--preset--color--glow);
 }
 
 .wp-block-klosz-lamp-filters option {
 	background: var(--wp--preset--color--dusk);
 	color: var(--wp--preset--color--white);
+}
+
+.wp-block-klosz-lamp-filters option:disabled {
+	color: #7f8c98;
 }
 
 .lamp-filters__clear {
@@ -91,14 +123,39 @@
 	cursor: pointer;
 }
 
+/* With scripts the list follows every choice at once. */
+@media (scripting: enabled) {
+
+	.wp-block-klosz-lamp-filters button {
+		display: none;
+	}
+}
+
 @media (max-width: 47.99rem) {
 
+	.wp-block-klosz-lamp-filters form {
+		gap: 1rem;
+	}
+
 	.lamp-filters__choice {
-		flex: 1 1 8rem;
+		flex: 1 1 5.5rem;
+		min-width: 0;
 	}
 
 	.wp-block-klosz-lamp-filters select {
 		width: 100%;
 		min-width: 0;
+		padding-inline-end: 1.1rem;
+	}
+}
+
+@media (forced-colors: active) {
+
+	.lamp-filters__kinds span {
+		border-color: Canvas;
+	}
+
+	.lamp-filters__kinds input:checked + span {
+		border-color: Highlight;
 	}
 }

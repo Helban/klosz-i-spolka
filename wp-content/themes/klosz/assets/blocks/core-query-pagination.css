@@ -1,0 +1,21 @@
+.wp-block-query-pagination {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1.5rem;
+	margin-block-start: clamp(2rem, 5vw, 3.5rem);
+	padding-block-start: 1rem;
+	border-top: 1px solid var(--line);
+}
+
+.wp-block-query-pagination > * {
+	margin: 0;
+}
+
+.wp-block-query-pagination .page-numbers,
+.wp-block-query-pagination > a {
+	display: inline-block;
+	min-width: 1.5rem;
+	padding: 0.6rem 0.4rem;
+}

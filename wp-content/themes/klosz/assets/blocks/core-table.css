@@ -1,0 +1,29 @@
+.wp-block-table :is(td, th) {
+	padding: 0.7rem 1.5rem 0.7rem 0;
+	border: 0;
+	border-top: 1px solid var(--line);
+	text-align: start;
+	vertical-align: top;
+}
+
+.wp-block-table thead {
+	border: 0;
+}
+
+.wp-block-table th {
+	font-weight: 600;
+	color: var(--wp--preset--color--mist);
+}
+
+/* Equal columns on a phone would break words letter by letter. */
+@media (max-width: 47.99rem) {
+
+	.wp-block-table .has-fixed-layout {
+		table-layout: auto;
+	}
+
+	.wp-block-table :is(td, th) {
+		overflow-wrap: normal;
+		word-break: normal;
+	}
+}

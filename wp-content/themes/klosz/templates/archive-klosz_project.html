@@ -1,7 +1,7 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName": "main", "style": {"spacing": {"padding": {"bottom": "var:preset|spacing|60"}}}, "layout": {"type": "constrained", "contentSize": "80rem"}} -->
-<main class="wp-block-group" style="padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"className": "page-top", "layout": {"type": "default"}} -->
+<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"80rem"}} -->
+<main class="wp-block-group" style="padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"className":"page-top","layout":{"type":"default"}} -->
 <div class="wp-block-group page-top"><!-- wp:query-title {"type":"archive","showPrefix":false} /--></div>
 <!-- /wp:group -->
 
@@ -9,14 +9,28 @@
 <div class="wp-block-query"><!-- wp:post-template {"className":"projects"} -->
 <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2"} /-->
 
-<!-- wp:group {"layout": {"type": "default"}} -->
+<!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:klosz/project-place /-->
 
 <!-- wp:post-title {"isLink":true} /-->
 
 <!-- wp:post-excerpt /--></div>
 <!-- /wp:group -->
-<!-- /wp:post-template --></div>
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"paginationArrow":"none"} -->
+<!-- wp:query-pagination-previous /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph {"className":"lead","fontSize":"large"} -->
+<p class="lead has-large-font-size">Zdjęcia pierwszych realizacji są w drodze. Tymczasem zobacz <a href="/lampy/">lampy z katalogu</a>.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
 <!-- /wp:query --></main>
 <!-- /wp:group -->
 
