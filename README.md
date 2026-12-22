@@ -10,7 +10,7 @@ of the dashboard where it lands; it disappears after seven days.
 ![Front page: a room at dusk in which the visitor switches lamps on and off](wp-content/themes/klosz/screenshot.png)
 
 PageSpeed Insights, 22 December 2026: 100 in all four categories, measured cold on six pages for phones
-and four for desktops. One reservation about the front page: Google's machine has no graphics card, so it
+and four for desktops, in each language. One reservation about the front page: Google's machine has no graphics card, so it
 was measured with a still picture of the lit room. A real phone also loads 175 kB for the switchable lamps,
 after that picture is on the screen.
 
