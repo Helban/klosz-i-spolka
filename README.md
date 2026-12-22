@@ -74,7 +74,8 @@ PHP and browser tests use it.
 - Account names are kept out of the sitemap, author pages, feeds, link previews and the public REST API
   (`Account_Names`). Fields of a lamp behind a password are kept out of that API too (`Protected_Entries`).
 - The room on the front page shows six particular lamps. `inc/room-lamps.php` ties them to the
-  catalogue by slug; a lamp the owner deletes keeps a plain description there and loses its link.
+  catalogue by slug; a lamp the owner deletes keeps a plain description there and loses its link. Phones
+  get a narrower picture of the room, and only the lamps in it can be switched.
 - An enquiry is saved first and mailed second, so a broken mail server loses nothing; the list in the
   dashboard says which e-mails failed. The visitor gets no copy: a form that mails any address typed
   into it is a tool for spammers.

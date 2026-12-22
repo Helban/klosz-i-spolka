@@ -14,7 +14,7 @@ const WIDEST_CANVAS_IN_SOFTWARE = 900;
 const SLOW_FRAME_MS = 80;
 const SLOW_FRAMES_ALLOWED = 4;
 // Must match object-position in style.css.
-const FOCUS = { wide: [ 0.6, 0.62 ], phone: [ 0.5, 0.55 ] };
+const FOCUS = { wide: [ 0.85, 0.62 ], phone: [ 0.5, 0.55 ] };
 
 const loadPicture = async ( address ) => {
 	const picture = new window.Image();

@@ -132,3 +132,13 @@
 	font-size: var(--wp--preset--font-size--small);
 	color: var(--wp--preset--color--mist);
 }
+
+/* On a phone the whole dashboard would shrink to illegible letters. */
+@media (max-width: 37.5rem) {
+
+	.wp-block-klosz-enquiry-form figure img {
+		aspect-ratio: 3 / 4;
+		object-fit: cover;
+		object-position: 24% 0;
+	}
+}

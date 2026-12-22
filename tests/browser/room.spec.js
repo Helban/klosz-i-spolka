@@ -29,6 +29,25 @@ test( '"switch all off" stops the welcome for good', async ( { page } ) => {
 	await expect( page.locator( LIT ) ).toHaveCount( 0 );
 } );
 
+for ( const [ width, height ] of [
+	[ 1280, 900 ],
+	[ 1440, 900 ],
+	[ 1920, 1080 ],
+] ) {
+	test( `all six lamps are whole in a window of ${ width } by ${ height }`, async ( {
+		page,
+	} ) => {
+		await page.setViewportSize( { width, height } );
+		await expect( page.locator( '[data-lamp]:visible' ) ).toHaveCount( 6 );
+		const room = await page.locator( '[data-lit-room]' ).boundingBox();
+		for ( const lamp of await page.locator( '[data-lamp]' ).all() ) {
+			const box = await lamp.boundingBox();
+			expect( box.x ).toBeGreaterThan( room.x );
+			expect( box.x + box.width ).toBeLessThan( room.x + room.width );
+		}
+	} );
+}
+
 test( 'moving the slider in a dark room lights the lamps', async ( {
 	page,
 } ) => {

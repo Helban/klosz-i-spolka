@@ -27,7 +27,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><a href="mailto:pracownia@kloszispolka.example">pracownia@kloszispolka.example</a><br>Tu wyślij zdjęcie miejsca, jeśli masz je pod ręką.</p>
+<p><a href="mailto:pracownia@kloszispolka.example">pracownia@kloszispolka.example</a><br>Adres jest zmyślony, tak jak cała firma.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -37,7 +37,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>000 000 000<br>Numer jest zmyślony, tak jak cała firma.</p>
+<p>000 000 000<br>Numer też jest zmyślony.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

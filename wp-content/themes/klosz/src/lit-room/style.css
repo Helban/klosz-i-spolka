@@ -22,7 +22,9 @@
 /* Must match FOCUS in stage.js. */
 .lit-room__picture img {
 	object-fit: cover;
-	object-position: 60% 62%;
+
+	/* A narrower window cuts the armchair, not the lamps on the right. */
+	object-position: 85% 62%;
 }
 
 .lit-room__picture canvas {
@@ -291,8 +293,12 @@
 	.lit-room__words > p {
 		display: none;
 	}
+}
 
-	/* Down by the slider; under the heading it would cross the reading lamp. */
+/* Low and squarish windows: under the words the hint would cross a lamp. */
+@media (min-aspect-ratio: 4 / 5) and (max-height: 30rem),
+	(min-aspect-ratio: 4 / 5) and (max-aspect-ratio: 3 / 2) {
+
 	.lit-room__hint {
 		grid-row: 3;
 		align-self: end;
